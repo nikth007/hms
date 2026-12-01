@@ -60,6 +60,7 @@ button.x.arm{color:var(--stuck);font-weight:600}
 .menu .pop{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.12);padding:6px;display:grid;min-width:210px;z-index:30}
 .menu .pop button{border:0;text-align:left;border-radius:5px;padding:8px 10px;min-height:0}
 .menu .pop button:hover{background:var(--soft)}
+.menu .pop .mo{display:none}
 .menu .pop hr{border:0;border-top:1px solid var(--rule);margin:4px 2px}
 .status{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
 .upd{font-size:12px;color:var(--mute);white-space:nowrap}
@@ -183,7 +184,22 @@ body.editing .editbar{display:flex}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
 .toast.show{opacity:1}
 @media(max-width:960px){.cover,.two{grid-template-columns:minmax(0,1fr)}.projs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.status{flex-direction:row;align-items:center;gap:12px;width:100%}.lanes{grid-template-columns:minmax(0,1fr);border-top:0}.lane{border-left:0;padding:12px 0;border-top:2px solid var(--dh)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.cu{grid-template-columns:minmax(0,1fr) auto}.cu .tx{grid-column:1/-1}.ed2{grid-template-columns:minmax(0,1fr)}.me input{width:120px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(max-width:700px){
+.bar .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}
+body.editing .bar .wrap{flex-wrap:wrap}
+.brand{margin-right:0;order:0}.brand span{display:none}
+.status{order:1;margin-right:auto}.status .live span,.upd{display:none}.live i{width:9px;height:9px}
+#rev{order:2;min-width:0;width:auto;flex:0 1 auto;max-width:170px}
+.bar .tb:not(.editbar){order:3;flex-wrap:nowrap}
+#xlsBtn,#shareBtn,#themeBtn{display:none}
+.menu .pop .mo{display:block}.menu .pop hr.mo{display:block}
+.bar .tb.editbar{order:5;flex-wrap:nowrap}.bar .me{order:4;flex:1 1 110px}.me input{width:100%;font-size:16px}
+.toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-overflow-scrolling:touch}.toc::-webkit-scrollbar{display:none}.toc a{flex:none}
+body:not(.editing) .measures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mea{padding:10px 12px}.mea .v{font-size:22px}
+h1{font-size:38px}
+.dsk{display:none}
+body.editing .row{grid-template-columns:minmax(0,1fr)}
+body.editing .row>.ed:first-child{display:flex;align-items:center;gap:10px}body.editing .row>.ed:first-child select{width:auto;flex:1}.lanes{grid-template-columns:minmax(0,1fr);border-top:0}.lane{border-left:0;padding:12px 0;border-top:2px solid var(--dh)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.cu{grid-template-columns:minmax(0,1fr) auto}.cu .tx{grid-column:1/-1}.ed2{grid-template-columns:minmax(0,1fr)}.me input{width:120px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.bar,.toc,.menu,.lnk,.x,.addcol,.editbar{display:none!important}.band{padding-block:16px}.tint-dh,.tint-pe{background:none}.proj,.gate,.bucket{break-inside:avoid}}
 </style>
@@ -203,6 +219,10 @@ body.editing .editbar{display:flex}
     <button id="xlsBtn" title="Download this review as an Excel file">Excel</button>
     <button id="shareBtn" title="Copy a link to this review">Copy link</button>
     <details class="menu" id="more"><summary>More</summary><div class="pop">
+      <button class="mo" data-proxy="xlsBtn">Download Excel</button>
+      <button class="mo" data-proxy="shareBtn">Copy link</button>
+      <button class="mo" data-proxy="themeBtn">Switch light or dark</button>
+      <hr class="mo">
       <button id="printBtn">Print view</button>
       <hr>
       <button id="expBtn">Export JSON backup</button>
@@ -211,7 +231,7 @@ body.editing .editbar{display:flex}
     <button class="ib" id="themeBtn" title="Switch light or dark" aria-label="Switch light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor"/></svg></button>
     <button id="editBtn">Edit</button>
   </span>
-  <span class="status"><span class="live" id="live"><i></i><span>Connecting</span></span><span class="upd" id="stamp"></span></span>
+  <span class="status" id="status"><span class="live" id="live"><i></i><span>Connecting</span></span><span class="upd" id="stamp"></span></span>
   <input type="file" id="impFile" accept="application/json,.json" hidden>
 </div></div>
 
@@ -231,14 +251,18 @@ var LS="smf_fortnightly_review_v1", LSME="smf_fr_me", LSED="smf_fr_edit";
 var BUILD_ID="__BUILD__";
 
 /* ---------- first review: Thursday 3 December 2026 ---------- */
+var ARC_ST_OLD="Service Delivery products, live management reporting and the planned patient access journeys all wait on the same few bottlenecks. Clearing them streamlines the transformation path for the coming quarters.";
+var ARC_ST="Service Delivery products, live management reporting and the planned patient access journeys all wait on the same few bottlenecks. Clearing them streamlines the path for the coming quarters. The destination needs to be equally clear. Every product and module Digital Health builds or proposes under the digital transformation strategy should be planned as part of one interoperable system, not in silos. This is why HIS integration comes first.";
+var MILE_DIR={order:2.5,lane:"l2",title:"Clear direction on the products and modules Digital Health builds or proposes under the digital transformation strategy, with existing modules planned to work together",dependsOn:"",status:"Planned"};
+var ASK_DIR={order:1.5,part:"dh",type:"Decision",state:"Open",text:"Give clear direction on the products and modules Digital Health builds or proposes to build under the digital transformation strategy. Existing modules can then be planned as interoperable parts of one arc rather than in silos, with HIS integration serving all of them.",outcome:""};
 var IVRS_SUM_OLD="After IVRS, the telephone department was reorganised on demand, with the dialpad set to four patient options.";
 var IVRS_I3={order:3,title:"Operator utilisation",status:"watch",update:"Utilisation of telephone operators is low. The team has capacity to take on more work.",next:"",due:"",blockedBy:""};
 var IVRS_I4={order:4,title:"Voluntary patient data update",status:"planned",update:"Operators call patients with incomplete records who have an appointment the next day and ask them to bring the documents needed. While patients wait the next day, their records are verified and updated with MRD.",next:"",due:"",blockedBy:""};
-var SEED={meta:{m20261201:true},reviews:{"2026-12-03":{
+var SEED={meta:{m20261201:true,m20261201b:true},reviews:{"2026-12-03":{
  date:"2026-12-03",created:1764720000000,
  dh:{status:"watch",
   headline:"Live products are running, but the HIS integration gap now holds several projects at once. Clearing it is the single step that moves the wider transformation forward.",
-  arc:{statement:"Service Delivery products, live management reporting and the planned patient access journeys all wait on the same few bottlenecks. Clearing them streamlines the transformation path for the coming quarters.",
+  arc:{statement:ARC_ST,
    gates:{
     g1:{order:1,title:"HIS integration: Kranium static and transactional APIs",short:"HIS APIs",need:"Kranium, through IT",since:"September 2026",status:"Open",note:"The static API is shared for CRM testing. The transactional APIs needed for booking are not yet available."},
     g2:{order:2,title:"Meta integration credentials",short:"Meta credentials",need:"SMF Meta business account",since:"",status:"Open",note:"Needed to configure CRM lead capture from Facebook and Instagram."}},
@@ -251,7 +275,8 @@ var SEED={meta:{m20261201:true},reviews:{"2026-12-03":{
     m2:{order:2,lane:"l2",title:"HIS APIs connected for the CRM, the WhatsApp care journey and website booking",dependsOn:"g1",status:"Planned"},
     m3:{order:3,lane:"l2",title:"Live management dashboard on the SterloCare KPI module",dependsOn:"g1",status:"Planned"},
     m4:{order:4,lane:"l2",title:"Feedback and complaints filled from HIS, with no manual entry",dependsOn:"g1",status:"Planned"},
-    m5:{order:5,lane:"l2",title:"CRM lead capture from Meta",dependsOn:"g2",status:"Planned"}}},
+    m5:{order:5,lane:"l2",title:"CRM lead capture from Meta",dependsOn:"g2",status:"Planned"},
+    m6:MILE_DIR}},
   projects:{
    p1:{order:1,name:"Service Delivery and patient experience",owner:"Digital Health with Service Delivery",status:"watch",summary:"Service Delivery was restructured first and now runs the patient experience products. Live reporting and automatic capture wait on HIS integration.",
     items:{
@@ -295,7 +320,8 @@ var SEED={meta:{m20261201:true},reviews:{"2026-12-03":{
    m5:{order:5,name:"Website keywords in the top 10",value:"",prev:""}}},
  asks:{
   a1:{order:1,part:"dh",type:"Support",state:"Open",text:"Help secure a committed delivery date from Kranium for the static and transactional APIs. They hold the CRM, the WhatsApp care journey, website booking and the live management dashboard.",outcome:""},
-  a2:{order:2,part:"dh",type:"Support",state:"Open",text:"Help obtain the Meta integration credentials so the CRM configuration can proceed.",outcome:""}},
+  a2:{order:2,part:"dh",type:"Support",state:"Open",text:"Help obtain the Meta integration credentials so the CRM configuration can proceed.",outcome:""},
+  a3:ASK_DIR},
  upcoming:{
   u1:{order:1,date:"2026-12-10",text:"Joint review of the Digital Health and IT document with the Director, 2 to 3 pm"},
   u2:{order:2,date:"2026-12-17",text:"Next fortnightly review"}}
@@ -348,7 +374,7 @@ function stamp(){return{at:Date.now(),by:me||""};}
 function connect(){
   try{es=new EventSource(DB+".json");}catch(e){setLive("offline");return;}
   es.addEventListener("put",function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}setLive("live");
-    if(m.path==="/"){if(m.data==null){if(!S||!S.reviews)S=clone(SEED);send("PUT","",S);}else{S=m.data;migrate();}}
+    if(m.path==="/"){if(m.data==null){if(!S||!S.reviews)S=clone(SEED);send("PUT","",S);}else{S=m.data;migrate();migrateB();}}
     else setAt(m.path,m.data);
     if(!S.reviews)S.reviews={};cache();route(true);});
   es.addEventListener("patch",function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}for(var k in m.data)setAt(m.path.replace(/\/$/,"")+"/"+k,m.data[k]);cache();route(true);});
@@ -361,6 +387,12 @@ function migrate(){if(!S||!S.reviews||(S.meta&&S.meta.m20261201))return;
     if(p.summary===IVRS_SUM_OLD)put(base+"/summary",IVRS_SUM_OLD+" Operator utilisation is low, so the team has room to take on more.");
     var its=p.items||{};if(!its.i3)put(base+"/items/i3",clone(IVRS_I3));if(!its.i4)put(base+"/items/i4",clone(IVRS_I4));});
   put("/meta/m20261201",true);}
+function migrateB(){if(!S||!S.reviews||(S.meta&&S.meta.m20261201b))return;
+  Object.keys(S.reviews).forEach(function(d){var r=S.reviews[d]||{},a=(r.dh||{}).arc,base="/reviews/"+d;
+    if(a){if(a.statement===ARC_ST_OLD)put(base+"/dh/arc/statement",ARC_ST);
+      if(a.lanes&&a.lanes.l2&&!(a.miles||{}).m6)put(base+"/dh/arc/miles/m6",clone(MILE_DIR));}
+    if(!(r.asks||{}).a3)put(base+"/asks/a3",clone(ASK_DIR));});
+  put("/meta/m20261201b",true);}
 
 /* ---------- field helpers (each control knows its own path) ---------- */
 function ti(p,v,ph){return '<input data-p="'+esc(p)+'" value="'+esc(v)+'" placeholder="'+esc(ph||"")+'" aria-label="'+esc(ph||"")+'">';}
@@ -479,7 +511,7 @@ function ahead(){
 function busy(){var a=document.activeElement;return a&&main.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
 function render(){
   if(!S||!S.reviews||!cur){main.innerHTML='<section class="band"><div class="wrap"><p class="empty">Loading the review.</p></div></section>';return;}
-  var ds=revDates();$("rev").innerHTML=ds.slice().reverse().map(function(d){return '<option value="'+d+'"'+(d===cur?" selected":"")+'>Review of '+esc(shortD(d))+' '+d.slice(0,4)+'</option>';}).join("");
+  var ds=revDates();$("rev").innerHTML=ds.slice().reverse().map(function(d){return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+esc(shortD(d))+' '+d.slice(0,4)+'</option>';}).join("");
   document.body.classList.toggle("editing",editing);
   main.innerHTML=cover()+arc()+projects()+engagement()+asksActions()+ahead();
   var last=latestStamp();$("stamp").textContent=last?("Last updated "+new Date(last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No changes yet";$("stamp").title=last?("Last change"+(last.by?" by "+last.by:"")+", "+new Date(last.at).toLocaleString("en-GB")):"";
@@ -523,9 +555,10 @@ main.addEventListener("click",function(e){
   if(d){if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent="Confirm: remove "+d.dataset.what;setTimeout(function(){if(d.isConnected){d.classList.remove("arm");d.textContent="Remove";}},3500);return;}
     doOps([{p:d.dataset.del,a:null}]);render();toast("Removed. Ctrl+Z brings it back");}});
 $("rev").addEventListener("change",function(e){location.hash=e.target.value;});
-$("editBtn").addEventListener("click",function(){editing=!editing;try{localStorage.setItem(LSED,editing?"1":"");}catch(e){}this.textContent=editing?"Done editing":"Edit";this.classList.toggle("pri",editing);render();if(editing&&!me)$("who").focus();});
+$("editBtn").addEventListener("click",function(){editing=!editing;try{localStorage.setItem(LSED,editing?"1":"");}catch(e){}this.innerHTML=editing?'Done<span class="dsk"> editing</span>':"Edit";this.classList.toggle("pri",editing);render();if(editing&&!me)$("who").focus();});
 $("who").addEventListener("change",function(e){me=e.target.value.trim();try{localStorage.setItem(LSME,me);}catch(x){}});
 function closeMenu(){$("more").open=false;}
+$("more").addEventListener("click",function(e){var b=e.target.closest("[data-proxy]");if(!b)return;closeMenu();$(b.dataset.proxy).click();});
 document.addEventListener("click",function(e){if(!$("more").contains(e.target))closeMenu();});
 function saveBlob(blob,name){var u=URL.createObjectURL(blob),x=document.createElement("a");x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);}
 $("printBtn").addEventListener("click",function(){closeMenu();if(editing)$("editBtn").click();setTimeout(function(){window.print();},150);});
@@ -624,9 +657,9 @@ setInterval(checkForUpdate,5*60*1000);setTimeout(checkForUpdate,5000);
 /* ---------- boot ---------- */
 try{S=JSON.parse(localStorage.getItem(LS)||"null");}catch(e){S=null;}
 if(!S||!S.reviews)S=clone(SEED);
-migrate();
+migrate();migrateB();
 try{me=localStorage.getItem(LSME)||"";editing=localStorage.getItem(LSED)==="1";}catch(e){}
-$("who").value=me;if(editing){$("editBtn").textContent="Done editing";$("editBtn").classList.add("pri");}
+$("who").value=me;if(editing){$("editBtn").innerHTML='Done<span class="dsk"> editing</span>';$("editBtn").classList.add("pri");}
 undoBtns();route();setLive("connecting");connect();
 })();
 </script>
