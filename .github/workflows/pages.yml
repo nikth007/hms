@@ -20,8 +20,8 @@ jobs:
       - name: Publish site files to gh-pages
         run: |
           mkdir site
-          cp index.html SMF_SD_Mobilisation_Tracker.html site/
-          sed -i "s/__BUILD__/${GITHUB_SHA}/" site/SMF_SD_Mobilisation_Tracker.html
+          cp index.html SMF_SD_Mobilisation_Tracker.html SMF_Fortnightly_Review.html site/
+          sed -i "s/__BUILD__/${GITHUB_SHA}/" site/SMF_SD_Mobilisation_Tracker.html site/SMF_Fortnightly_Review.html
           cd site
           git init -b gh-pages
           git config user.name "github-actions[bot]"
