@@ -19,7 +19,7 @@
 --on:light-dark(#2b7a4b,#62c48f);--watch:light-dark(#a8690f,#e2a94c);--stuck:light-dark(#bd3326,#f07d70);--done:light-dark(#4f5867,#9aa3b2);--tbc:light-dark(#8a8597,#8f8a9c);--ask:light-dark(#8a5e0c,#dcb05a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top,110px) + 10px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(26px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -70,9 +70,54 @@ body.editing .brand span{display:none}
 .cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
 .kick{font-size:15px;color:var(--mute)}
 .meta{margin-top:14px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 18px}
-.toc{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
-.toc a{font-size:14px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:5px 12px}
-.toc a:hover{border-color:var(--ink)}
+/* tabs */
+.tabbar{position:sticky;top:var(--barh,59px);z-index:15;background:var(--bg);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tabs{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-radius:0;background:none;padding:13px 0 11px;min-height:0;font-size:15px;color:var(--mute);border-bottom:2.5px solid transparent;display:inline-flex;align-items:center;gap:7px}
+.tab:hover{color:var(--ink);border-color:var(--rule)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tab .n{font-size:12px;font-weight:600;min-width:20px;text-align:center;border-radius:99px;padding:1px 6px;background:var(--soft);color:var(--mute)}
+.tab .n.red{background:color-mix(in srgb,var(--stuck) 14%,var(--bg));color:var(--stuck)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel{display:none;min-height:calc(100svh - var(--top,110px))}
+.panel.on{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.panel.tint-dh{background:var(--dhs)}.panel.tint-pe{background:var(--pes)}
+/* overview */
+.ovtop{padding-bottom:clamp(18px,2.5vw,28px)}
+.cover{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,28px)}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 30px}
+.chead .meta{margin-top:0;flex-direction:column;align-items:flex-end;gap:2px}
+.cover .sum{border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sum .srow{border:1px solid var(--rule);border-top:3px solid var(--dh);border-radius:12px;padding:16px 18px}
+.sum .srow.pe{border-top-color:var(--pe)}
+.sum .srow .hl{min-height:2.9em}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.gc{border:1px solid var(--rule);border-radius:12px;padding:14px 18px 8px;background:var(--bg)}
+.gc>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.gc>header h3{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.gc>header a{font-size:13px;color:var(--mute);text-decoration:none}.gc>header a:hover{color:var(--ink)}
+.gl{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule);text-decoration:none}
+.gc>header+.gl{border-top:0}
+.gl:hover .t{text-decoration:underline;text-underline-offset:3px}
+.gl .t{flex:1;font-size:14.5px;font-weight:500;line-height:1.35}
+.gl .m{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.gl .m.red{color:var(--stuck)}
+.gl .ic{flex:none;color:var(--stuck);transform:translateY(2px)}.gl .ic.ok{color:var(--on)}
+.gl.ga{flex-direction:column;gap:5px}.gl.ga .t{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* projects: list and detail */
+.pm{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.rail{position:sticky;top:calc(var(--top,110px) + 14px);display:flex;flex-direction:column;border-top:2px solid var(--dh)}
+.rail button{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;text-align:left;white-space:normal;padding:11px 12px 11px 14px;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;border-left:3px solid transparent}
+.rail button:hover{background:var(--soft)}
+.rail button[aria-current=true]{background:var(--dhs);border-left-color:var(--dh)}
+.rail .rn{font-weight:600;font-size:14.5px;line-height:1.3}
+.rail .rm{grid-column:2;font-size:12.5px;color:var(--mute)}.rail .rm b{color:var(--stuck);font-weight:600}
+.pdetail .proj{display:none}.pdetail .proj.sel{display:flex}
+.pdetail .proj{padding:20px 24px}
+.pdetail .ph .nm{font-size:24px}
 .sum{border-top:2px solid var(--ink)}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .srow .nm{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px}
@@ -183,7 +228,7 @@ body.editing .editbar{display:flex}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
 .toast.show{opacity:1}
-@media(max-width:960px){.cover,.two{grid-template-columns:minmax(0,1fr)}.projs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.cover,.two,.cover .sum{grid-template-columns:minmax(0,1fr)}.chead .meta{align-items:flex-start}.sum .srow .hl{min-height:0}.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}.projs{grid-template-columns:minmax(0,1fr)}.glance{grid-template-columns:minmax(0,1fr)}.pm{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;border-top:0;gap:8px;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px)}.rail::-webkit-scrollbar{display:none}.rail button{flex:none;max-width:240px;border:1px solid var(--rule);border-radius:10px}.rail button[aria-current=true]{border-color:var(--dh)}}
 @media(max-width:700px){
 .bar .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}
 body.editing .bar .wrap{flex-wrap:wrap}
@@ -194,14 +239,14 @@ body.editing .bar .wrap{flex-wrap:wrap}
 #xlsBtn,#shareBtn,#themeBtn{display:none}
 .menu .pop .mo{display:block}.menu .pop hr.mo{display:block}
 .bar .tb.editbar{order:5;flex-wrap:nowrap}.bar .me{order:4;flex:1 1 110px}.me input{width:100%;font-size:16px}
-.toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-overflow-scrolling:touch}.toc::-webkit-scrollbar{display:none}.toc a{flex:none}
+.tab{font-size:14.5px;padding:11px 0 9px}.pdetail .proj{padding:16px}.pdetail .ph .nm{font-size:21px}.panel{min-height:calc(100svh - var(--top,100px))}
 body:not(.editing) .measures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mea{padding:10px 12px}.mea .v{font-size:22px}
 h1{font-size:38px}
 .dsk{display:none}
 body.editing .row{grid-template-columns:minmax(0,1fr)}
 body.editing .row>.ed:first-child{display:flex;align-items:center;gap:10px}body.editing .row>.ed:first-child select{width:auto;flex:1}.lanes{grid-template-columns:minmax(0,1fr);border-top:0}.lane{border-left:0;padding:12px 0;border-top:2px solid var(--dh)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.cu{grid-template-columns:minmax(0,1fr) auto}.cu .tx{grid-column:1/-1}.ed2{grid-template-columns:minmax(0,1fr)}.me input{width:120px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.bar,.toc,.menu,.lnk,.x,.addcol,.editbar{display:none!important}.band{padding-block:16px}.tint-dh,.tint-pe{background:none}.proj,.gate,.bucket{break-inside:avoid}}
+@media print{.bar,.tabbar,.rail,.menu,.lnk,.x,.addcol,.editbar{display:none!important}.panel,.pdetail .proj{display:block!important;min-height:0;animation:none}.pm{display:block}.pdetail .proj{margin-bottom:14px}.panel.tint-dh,.panel.tint-pe{background:none}.band{padding-block:16px}.tint-dh,.tint-pe{background:none}.proj,.gate,.bucket{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -235,6 +280,7 @@ body.editing .row>.ed:first-child{display:flex;align-items:center;gap:10px}body.
   <input type="file" id="impFile" accept="application/json,.json" hidden>
 </div></div>
 
+<div class="tabbar" id="tabbar"><div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections of the review"></nav></div></div>
 <main id="main"></main>
 
 <footer class="band foot"><div class="wrap">
@@ -424,15 +470,27 @@ function cover(){
   function srow(k,name,o,figs){
     var hl=editing?'<div class="hl ed">'+L("Overall status",sl("/reviews/"+cur+"/"+k+"/status",o.status||"tbc",STATUS,"Overall status"))+L("Headline for the Director",ta("/reviews/"+cur+"/"+k+"/headline",o.headline,"One or two lines on where things stand"))+'</div>'
       :'<p class="hl'+(o.headline?"":" mute")+'">'+(o.headline?esc(o.headline):(k==="pe"?"To be filled by the Patient Engagement team.":"No headline yet."))+'</p>';
-    return '<div class="srow '+k+'"><span class="nm">'+name+'</span>'+pill(o.status)+hl+'<div class="figs">'+figs.map(function(f){return '<div class="fg'+(f[2]?" red":"")+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>';}).join("")+'</div></div>';}
-  return '<section class="band"><div class="wrap cover"><div>'
+    return '<div class="srow '+k+'"><span class="nm">'+name+'</span>'+pill(o.status)+hl+'<div class="figs">'+figs.map(function(f){return '<a class="fg'+(f[2]?" red":"")+'" href="#" data-go="'+f[3]+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></a>';}).join("")+'</div></div>';}
+  return '<section class="band ovtop"><div class="wrap cover"><div class="chead"><div>'
    +'<p class="kick">Fortnightly review with the Director'+(dt(cur)?', '+dt(cur).toLocaleDateString("en-GB",{weekday:"long"}):'')+(ix>=0?', review '+(ix+1):'')+'</p><h1>'+esc(dt(cur)?dt(cur).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):cur)+'</h1>'
-   +'<div class="meta"><span>Clinical Lead, Digital Health and Patient Engagement</span><span>Sundaram Medical Foundation</span></div>'
-   +'<nav class="toc" aria-label="In this review"><a href="#arc">Transformation arc</a><a href="#projects">Projects</a><a href="#engagement">Patient engagement</a><a href="#asks">Asks and actions</a></nav></div>'
+   +'</div><div class="meta"><span>Clinical Lead, Digital Health and Patient Engagement</span><span>Sundaram Medical Foundation</span></div>'
+   +'</div>'
    +'<div class="sum">'
-   +srow("dh","Digital Health",dh,[[ord(dh.projects).length,"Projects"],[stuck,"Items stuck",stuck>0],[openG,"Open bottlenecks",openG>0],[asks.filter(function(a){return a.part!=="pe";}).length,"Open asks"]])
-   +srow("pe","Patient Engagement",pe,[[peItems.filter(function(i){return i.stage==="In progress";}).length,"In progress"],[peItems.filter(function(i){return i.stage==="Live";}).length,"Live"],[ord(pe.buckets).length,"Buckets"],[asks.filter(function(a){return a.part==="pe";}).length,"Open asks"]])
+   +srow("dh","Digital Health",dh,[[ord(dh.projects).length,"Projects",0,"projects"],[stuck,"Items stuck",stuck>0,"projects"],[openG,"Open bottlenecks",openG>0,"arc"],[asks.filter(function(a){return a.part!=="pe";}).length,"Open asks",0,"asks"]])
+   +srow("pe","Patient Engagement",pe,[[peItems.filter(function(i){return i.stage==="In progress";}).length,"In progress",0,"engagement"],[peItems.filter(function(i){return i.stage==="Live";}).length,"Live",0,"engagement"],[ord(pe.buckets).length,"Buckets",0,"engagement"],[asks.filter(function(a){return a.part==="pe";}).length,"Open asks",0,"asks"]])
    +'</div></div></section>';}
+
+function glance(){
+  var r=R(),dh=r.dh||{},items=allItems(),gs=gates(),ps=ord(dh.projects),asks=ord(r.asks).filter(function(a){return(a.state||"Open")==="Open";});
+  var G=gs.map(function(g){var n=items.filter(function(i){return i.blockedBy===g.id&&i.status!=="done";}).length,cl=g.status==="Cleared";
+    return '<a class="gl" href="#" data-go="arc"><span class="ic'+(cl?" ok":"")+'">'+(cl?OPEN:LOCK).replace(/18/g,"15")+'</span><span class="t">'+esc(g.title)+'</span><span class="m'+(cl?"":" red")+'">'+(cl?"Cleared":"Holds "+n)+'</span></a>';}).join("");
+  var P=ps.map(function(p){var its=ord(p.items),st=its.filter(function(i){return i.status==="stuck";}).length;
+    return '<a class="gl" href="#" data-go="projects" data-sel="'+esc(p.id)+'"><span class="st s-'+esc(p.status||"tbc")+'"><i class="dot"></i></span><span class="t">'+esc(p.name)+'</span><span class="m'+(st?" red":"")+'">'+(st?st+" stuck":esc(SL[p.status]||"To confirm"))+'</span></a>';}).join("");
+  var A=asks.map(function(a){return '<a class="gl ga" href="#" data-go="asks"><span><span class="ptag '+(a.part==="pe"?"pe":"dh")+'">'+(a.part==="pe"?"Patient Engagement":"Digital Health")+'</span> <span class="tag">'+esc(a.type||"Decision")+'</span></span><span class="t">'+esc(a.text)+'</span></a>';}).join("");
+  function card(h,go,body,empty){return '<div class="gc"><header><h3>'+h+'</h3><a href="#" data-go="'+go+'">View</a></header>'+(body||'<p class="empty">'+empty+'</p>')+'</div>';}
+  return '<section class="band" style="padding-top:0"><div class="wrap glance">'
+   +card("Bottlenecks","arc",G,"No bottlenecks recorded.")+card("Digital Health projects","projects",P,"No projects yet.")+card("For the Director","asks",A,"No open asks.")
+   +'</div></section>';}
 
 function arc(){
   var base="/reviews/"+cur+"/dh/arc",a=((R().dh||{}).arc)||{},items=allItems();
@@ -443,7 +501,7 @@ function arc(){
     if(editing)return '<div class="gate '+cls+' ed">'+L("Bottleneck",ti(gp+"/title",g.title))+'<div class="ed2">'+L("Short name for tags",ti(gp+"/short",g.short))+L("Status",sl(gp+"/status",g.status||"Open",GATE,"Status"))+'</div><div class="ed2">'+L("Needed from",ti(gp+"/need",g.need))+L("Since",ti(gp+"/since",g.since))+'</div>'+L("Note",ta(gp+"/note",g.note))+'<p class="mute" style="font-size:13px">Holding '+held.length+' project items. Link items to this bottleneck from the Projects section.</p>'+del(gp,"this bottleneck")+'</div>';
     return '<div class="gate '+cls+'"><div class="gh"><span class="lock">'+(g.status==="Cleared"?OPEN:LOCK)+'</span><div style="flex:1"><p class="gt">'+esc(g.title)+'</p><div style="margin-top:6px"><span class="pill s-'+(g.status==="Cleared"?"on":g.status==="Escalated"?"watch":"stuck")+'"><i class="dot"></i>'+esc(g.status||"Open")+'</span></div></div></div>'
       +'<dl class="kv">'+(g.need?'<dt>Needed from</dt><dd>'+esc(g.need)+'</dd>':'')+(g.since?'<dt>Since</dt><dd>'+esc(g.since)+'</dd>':'')+'</dl>'+(g.note?'<p style="font-size:14px">'+esc(g.note)+'</p>':'')
-      +'<div class="holds"><span class="lbl">'+(g.status==="Cleared"?"Released":"Holding")+' '+held.length+' project item'+(held.length===1?"":"s")+' and '+heldMs.length+' milestone'+(heldMs.length===1?"":"s")+'</span><div class="chips">'+held.map(function(i){return '<a class="chip" href="#p-'+esc(i.pid)+'" title="'+esc(i.pname)+'">'+esc(i.title)+'</a>';}).join("")+'</div></div></div>';}).join("");
+      +'<div class="holds"><span class="lbl">'+(g.status==="Cleared"?"Released":"Holding")+' '+held.length+' project item'+(held.length===1?"":"s")+' and '+heldMs.length+' milestone'+(heldMs.length===1?"":"s")+'</span><div class="chips">'+held.map(function(i){return '<a class="chip" href="#" data-go="projects" data-sel="'+esc(i.pid)+'" title="'+esc(i.pname)+'">'+esc(i.title)+'</a>';}).join("")+'</div></div></div>';}).join("");
   var lanes=ord(a.lanes),ms=ord(a.miles);
   var laneHtml=lanes.map(function(l){var lp=base+"/lanes/"+l.id;var mine=ms.filter(function(m){return m.lane===l.id;});
     return '<div class="lane">'+(editing?'<div class="ed">'+ti(lp+"/label",l.label,"Period, e.g. Jan to Mar 2027")+ti(lp+"/sub",l.sub,"Quarter label")+del(lp,"this period")+'</div>':'<div class="lh"><b>'+esc(l.label)+'</b><span>'+esc(l.sub)+'</span></div>')
@@ -461,16 +519,19 @@ function arc(){
 function projects(){
   var base="/reviews/"+cur+"/dh/projects",ps=ord((R().dh||{}).projects);
   var gopts=[["","Nothing"]].concat(gates().map(function(g){return[g.id,g.short||g.title];}));
-  return '<section class="band part-dh" id="projects"><div class="wrap"><div class="sh"><div><h2>Digital Health: projects</h2><p class="lead mute">Each project, its workstreams, and what holds any that are stuck.</p></div></div><div class="projs">'
+  var sel=curProj(ps);
+  var rail=ps.map(function(p){var its=ord(p.items),st=its.filter(function(i){return i.status==="stuck";}).length;
+    return '<button type="button" data-sel="'+esc(p.id)+'" aria-current="'+(p.id===sel)+'"><span class="st s-'+esc(p.status||"tbc")+'"><i class="dot"></i></span><span class="rn">'+esc(p.name||"Untitled project")+'</span><span class="rm">'+its.length+' workstream'+(its.length===1?"":"s")+(st?', <b>'+st+' stuck</b>':'')+'</span></button>';}).join("");
+  return '<section class="band part-dh" id="projects"><div class="wrap"><div class="sh"><div><h2>Digital Health: projects</h2><p class="lead mute">Pick a project to see its workstreams and what holds any that are stuck.</p></div></div><div class="pm"><nav class="rail" aria-label="Projects">'+rail+'</nav><div class="pdetail">'
    +ps.map(function(p){var pp=base+"/"+p.id,h=history(p.id);
      var head=editing?'<div class="ed">'+L("Project",ti(pp+"/name",p.name))+'<div class="ed2">'+L("Owner",ti(pp+"/owner",p.owner))+L("Status",sl(pp+"/status",p.status||"tbc",STATUS,"Status"))+'</div>'+L("Summary",ta(pp+"/summary",p.summary))+'</div>'
        :'<div class="ph"><span class="nm">'+esc(p.name)+'</span>'+pill(p.status)+'</div><p class="mute" style="font-size:13.5px;margin-top:-6px">'+esc(p.owner||"")+(h.length>1?' &nbsp;<span class="hist" title="Status over recent reviews">'+h.map(function(s){return '<i class="dot k-'+esc(s)+'"></i>';}).join("")+'</span>':'')+'</p>'+(p.summary?'<p>'+esc(p.summary)+'</p>':'');
      var rows=ord(p.items).map(function(i){var ip=pp+"/items/"+i.id,g=i.blockedBy?gateById(i.blockedBy):null,was=prevItemStatus(p.id,i.id);
        if(editing)return '<div class="row"><div class="ed">'+sl(ip+"/status",i.status||"tbc",STATUS,"Status")+del(ip,"this workstream")+'</div><div class="ed">'+ti(ip+"/title",i.title,"Workstream")+ta(ip+"/update",i.update,"Update this fortnight")+(i.last?'<p class="mute" style="font-size:13px">Last review: '+esc(i.last)+'</p>':'')+'<div class="ed2">'+ti(ip+"/next",i.next,"Next step")+ti(ip+"/due",i.due,"Due")+'</div><div class="ed2">'+L("Held by",sl(ip+"/blockedBy",i.blockedBy||"",gopts,"Held by"))+L("Link (optional)",ti(ip+"/link",i.link,"https://"))+'</div></div></div>';
-       var tags=[];if(g&&i.status!=="done")tags.push('<a class="tag held" href="#arc">Held by '+esc(g.short||g.title)+'</a>');if(i.due)tags.push('<span class="tag">Due '+esc(i.due)+'</span>');if(was&&was!==i.status)tags.push('<span class="tag was">Was '+esc(SL[was]||was)+'</span>');if(i.link&&/^https:\/\//.test(i.link))tags.push('<a class="tag" href="'+esc(i.link)+'" target="_blank" rel="noopener">Open tracker</a>');
+       var tags=[];if(g&&i.status!=="done")tags.push('<a class="tag held" href="#" data-go="arc">Held by '+esc(g.short||g.title)+'</a>');if(i.due)tags.push('<span class="tag">Due '+esc(i.due)+'</span>');if(was&&was!==i.status)tags.push('<span class="tag was">Was '+esc(SL[was]||was)+'</span>');if(i.link&&/^https:\/\//.test(i.link))tags.push('<a class="tag" href="'+esc(i.link)+'" target="_blank" rel="noopener">Open tracker</a>');
        return '<div class="row"><span class="st s-'+esc(i.status||"tbc")+'"><i class="dot"></i>'+esc(SL[i.status]||"To confirm")+'</span><div><p class="tt">'+esc(i.title)+'</p>'+(i.update?'<p class="up">'+esc(i.update)+'</p>':(i.last?'<p class="lst">Last review: '+esc(i.last)+'</p>':''))+(i.next?'<p class="up mute">Next: '+esc(i.next)+'</p>':'')+(tags.length?'<div class="tags">'+tags.join("")+'</div>':'')+'</div></div>';}).join("");
-     return '<article class="proj" id="p-'+esc(p.id)+'">'+head+'<div class="rows">'+(rows||'<p class="empty">No workstreams yet.</p>')+'</div>'+(editing?'<div style="display:flex;justify-content:space-between">'+add(pp+"/items","item","Add a workstream")+del(pp,"this project and its workstreams")+'</div>':'')+'</article>';}).join("")
-   +'</div>'+add(base,"project","Add a project")+'</div></section>';}
+     return '<article class="proj'+(p.id===sel?" sel":"")+'" id="p-'+esc(p.id)+'">'+head+'<div class="rows">'+(rows||'<p class="empty">No workstreams yet.</p>')+'</div>'+(editing?'<div style="display:flex;justify-content:space-between">'+add(pp+"/items","item","Add a workstream")+del(pp,"this project and its workstreams")+'</div>':'')+'</article>';}).join("")
+   +(ps.length?'':'<p class="empty">No projects yet.</p>')+'</div></div>'+add(base,"project","Add a project")+'</div></section>';}
 
 function engagement(){
   var base="/reviews/"+cur+"/pe",pe=R().pe||{},bs=ord(pe.buckets),ms=ord(pe.measures);
@@ -507,13 +568,42 @@ function ahead(){
    +us.map(function(u){var up=base+"/"+u.id;if(editing)return '<div class="cu">'+da(up+"/date",u.date)+ti(up+"/text",u.text,"What")+del(up,"this date")+'</div>';return '<div class="cu"><b>'+esc(longD(u.date).replace(/ \d{4}$/,""))+'</b><span class="tx">'+esc(u.text)+'</span><span></span></div>';}).join("")
    +add(base,"upcoming","Add a date")+'</div></section>';}
 
+/* ---------- tabs ---------- */
+var TABS=[["overview","Overview"],["arc","Transformation arc"],["projects","Projects"],["engagement","Patient Engagement"],["asks","Asks and actions"]];
+var tab="overview",selProj="";
+try{tab=sessionStorage.getItem("smf_fr_tab")||"overview";selProj=sessionStorage.getItem("smf_fr_proj")||"";}catch(e){}
+function curProj(ps){ps=ps||ord((R().dh||{}).projects);return ps.some(function(p){return p.id===selProj;})?selProj:(ps[0]?ps[0].id:"");}
+function remember(){try{sessionStorage.setItem("smf_fr_tab",tab);sessionStorage.setItem("smf_fr_proj",selProj);}catch(e){}}
+function showTab(id,focus){if(!TABS.some(function(t){return t[0]===id;}))return;var changed=id!==tab;tab=id;remember();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){var on=b.dataset.go===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();if(on&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"});});
+  Array.prototype.forEach.call(main.querySelectorAll(".panel"),function(p){p.classList.toggle("on",p.id==="tab-"+id);});
+  if(changed)window.scrollTo(0,0);}
+function showProj(id){selProj=id;remember();
+  Array.prototype.forEach.call(main.querySelectorAll(".rail button"),function(b){b.setAttribute("aria-current",b.dataset.sel===id);});
+  Array.prototype.forEach.call(main.querySelectorAll(".pdetail .proj"),function(a){a.classList.toggle("sel",a.id==="p-"+id);});
+  var d=main.querySelector(".pdetail"),top=d&&d.getBoundingClientRect().top,lim=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||110)+10;
+  if(d&&(top<lim||top>innerHeight*0.6))window.scrollTo(0,Math.max(0,scrollY+top-lim));}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go],[data-sel]");if(!g||g.closest(".menu"))return;e.preventDefault();
+  if(g.dataset.go)showTab(g.dataset.go);if(g.dataset.sel)showProj(g.dataset.sel);});
+$("tabs").addEventListener("keydown",function(e){var i=TABS.map(function(t){return t[0];}).indexOf(tab),n=TABS.length,j=-1;
+  if(e.key==="ArrowRight")j=(i+1)%n;else if(e.key==="ArrowLeft")j=(i-1+n)%n;else if(e.key==="Home")j=0;else if(e.key==="End")j=n-1;
+  if(j>=0){e.preventDefault();showTab(TABS[j][0],true);}});
+function measureTop(){var b=document.querySelector(".bar").offsetHeight,t=$("tabbar").offsetHeight;document.documentElement.style.setProperty("--barh",b+"px");document.documentElement.style.setProperty("--top",(b+t)+"px");}
+if(window.ResizeObserver){var ro=new ResizeObserver(measureTop);ro.observe(document.querySelector(".bar"));ro.observe($("tabbar"));}
+addEventListener("resize",measureTop);
+
 /* ---------- render ---------- */
 function busy(){var a=document.activeElement;return a&&main.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
 function render(){
   if(!S||!S.reviews||!cur){main.innerHTML='<section class="band"><div class="wrap"><p class="empty">Loading the review.</p></div></section>';return;}
   var ds=revDates();$("rev").innerHTML=ds.slice().reverse().map(function(d){return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+esc(shortD(d))+' '+d.slice(0,4)+'</option>';}).join("");
   document.body.classList.toggle("editing",editing);
-  main.innerHTML=cover()+arc()+projects()+engagement()+asksActions()+ahead();
+  var r=R(),items=allItems(),openG=gates().filter(function(g){return g.status!=="Cleared";}).length,peN=0;ord((r.pe||{}).buckets).forEach(function(b){peN+=ord(b.items).length;});
+  var cnt={arc:[openG,openG>0],projects:[ord((r.dh||{}).projects).length,0],engagement:[peN,0],asks:[ord(r.asks).filter(function(a){return(a.state||"Open")==="Open";}).length,0]};
+  if(!TABS.some(function(t){return t[0]===tab;}))tab="overview";
+  $("tabs").innerHTML=TABS.map(function(t){var c=cnt[t[0]];return '<button type="button" class="tab" role="tab" id="t-'+t[0]+'" aria-controls="tab-'+t[0]+'" aria-selected="'+(t[0]===tab)+'" tabindex="'+(t[0]===tab?0:-1)+'" data-go="'+t[0]+'">'+t[1]+(c&&c[0]?'<span class="n'+(c[1]?" red":"")+'">'+c[0]+'</span>':'')+'</button>';}).join("");
+  function panel(id,cls,html){return '<div class="panel'+(cls?" "+cls:"")+(id===tab?" on":"")+'" id="tab-'+id+'" role="tabpanel" aria-labelledby="t-'+id+'">'+html+'</div>';}
+  main.innerHTML=panel("overview","",cover()+glance())+panel("arc","tint-dh",arc())+panel("projects","",projects())+panel("engagement","tint-pe",engagement())+panel("asks","",asksActions()+ahead());
   var last=latestStamp();$("stamp").textContent=last?("Last updated "+new Date(last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No changes yet";$("stamp").title=last?("Last change"+(last.by?" by "+last.by:"")+", "+new Date(last.at).toLocaleString("en-GB")):"";
   document.title="SMF Fortnightly Review, "+shortD(cur);}
 function latestStamp(){var best=null;(function walk(o){if(!o||typeof o!=="object")return;if(o.at&&(!best||o.at>best.at))best={at:o.at,by:o.by};for(var k in o)if(typeof o[k]==="object")walk(o[k]);})(R());return best;}
@@ -550,7 +640,7 @@ main.addEventListener("change",function(e){var t=e.target;
   var p=t.dataset.p;if(!p)return;var parts=p.split("/"),f=parts.pop(),parent=parts.join("/"),st=stamp();doOps([{p:p,a:t.value},{p:parent+"/at",a:st.at},{p:parent+"/by",a:st.by}]);toast("Saved");});
 main.addEventListener("click",function(e){
   var a=e.target.closest("[data-add]"),d=e.target.closest("[data-del]");
-  if(a){var tp=a.dataset.tpl.split(":"),obj=TPL[tp[0]](tp[1]),id=nid(tp[0].charAt(0)),st=stamp();obj.order=Date.now();obj.at=st.at;obj.by=st.by;doOps([{p:a.dataset.add+"/"+id,a:obj}]);render();
+  if(a){var tp=a.dataset.tpl.split(":"),obj=TPL[tp[0]](tp[1]),id=nid(tp[0].charAt(0)),st=stamp();obj.order=Date.now();obj.at=st.at;obj.by=st.by;if(tp[0]==="project"){selProj=id;remember();}doOps([{p:a.dataset.add+"/"+id,a:obj}]);render();
     var el=main.querySelector('[data-p^="'+a.dataset.add+"/"+id+'/"]');if(el)el.focus();return;}
   if(d){if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent="Confirm: remove "+d.dataset.what;setTimeout(function(){if(d.isConnected){d.classList.remove("arm");d.textContent="Remove";}},3500);return;}
     doOps([{p:d.dataset.del,a:null}]);render();toast("Removed. Ctrl+Z brings it back");}});
