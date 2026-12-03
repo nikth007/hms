@@ -15,7 +15,7 @@
    LAYOUT laptop: slim toolbar, cover with both portfolios side by side, full-width bands below; phone: one column in the same order */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121117);--ink:light-dark(#17141f,#ece9f2);--mute:light-dark(#5d586a,#a9a3b6);--rule:light-dark(#e3e0e9,#2c2937);--soft:light-dark(#f7f6f9,#1a1822);
---dh:light-dark(#4b2a6b,#c0a3df);--dhs:light-dark(#f3eef8,#1f1829);--pe:light-dark(#1f6b4f,#74c8a5);--pes:light-dark(#ecf5f0,#14231d);
+--dh:light-dark(#4b2a6b,#c0a3df);--dhs:light-dark(#f3eef8,#1f1829);--pe:light-dark(#1d4f8c,#8db4ea);--pes:light-dark(#edf2f9,#141b27);
 --on:light-dark(#2b7a4b,#62c48f);--watch:light-dark(#a8690f,#e2a94c);--stuck:light-dark(#bd3326,#f07d70);--done:light-dark(#4f5867,#9aa3b2);--tbc:light-dark(#8a8597,#8f8a9c);--ask:light-dark(#8a5e0c,#dcb05a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -107,6 +107,43 @@ body.editing .brand span{display:none}
 .gl .ic{flex:none;color:var(--stuck);transform:translateY(2px)}.gl .ic.ok{color:var(--on)}
 .gl.ga{flex-direction:column;gap:5px}.gl.ga .t{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* guide to colours and terms */
+.guide{border-top:1px solid var(--rule)}
+.guide h2{font-size:clamp(22px,2.4vw,28px)}
+.guide .lead{margin:4px 0 20px}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+.gg h3{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.gg h3:not(:first-child){margin-top:26px}
+.key{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:start;font-size:14px}
+.key .sw{display:grid;place-items:center;height:20px}
+.key .sw .dot{width:12px;height:12px}
+.key .sw .bx{width:16px;height:16px;border-radius:4px}
+.key b{font-weight:600}.key p{color:var(--mute);font-size:13.5px;margin-top:1px}
+.key .sw .lk{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:var(--bg)}
+.key .sw .msb{width:18px;height:13px;border:1.5px dashed var(--stuck);border-radius:3px}
+.key .sw .tg{font-size:10px;font-weight:600;color:var(--stuck);border:1px solid color-mix(in srgb,var(--stuck) 45%,var(--rule));border-radius:3px;padding:0 3px;line-height:15px}
+dl.terms{display:grid;grid-template-columns:10.5em minmax(0,1fr);font-size:14px}
+dl.terms dt,dl.terms dd{padding:9px 0;border-bottom:1px solid var(--rule)}
+dl.terms dt{font-weight:600;padding-right:16px}
+dl.terms dd .mute{font-size:13.5px}
+/* side panel for phones */
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgb(10 8 16/.45);opacity:0;transition:opacity .2s}
+.drawer.open .scrim{opacity:1}
+.dpanel{position:absolute;top:0;bottom:0;left:0;width:min(84vw,330px);background:var(--bg);box-shadow:4px 0 28px rgb(0 0 0/.18);transform:translateX(-102%);transition:transform .22s ease-out;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 env(safe-area-inset-bottom,0px)}
+.drawer.open .dpanel{transform:none}
+.dpanel header{display:flex;justify-content:space-between;align-items:center;padding:0 12px 10px 18px;border-bottom:1px solid var(--rule)}
+.dpanel header b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.dlist{overflow-y:auto;padding:8px 0 20px}
+.dlist button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:0;background:none;text-align:left;white-space:normal;padding:12px 18px;min-height:48px;font-size:16px;border-left:3px solid transparent}
+.dlist button[aria-current=true]{background:var(--soft);border-left-color:var(--ink);font-weight:600}
+.dlist button .n{margin-left:auto;font-size:12px;font-weight:600;border-radius:99px;padding:1px 7px;background:var(--soft);color:var(--mute)}
+.dlist button .n.red{background:color-mix(in srgb,var(--stuck) 14%,var(--bg));color:var(--stuck)}
+.dlist .sub{padding:10px 18px 10px 34px;min-height:44px;font-size:14.5px;color:var(--mute)}
+.dlist .sub[aria-current=true]{color:var(--ink);background:none;border-left-color:transparent;font-weight:600}
+.dlist hr{border:0;border-top:1px solid var(--rule);margin:8px 18px}
+.secbtn{display:none}
 /* projects: list and detail */
 .pm{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
 .rail{position:sticky;top:calc(var(--top,110px) + 14px);display:flex;flex-direction:column;border-top:2px solid var(--dh)}
@@ -130,7 +167,7 @@ a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);tex
 /* pills */
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--soft);white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
-.s-on .dot,.dot.k-on{background:var(--on)}.dot.k-watch{background:var(--watch)}.dot.k-stuck{background:var(--stuck)}.dot.k-done{background:var(--done)}.dot.k-tbc{border:1.5px solid var(--tbc)}.s-watch .dot{background:var(--watch)}.s-stuck .dot{background:var(--stuck)}.s-done .dot{background:var(--done)}.s-tbc .dot{border:1.5px solid var(--tbc)}.s-planned .dot,.dot.k-planned{border:2px solid var(--dh)}
+.s-on .dot,.dot.k-on{background:var(--on)}.s-watch .dot,.dot.k-watch{background:var(--watch)}.s-stuck .dot,.dot.k-stuck{background:var(--stuck)}.s-done .dot,.dot.k-done{background:var(--done)}.s-planned .dot,.dot.k-planned{box-shadow:inset 0 0 0 2px var(--mute)}.s-tbc .dot,.dot.k-tbc{border:1.5px dashed var(--tbc)}
 /* section heads */
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px;margin-bottom:22px}
 .sh .lead{max-width:760px;margin-top:8px;font-size:16px}
@@ -183,6 +220,7 @@ a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);tex
 .tag{font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:1px 7px;white-space:nowrap;text-decoration:none}
 .tag.held{color:var(--stuck);border-color:color-mix(in srgb,var(--stuck) 45%,var(--rule))}
 .tag.was{color:var(--mute)}
+.tag.stt{display:inline-flex;align-items:center;gap:5px}
 /* engagement */
 .measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:26px}
 .mea{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
@@ -198,8 +236,11 @@ a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);tex
 .card .tt{font-weight:600}
 .stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .stage i{height:5px;border-radius:3px;background:var(--rule)}
-.stage i.f{background:var(--pe)}
-.stage.hold i.f{background:var(--watch)}
+.stage i.f{background:var(--on)}
+.stage.k-watch i.f{background:var(--watch)}
+.stage.k-done i.f{background:var(--done)}
+.stage.k-planned i.f{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.slab .sw{display:inline-flex;align-items:center;gap:6px}
 .slab{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .addcol{border:1.5px dashed var(--rule);border-radius:12px;display:grid;place-items:center;min-height:120px}
 /* asks and actions */
@@ -239,14 +280,17 @@ body.editing .bar .wrap{flex-wrap:wrap}
 #xlsBtn,#shareBtn,#themeBtn{display:none}
 .menu .pop .mo{display:block}.menu .pop hr.mo{display:block}
 .bar .tb.editbar{order:5;flex-wrap:nowrap}.bar .me{order:4;flex:1 1 110px}.me input{width:100%;font-size:16px}
-.tab{font-size:14.5px;padding:11px 0 9px}.pdetail .proj{padding:16px}.pdetail .ph .nm{font-size:21px}.panel{min-height:calc(100svh - var(--top,100px))}
+.tabs{display:none}
+.secbtn{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:0;background:none;padding:10px 0;min-height:46px;font-size:15.5px;font-weight:600;text-align:left}
+.secbtn .lab{font-size:12px;font-weight:500;color:var(--mute);margin-left:auto}
+.gg{grid-template-columns:minmax(0,1fr)}dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dt{border-bottom:0;padding-bottom:0}dl.terms dd{padding-top:3px}.pdetail .proj{padding:16px}.pdetail .ph .nm{font-size:21px}.panel{min-height:calc(100svh - var(--top,100px))}
 body:not(.editing) .measures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mea{padding:10px 12px}.mea .v{font-size:22px}
 h1{font-size:38px}
 .dsk{display:none}
 body.editing .row{grid-template-columns:minmax(0,1fr)}
 body.editing .row>.ed:first-child{display:flex;align-items:center;gap:10px}body.editing .row>.ed:first-child select{width:auto;flex:1}.lanes{grid-template-columns:minmax(0,1fr);border-top:0}.lane{border-left:0;padding:12px 0;border-top:2px solid var(--dh)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.cu{grid-template-columns:minmax(0,1fr) auto}.cu .tx{grid-column:1/-1}.ed2{grid-template-columns:minmax(0,1fr)}.me input{width:120px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.bar,.tabbar,.rail,.menu,.lnk,.x,.addcol,.editbar{display:none!important}.panel,.pdetail .proj{display:block!important;min-height:0;animation:none}.pm{display:block}.pdetail .proj{margin-bottom:14px}.panel.tint-dh,.panel.tint-pe{background:none}.band{padding-block:16px}.tint-dh,.tint-pe{background:none}.proj,.gate,.bucket{break-inside:avoid}}
+@media print{.drawer,.bar,.tabbar,.rail,.menu,.lnk,.x,.addcol,.editbar{display:none!important}.panel,.pdetail .proj{display:block!important;min-height:0;animation:none}.pm{display:block}.pdetail .proj{margin-bottom:14px}.panel.tint-dh,.panel.tint-pe{background:none}.band{padding-block:16px}.tint-dh,.tint-pe{background:none}.proj,.gate,.bucket{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -280,7 +324,9 @@ body.editing .row>.ed:first-child{display:flex;align-items:center;gap:10px}body.
   <input type="file" id="impFile" accept="application/json,.json" hidden>
 </div></div>
 
-<div class="tabbar" id="tabbar"><div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections of the review"></nav></div></div>
+<div class="tabbar" id="tabbar"><div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections of the review"></nav>
+<button type="button" class="secbtn" id="secBtn" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="secName">Overview</span><span class="lab">All sections</span></button></div></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" data-close></div><nav class="dpanel" role="dialog" aria-modal="true" aria-label="Sections of the review"><header><b>Sections</b><button type="button" class="ib" data-close aria-label="Close sections"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="dlist" id="dlist"></div></nav></div>
 <main id="main"></main>
 
 <footer class="band foot"><div class="wrap">
@@ -384,6 +430,10 @@ var ASKT=[["Decision","Decision"],["Approval","Approval"],["Support","Support"],
 var ASKS=[["Open","Open"],["Agreed","Agreed"],["Deferred","Deferred"],["Closed","Closed"]];
 var ACTS=[["Open","Open"],["Done","Done"]];
 var PARTS=[["dh","Digital Health"],["pe","Patient Engagement"]];
+/* one colour meaning for every word used in the review */
+var KIND={"On track":"on","In progress":"on","Live":"on","Cleared":"on","Agreed":"on","Watch":"watch","On hold":"watch","Deferred":"watch","Stuck":"stuck","Escalated":"stuck","Done":"done","Closed":"done","Planned":"planned","To confirm":"tbc"};
+function kind(word,ctx){if(word==="Open")return ctx==="gate"?"stuck":"planned";return KIND[word]||"tbc";}
+function stt(word,ctx){return '<span class="tag stt"><i class="dot k-'+kind(word,ctx)+'"></i>'+esc(word)+'</span>';}
 
 /* ---------- state ---------- */
 var S=null,cur=null,editing=false,me="",live="connecting",es=null,queue=[],pending=false;
@@ -492,6 +542,52 @@ function glance(){
    +card("Bottlenecks","arc",G,"No bottlenecks recorded.")+card("Digital Health projects","projects",P,"No projects yet.")+card("For the Director","asks",A,"No open asks.")
    +'</div></section>';}
 
+function guide(){
+  function key(sw,name,what){return '<div class="key"><span class="sw">'+sw+'</span><div><b>'+name+'</b><p>'+what+'</p></div></div>';}
+  function d(k){return '<i class="dot k-'+k+'"></i>';}
+  var lk=function(c,svg){return '<span class="lk" style="background:var(--'+c+')">'+svg.replace(/18/g,"13")+'</span>';};
+  var colours='<h3>Portfolio colours</h3>'
+   +key('<span class="bx" style="background:var(--dh)"></span>',"Purple: Digital Health","Headings, tags and the tinted Transformation arc page.")
+   +key('<span class="bx" style="background:var(--pe)"></span>',"Blue: Patient Engagement","Headings, tags and the tinted Patient Engagement page.")
+   +'<h3>Status colours</h3>'
+   +key(d("on"),"Green: moving","On track, In progress, Live, Cleared, Agreed.")
+   +key(d("watch"),"Amber: needs attention","Watch, On hold, Deferred.")
+   +key(d("stuck"),"Red: blocked","Stuck, and any bottleneck that is Open or Escalated.")
+   +key(d("done"),"Grey: finished","Done, Closed.")
+   +key(d("planned"),"Hollow ring: not started or awaiting","Planned, and asks or actions still Open.")
+   +key(d("tbc"),"Dashed ring: not confirmed","To confirm.")
+   +'<h3>Other markers</h3>'
+   +key(lk("stuck",LOCK),"Red lock","A bottleneck still holding work. A green open lock means it is cleared.")
+   +key('<span class="tg">Held</span>',"Held by tag","The workstream is waiting on the bottleneck named in the tag.")
+   +key('<span class="msb"></span>',"Dashed red box","A milestone on the path ahead that cannot start until its bottleneck clears.")
+   +key('<b style="color:var(--stuck);font-family:\'Libre Caslon Text\',Georgia,serif;font-size:17px;font-weight:400">2</b>',"Red number","A count of stuck items or open bottlenecks.");
+  function t(term,def){return '<dt>'+term+'</dt><dd>'+def+'</dd>';}
+  var terms='<h3>Status of a project or workstream</h3><dl class="terms">'
+   +t("On track","Moving as planned. No help needed.")
+   +t("Watch","Moving, but could slip. Being followed closely.")
+   +t("Stuck","Cannot move until something outside the team is resolved, usually a bottleneck.")
+   +t("Planned","Agreed, but work has not started.")
+   +t("Done","Completed. It leaves the list at the next review.")
+   +t("To confirm","Status not yet confirmed by the owner.")
+   +'</dl><h3>Stage of a Patient Engagement activity</h3><dl class="terms">'
+   +t("Planned","Approved, not yet started.")
+   +t("In progress","Being created or set up.")
+   +t("Live","Published or running.")
+   +t("Done","Finished. It leaves the board at the next review.")
+   +t("On hold","Paused for now.")
+   +'</dl><h3>Other terms</h3><dl class="terms">'
+   +t("Transformation arc","How today\'s projects lead to the planned destination, and what stands in the way.")
+   +t("Bottleneck","One dependency outside Digital Health that holds several pieces of work at once. <span class=\"mute\">Open: still holding work. Escalated: raised for leadership help, still holding work. Cleared: resolved, work can move.</span>")
+   +t("Project","A body of work owned by Digital Health, made up of workstreams.")
+   +t("Workstream","One piece of work inside a project, with its own status.")
+   +t("Milestone","A step on the quarter-wise path ahead.")
+   +t("Bucket","A group of Patient Engagement activities, such as Digital campaigns.")
+   +t("Ask","Something needed from the Director. <span class=\"mute\">Decision, Approval, Support or For information. Open until the meeting settles it as Agreed, Deferred or Closed.</span>")
+   +t("Last review","What the item said at the previous review, shown for comparison.")
+   +t("From last review","Still open from the previous review, so carried forward.")
+   +'</dl>';
+  return '<section class="band guide" id="guide"><div class="wrap"><h2>Guide to colours and terms</h2><p class="lead mute">Each colour means the same thing on every page of this review.</p><div class="gg"><div>'+colours+'</div><div>'+terms+'</div></div></div></section>';}
+
 function arc(){
   var base="/reviews/"+cur+"/dh/arc",a=((R().dh||{}).arc)||{},items=allItems();
   var gs=gates().map(function(g){
@@ -499,7 +595,7 @@ function arc(){
     var heldMs=ord(a.miles).filter(function(m){return m.dependsOn===g.id&&m.status!=="Done";});
     var cls=g.status==="Cleared"?"cleared":"open",gp=base+"/gates/"+g.id;
     if(editing)return '<div class="gate '+cls+' ed">'+L("Bottleneck",ti(gp+"/title",g.title))+'<div class="ed2">'+L("Short name for tags",ti(gp+"/short",g.short))+L("Status",sl(gp+"/status",g.status||"Open",GATE,"Status"))+'</div><div class="ed2">'+L("Needed from",ti(gp+"/need",g.need))+L("Since",ti(gp+"/since",g.since))+'</div>'+L("Note",ta(gp+"/note",g.note))+'<p class="mute" style="font-size:13px">Holding '+held.length+' project items. Link items to this bottleneck from the Projects section.</p>'+del(gp,"this bottleneck")+'</div>';
-    return '<div class="gate '+cls+'"><div class="gh"><span class="lock">'+(g.status==="Cleared"?OPEN:LOCK)+'</span><div style="flex:1"><p class="gt">'+esc(g.title)+'</p><div style="margin-top:6px"><span class="pill s-'+(g.status==="Cleared"?"on":g.status==="Escalated"?"watch":"stuck")+'"><i class="dot"></i>'+esc(g.status||"Open")+'</span></div></div></div>'
+    return '<div class="gate '+cls+'"><div class="gh"><span class="lock">'+(g.status==="Cleared"?OPEN:LOCK)+'</span><div style="flex:1"><p class="gt">'+esc(g.title)+'</p><div style="margin-top:6px"><span class="pill s-'+kind(g.status||"Open","gate")+'"><i class="dot"></i>'+esc(g.status||"Open")+'</span></div></div></div>'
       +'<dl class="kv">'+(g.need?'<dt>Needed from</dt><dd>'+esc(g.need)+'</dd>':'')+(g.since?'<dt>Since</dt><dd>'+esc(g.since)+'</dd>':'')+'</dl>'+(g.note?'<p style="font-size:14px">'+esc(g.note)+'</p>':'')
       +'<div class="holds"><span class="lbl">'+(g.status==="Cleared"?"Released":"Holding")+' '+held.length+' project item'+(held.length===1?"":"s")+' and '+heldMs.length+' milestone'+(heldMs.length===1?"":"s")+'</span><div class="chips">'+held.map(function(i){return '<a class="chip" href="#" data-go="projects" data-sel="'+esc(i.pid)+'" title="'+esc(i.pname)+'">'+esc(i.title)+'</a>';}).join("")+'</div></div></div>';}).join("");
   var lanes=ord(a.lanes),ms=ord(a.miles);
@@ -544,7 +640,7 @@ function engagement(){
   var board=bs.map(function(b){var bp=base+"/buckets/"+b.id,its=ord(b.items);
     var cards=its.map(function(i){var ip=bp+"/items/"+i.id,si=STAGES.indexOf(i.stage),hold=i.stage==="On hold";
       if(editing)return '<div class="card ed">'+ti(ip+"/title",i.title,"Activity")+'<div class="ed2">'+L("Stage",sl(ip+"/stage",i.stage||"Planned",STAGEOPT,"Stage"))+L("Bucket",'<select data-move="'+esc(ip)+'" aria-label="Move to bucket">'+bopts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===b.id?" selected":"")+'>'+esc(o[1])+'</option>';}).join("")+'</select>')+'</div><div class="ed2">'+ti(ip+"/owner",i.owner,"Owner")+ti(ip+"/date",i.date,"Date or launch")+'</div>'+ta(ip+"/note",i.note,"Update or note")+del(ip,"this activity")+'</div>';
-      return '<div class="card"><p class="tt">'+esc(i.title||"Untitled")+'</p><div class="stage'+(hold?" hold":"")+'" aria-hidden="true">'+STAGES.map(function(s,k){return '<i class="'+(hold?(k===0?"f":""):(k<=si?"f":""))+'"></i>';}).join("")+'</div><p class="slab"><span>'+esc(i.stage||"Planned")+'</span><span>'+esc([i.owner,i.date].filter(Boolean).join(" · "))+'</span></p>'+(i.note?'<p>'+esc(i.note)+'</p>':'')+'</div>';}).join("");
+      return '<div class="card"><p class="tt">'+esc(i.title||"Untitled")+'</p><div class="stage k-'+kind(i.stage||"Planned")+'" aria-hidden="true">'+STAGES.map(function(s,k){return '<i class="'+(hold?(k===0?"f":""):(k<=Math.max(si,0)?"f":""))+'"></i>';}).join("")+'</div><p class="slab"><span class="sw"><i class="dot k-'+kind(i.stage||"Planned")+'"></i>'+esc(i.stage||"Planned")+'</span><span>'+esc([i.owner,i.date].filter(Boolean).join(" · "))+'</span></p>'+(i.note?'<p>'+esc(i.note)+'</p>':'')+'</div>';}).join("");
     return '<div class="bucket"><header>'+(editing?ti(bp+"/name",b.name,"Bucket name"):'<b>'+esc(b.name)+'</b>')+'<span>'+its.length+'</span></header>'+(cards||'<p class="empty">Nothing in this bucket yet.</p>')+(editing?'<div style="display:flex;justify-content:space-between;align-items:center">'+add(bp+"/items","peitem","Add an activity")+del(bp,its.length?"this bucket and its "+its.length+" activities":"this bucket")+'</div>':'')+'</div>';}).join("");
   return '<section class="band tint-pe part-pe" id="engagement"><div class="wrap"><div class="sh"><div><h2>Patient Engagement</h2><p class="lead mute">Digital marketing and branding, grouped by bucket. Buckets can be added, renamed or removed.</p></div></div>'
    +(ms.length||editing?'<div class="measures">'+meas+'</div>':'')+(editing?'<div style="margin:-14px 0 20px">'+add(base+"/measures","measure","Add a measure")+'</div>':'')
@@ -554,10 +650,10 @@ function asksActions(){
   var r=R(),base="/reviews/"+cur,asks=ord(r.asks),acts=ord(r.actions);
   var A=asks.map(function(a){var ap=base+"/asks/"+a.id;
     if(editing)return '<div class="ask ed"><div class="ed2">'+L("Portfolio",sl(ap+"/part",a.part||"dh",PARTS,"Portfolio"))+L("Type",sl(ap+"/type",a.type||"Decision",ASKT,"Type"))+'</div>'+L("The ask",ta(ap+"/text",a.text))+'<div class="ed2">'+L("State",sl(ap+"/state",a.state||"Open",ASKS,"State"))+L("Outcome in the meeting",ti(ap+"/outcome",a.outcome))+'</div>'+del(ap,"this ask")+'</div>';
-    return '<div class="ask"><div class="top"><span class="ptag '+(a.part==="pe"?"pe":"dh")+'">'+(a.part==="pe"?"Patient Engagement":"Digital Health")+'</span><span class="tag">'+esc(a.type||"Decision")+'</span><span class="tag">'+esc(a.state||"Open")+'</span>'+(a.carried?'<span class="tag was">From last review</span>':'')+'</div><p>'+esc(a.text)+'</p>'+(a.outcome?'<p class="mute" style="font-size:14px">Outcome: '+esc(a.outcome)+'</p>':'')+'</div>';}).join("");
+    return '<div class="ask"><div class="top"><span class="ptag '+(a.part==="pe"?"pe":"dh")+'">'+(a.part==="pe"?"Patient Engagement":"Digital Health")+'</span><span class="tag">'+esc(a.type||"Decision")+'</span>'+stt(a.state||"Open")+(a.carried?'<span class="tag was">From last review</span>':'')+'</div><p>'+esc(a.text)+'</p>'+(a.outcome?'<p class="mute" style="font-size:14px">Outcome: '+esc(a.outcome)+'</p>':'')+'</div>';}).join("");
   var T=acts.length||editing?'<div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>State</th>'+(editing?'<th></th>':'')+'</tr></thead><tbody>'+acts.map(function(x){var xp=base+"/actions/"+x.id;
       if(editing)return '<tr><td data-l="Action">'+ta(xp+"/text",x.text,"Action agreed")+'</td><td data-l="Owner">'+ti(xp+"/owner",x.owner,"Owner")+'</td><td data-l="Due">'+da(xp+"/due",x.due,"Due")+'</td><td data-l="State">'+sl(xp+"/state",x.state||"Open",ACTS,"State")+'</td><td>'+del(xp,"this action")+'</td></tr>';
-      return '<tr><td data-l="Action">'+esc(x.text)+(x.carried?' <span class="tag was">From last review</span>':'')+'</td><td data-l="Owner">'+esc(x.owner)+'</td><td data-l="Due" class="nw">'+esc(x.due?shortD(x.due):"")+'</td><td data-l="State">'+esc(x.state||"Open")+'</td></tr>';}).join("")+'</tbody></table></div>':'<p class="empty">Actions agreed in the meeting are recorded here, and open ones carry into the next review.</p>';
+      return '<tr><td data-l="Action">'+esc(x.text)+(x.carried?' <span class="tag was">From last review</span>':'')+'</td><td data-l="Owner">'+esc(x.owner)+'</td><td data-l="Due" class="nw">'+esc(x.due?shortD(x.due):"")+'</td><td data-l="State">'+stt(x.state||"Open")+'</td></tr>';}).join("")+'</tbody></table></div>':'<p class="empty">Actions agreed in the meeting are recorded here, and open ones carry into the next review.</p>';
   return '<section class="band" id="asks"><div class="wrap two"><div><h2 style="margin-bottom:16px">For the Director</h2><div class="asks">'+(A||'<p class="empty">No asks this time.</p>')+'</div>'+add(base+"/asks","ask","Add an ask")+'</div>'
    +'<div><h2 style="margin-bottom:16px">Decisions and actions</h2>'+T+add(base+"/actions","action","Add an action")+'</div></div></section>';}
 
@@ -577,14 +673,29 @@ function remember(){try{sessionStorage.setItem("smf_fr_tab",tab);sessionStorage.
 function showTab(id,focus){if(!TABS.some(function(t){return t[0]===id;}))return;var changed=id!==tab;tab=id;remember();
   Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){var on=b.dataset.go===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();if(on&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"});});
   Array.prototype.forEach.call(main.querySelectorAll(".panel"),function(p){p.classList.toggle("on",p.id==="tab-"+id);});
+  $("secName").textContent=(TABS.filter(function(t){return t[0]===id;})[0]||TABS[0])[1];
+  Array.prototype.forEach.call($("dlist").querySelectorAll("button:not(.sub)"),function(b){b.setAttribute("aria-current",b.dataset.go===id);});
   if(changed)window.scrollTo(0,0);}
 function showProj(id){selProj=id;remember();
   Array.prototype.forEach.call(main.querySelectorAll(".rail button"),function(b){b.setAttribute("aria-current",b.dataset.sel===id);});
+  Array.prototype.forEach.call($("dlist").querySelectorAll(".sub[data-sel]"),function(b){b.setAttribute("aria-current",tab==="projects"&&b.dataset.sel===id);});
   Array.prototype.forEach.call(main.querySelectorAll(".pdetail .proj"),function(a){a.classList.toggle("sel",a.id==="p-"+id);});
   var d=main.querySelector(".pdetail"),top=d&&d.getBoundingClientRect().top,lim=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||110)+10;
   if(d&&(top<lim||top>innerHeight*0.6))window.scrollTo(0,Math.max(0,scrollY+top-lim));}
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go],[data-sel]");if(!g||g.closest(".menu"))return;e.preventDefault();
-  if(g.dataset.go)showTab(g.dataset.go);if(g.dataset.sel)showProj(g.dataset.sel);});
+  var inD=!!g.closest("#drawer");if(inD)closeDrawer(true);
+  if(g.dataset.go)showTab(g.dataset.go);if(g.dataset.sel)showProj(g.dataset.sel);
+  if(g.dataset.guide){var gd=$("guide");if(gd)window.scrollTo(0,Math.max(0,scrollY+gd.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||100)));}});
+/* side panel of sections on phones */
+var drawer=$("drawer");
+function openDrawer(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");$("secBtn").setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";
+  setTimeout(function(){var c=drawer.querySelector('.dlist button[aria-current=true]')||drawer.querySelector(".dlist button");if(c)c.focus();},60);}
+function closeDrawer(silent){if(!drawer.classList.contains("open"))return;drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");$("secBtn").setAttribute("aria-expanded","false");document.documentElement.style.overflow="";if(!silent)$("secBtn").focus();}
+$("secBtn").addEventListener("click",openDrawer);
+drawer.addEventListener("click",function(e){if(e.target.closest("[data-close]"))closeDrawer();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();
+  if(e.key==="Tab"&&drawer.classList.contains("open")){var f=drawer.querySelectorAll("button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+addEventListener("resize",function(){if(innerWidth>700)closeDrawer(true);});
 $("tabs").addEventListener("keydown",function(e){var i=TABS.map(function(t){return t[0];}).indexOf(tab),n=TABS.length,j=-1;
   if(e.key==="ArrowRight")j=(i+1)%n;else if(e.key==="ArrowLeft")j=(i-1+n)%n;else if(e.key==="Home")j=0;else if(e.key==="End")j=n-1;
   if(j>=0){e.preventDefault();showTab(TABS[j][0],true);}});
@@ -602,8 +713,14 @@ function render(){
   var cnt={arc:[openG,openG>0],projects:[ord((r.dh||{}).projects).length,0],engagement:[peN,0],asks:[ord(r.asks).filter(function(a){return(a.state||"Open")==="Open";}).length,0]};
   if(!TABS.some(function(t){return t[0]===tab;}))tab="overview";
   $("tabs").innerHTML=TABS.map(function(t){var c=cnt[t[0]];return '<button type="button" class="tab" role="tab" id="t-'+t[0]+'" aria-controls="tab-'+t[0]+'" aria-selected="'+(t[0]===tab)+'" tabindex="'+(t[0]===tab?0:-1)+'" data-go="'+t[0]+'">'+t[1]+(c&&c[0]?'<span class="n'+(c[1]?" red":"")+'">'+c[0]+'</span>':'')+'</button>';}).join("");
+  var ps0=ord((r.dh||{}).projects),sp=curProj(ps0);
+  $("dlist").innerHTML=TABS.map(function(t){var c=cnt[t[0]];
+    var b='<button type="button" data-go="'+t[0]+'" aria-current="'+(t[0]===tab)+'">'+t[1]+(c&&c[0]?'<span class="n'+(c[1]?" red":"")+'">'+c[0]+'</span>':'')+'</button>';
+    if(t[0]==="projects")b+=ps0.map(function(p){var st=ord(p.items).filter(function(i){return i.status==="stuck";}).length;return '<button type="button" class="sub" data-go="projects" data-sel="'+esc(p.id)+'" aria-current="'+(tab==="projects"&&p.id===sp)+'"><i class="dot k-'+esc(p.status||"tbc")+'"></i>'+esc(p.name||"Untitled project")+(st?'<span class="n red">'+st+'</span>':'')+'</button>';}).join("");
+    return b;}).join("")+'<hr><button type="button" class="sub" data-go="overview" data-guide="1">Guide to colours and terms</button>';
+  $("secName").textContent=(TABS.filter(function(t){return t[0]===tab;})[0]||TABS[0])[1];
   function panel(id,cls,html){return '<div class="panel'+(cls?" "+cls:"")+(id===tab?" on":"")+'" id="tab-'+id+'" role="tabpanel" aria-labelledby="t-'+id+'">'+html+'</div>';}
-  main.innerHTML=panel("overview","",cover()+glance())+panel("arc","tint-dh",arc())+panel("projects","",projects())+panel("engagement","tint-pe",engagement())+panel("asks","",asksActions()+ahead());
+  main.innerHTML=panel("overview","",cover()+glance()+guide())+panel("arc","tint-dh",arc())+panel("projects","",projects())+panel("engagement","tint-pe",engagement())+panel("asks","",asksActions()+ahead());
   var last=latestStamp();$("stamp").textContent=last?("Last updated "+new Date(last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No changes yet";$("stamp").title=last?("Last change"+(last.by?" by "+last.by:"")+", "+new Date(last.at).toLocaleString("en-GB")):"";
   document.title="SMF Fortnightly Review, "+shortD(cur);}
 function latestStamp(){var best=null;(function walk(o){if(!o||typeof o!=="object")return;if(o.at&&(!best||o.at>best.at))best={at:o.at,by:o.by};for(var k in o)if(typeof o[k]==="object")walk(o[k]);})(R());return best;}
