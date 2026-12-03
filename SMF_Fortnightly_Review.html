@@ -107,7 +107,7 @@ body.editing .brand span{display:none}
 .gl .ic{flex:none;color:var(--stuck);transform:translateY(2px)}.gl .ic.ok{color:var(--on)}
 .gl.ga{flex-direction:column;gap:5px}.gl.ga .t{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-/* Clinical Lead's remarks */
+/* HoD remarks */
 .rmband{padding-top:0}
 .rmk{border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:10px;background:var(--bg);padding:14px 18px 14px 16px;margin-top:22px}
 .proj .rmk{margin-top:6px;border-radius:8px}
@@ -560,18 +560,18 @@ function glance(){
    +card("Bottlenecks","arc",G,"No bottlenecks recorded.")+card("Digital Health projects","projects",P,"No projects yet.")+card("For the Director","asks",A,"No open asks.")
    +'</div></section>';}
 
-/* remarks from the Clinical Lead: one per section and one per project, kept with each review */
+/* remarks from the HoD: one per section and one per project, kept with each review */
 var RMK={overall:"on this review as a whole",arc:"on the transformation arc",pe:"on Patient Engagement",asks:"on asks and actions"};
 var openRk=null,rkDraft={};
 function rkLabel(key){if(RMK[key])return RMK[key];var p=((R().dh||{}).projects||{})[key.slice(5)];return "on "+(p&&p.name?p.name:"this project");}
 function remark(key){
   var p="/reviews/"+cur+"/remarks/"+key,m=(R().remarks||{})[key]||{},pv=prevRev(),pm=pv&&pv.remarks&&pv.remarks[key]&&pv.remarks[key].text;
-  var head='<div class="rh"><span class="rl">Clinical Lead\'s remarks</span><span class="rs">'+esc(rkLabel(key))+'</span>';
+  var head='<div class="rh"><span class="rl">HoD remarks</span><span class="rs">'+esc(rkLabel(key))+'</span>';
   var prev=pm?'<p class="rp"><b>At the last review:</b> '+esc(pm)+'</p>':'';
   var foot=m.text&&m.at?'<p class="rf">Updated '+esc(new Date(m.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+(m.by?' by '+esc(m.by):'')+'</p>':'';
-  if(editing)return '<div class="rmk ed has" id="rk-'+esc(key)+'">'+head+'</div>'+ta(p+"/text",m.text,"Remarks from the Clinical Lead")+foot+prev+'</div>';
+  if(editing)return '<div class="rmk ed has" id="rk-'+esc(key)+'">'+head+'</div>'+ta(p+"/text",m.text,"Remarks from the HoD")+foot+prev+'</div>';
   if(openRk===key){var v=rkDraft[key]!=null?rkDraft[key]:(m.text||"");
-    return '<div class="rmk" id="rk-'+esc(key)+'">'+head+'</div><textarea data-rkta="'+esc(key)+'" aria-label="Clinical Lead\'s remarks '+esc(rkLabel(key))+'" placeholder="Write the remarks here">'+esc(v)+'</textarea><div class="rbtns"><button type="button" data-rkcancel="'+esc(key)+'">Cancel</button><button type="button" class="pri" data-rksave="'+esc(key)+'">Save remarks</button></div>'+prev+'</div>';}
+    return '<div class="rmk" id="rk-'+esc(key)+'">'+head+'</div><textarea data-rkta="'+esc(key)+'" aria-label="HoD remarks '+esc(rkLabel(key))+'" placeholder="Write the remarks here">'+esc(v)+'</textarea><div class="rbtns"><button type="button" data-rkcancel="'+esc(key)+'">Cancel</button><button type="button" class="pri" data-rksave="'+esc(key)+'">Save remarks</button></div>'+prev+'</div>';}
   return '<div class="rmk'+(m.text?" has":"")+'" id="rk-'+esc(key)+'">'+head+'<button type="button" class="lnk" data-rkopen="'+esc(key)+'">'+(m.text?"Edit":"Add remarks")+'</button></div>'
    +(m.text?'<p class="rt">'+esc(m.text)+'</p>'+foot:'<p class="empty">No remarks yet.</p>')+prev+'</div>';}
 function remarkBand(key){return '<section class="band rmband"><div class="wrap">'+remark(key)+'</div></section>';}
@@ -601,7 +601,7 @@ function guide(){
    +'<h3>Other markers</h3>'
    +key(lk("stuck",LOCK),"Red lock","A bottleneck still holding work. A green open lock means it is cleared.")
    +key('<span class="tg">Held</span>',"Held by tag","The workstream is waiting on the bottleneck named in the tag.")
-   +key('<span class="rbar"></span>',"Black side bar","Remarks from the Clinical Lead, at the end of each section and each project.")
+   +key('<span class="rbar"></span>',"Black side bar","Remarks from the HoD, at the end of each section and each project.")
    +key('<span class="msb"></span>',"Dashed red box","A milestone on the path ahead that cannot start until its bottleneck clears.")
    +key('<b style="color:var(--stuck);font-family:\'Libre Caslon Text\',Georgia,serif;font-size:17px;font-weight:400">2</b>',"Red number","A count of stuck items or open bottlenecks.");
   function t(term,def){return '<dt>'+term+'</dt><dd>'+def+'</dd>';}
@@ -626,7 +626,7 @@ function guide(){
    +t("Milestone","A step on the quarter-wise path ahead.")
    +t("Bucket","A group of Patient Engagement activities, such as Digital campaigns.")
    +t("Ask","Something needed from the Director. <span class=\"mute\">Decision, Approval, Support or For information. Open until the meeting settles it as Agreed, Deferred or Closed.</span>")
-   +t("Remarks","The Clinical Lead\'s comments on a section or project for this review. Earlier remarks show below for comparison.")
+   +t("Remarks","The HoD\'s comments on a section or project for this review. Earlier remarks show below for comparison.")
    +t("Last review","What the item said at the previous review, shown for comparison.")
    +t("From last review","Still open from the previous review, so carried forward.")
    +'</dl>';
@@ -871,7 +871,7 @@ function reviewSheets(){
   sh.push({n:"Asks",h:["Portfolio","Type","State","Ask","Outcome","From last review"],w:[20,14,12,80,50,16],rows:ord(r.asks).map(function(x){return[PL[x.part]||"Digital Health",x.type||"",x.state||"Open",x.text||"",x.outcome||"",x.carried?"Yes":""];})});
   sh.push({n:"Actions",h:["Action","Owner","Due","State","From last review"],w:[80,22,14,12,16],rows:ord(r.actions).map(function(x){return[x.text||"",x.owner||"",x.due||"",x.state||"Open",x.carried?"Yes":""];})});
   var rm=r.remarks||{},rk=["overall","arc"].concat(ord(dh.projects).map(function(p){return "proj_"+p.id;})).concat(["pe","asks"]);
-  sh.push({n:"Remarks",h:["Section","Clinical Lead's remarks","Updated by","Updated on"],w:[34,90,20,20],rows:rk.filter(function(k){return rm[k]&&rm[k].text;}).map(function(k){var lab=rkLabel(k).replace(/^on /,"");return[lab.charAt(0).toUpperCase()+lab.slice(1),rm[k].text,rm[k].by||"",rm[k].at?new Date(rm[k].at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):""];})});
+  sh.push({n:"Remarks",h:["Section","HoD remarks","Updated by","Updated on"],w:[34,90,20,20],rows:rk.filter(function(k){return rm[k]&&rm[k].text;}).map(function(k){var lab=rkLabel(k).replace(/^on /,"");return[lab.charAt(0).toUpperCase()+lab.slice(1),rm[k].text,rm[k].by||"",rm[k].at?new Date(rm[k].at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):""];})});
   sh.push({n:"Coming up",h:["Date","What"],w:[16,80],rows:ord(r.upcoming).sort(function(p,q){return String(p.date).localeCompare(String(q.date));}).map(function(u){return[u.date||"",u.text||""];})});
   return sh;}
 function buildXlsx(){
