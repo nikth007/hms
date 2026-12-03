@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SMF Fortnightly Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the review pack the Clinical Lead walks the Director through every two weeks
+   IDEA a printed board pack that renews itself: same sections every fortnight, live underneath
+   PICTURE the transformation arc: bottlenecks drawn as gates, the projects they hold, and the quarters they unlock
+   COLOUR white ground, near-black ink, SMF purple for Digital Health, SMF green for Patient Engagement, status in green, amber, red
+   TYPE Libre Caslon Text for titles and figures, Inter for the working text
+   LAYOUT laptop: slim toolbar, cover with both portfolios side by side, full-width bands below; phone: one column in the same order */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121117);--ink:light-dark(#17141f,#ece9f2);--mute:light-dark(#5d586a,#a9a3b6);--rule:light-dark(#e3e0e9,#2c2937);--soft:light-dark(#f7f6f9,#1a1822);
+--dh:light-dark(#4b2a6b,#c0a3df);--dhs:light-dark(#f3eef8,#1f1829);--pe:light-dark(#1d4f8c,#8db4ea);--pes:light-dark(#edf2f9,#141b27);
+--on:light-dark(#2b7a4b,#62c48f);--watch:light-dark(#a8690f,#e2a94c);--stuck:light-dark(#bd3326,#f07d70);--done:light-dark(#4f5867,#9aa3b2);--tbc:light-dark(#8a8597,#8f8a9c);--ask:light-dark(#8a5e0c,#dcb05a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top,110px) + 10px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+h1{font-size:clamp(34px,4.6vw,50px);line-height:1.04;margin:6px 0 0}
+h2{font-size:clamp(26px,3vw,32px);line-height:1.1;margin:0}
+h3{font-size:15px;font-weight:600;margin:0}
+p{margin:0}
+a{color:inherit}
+.mute{color:var(--mute)}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:10px}
+.brand{font-weight:600;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--mute);font-weight:400}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input,textarea{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:58px;field-sizing:content}
+button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:38px;white-space:nowrap}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.lnk{border:0;background:none;padding:4px 0;min-height:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+button.x{border:0;background:none;color:var(--mute);padding:2px 4px;min-height:0;font-size:13px}
+button.x.arm{color:var(--stuck);font-weight:600}
+#rev{width:auto;min-width:190px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--tbc)}
+.live.on i{background:var(--on)}.live.off i{background:var(--stuck)}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ib{min-width:38px;padding:7px 9px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ib svg{flex:none}
+.ib:disabled{opacity:.4;cursor:default;border-color:var(--rule)}
+.menu{position:relative}
+.menu>summary{list-style:none;cursor:pointer;border:1px solid var(--rule);border-radius:6px;padding:7px 12px;min-height:38px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary:hover{border-color:var(--ink)}
+.menu[open]>summary{border-color:var(--ink)}
+.menu .pop{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.12);padding:6px;display:grid;min-width:210px;z-index:30}
+.menu .pop button{border:0;text-align:left;border-radius:5px;padding:8px 10px;min-height:0}
+.menu .pop button:hover{background:var(--soft)}
+.menu .pop .mo{display:none}
+.menu .pop hr{border:0;border-top:1px solid var(--rule);margin:4px 2px}
+.status{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.upd{font-size:12px;color:var(--mute);white-space:nowrap}
+body.editing .brand span{display:none}
+.me{display:flex;align-items:center;gap:6px;font-size:13px}.me input{width:130px;font-size:14px;padding:5px 8px}
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
+.kick{font-size:15px;color:var(--mute)}
+.meta{margin-top:14px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 18px}
+/* tabs */
+.tabbar{position:sticky;top:var(--barh,59px);z-index:15;background:var(--bg);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tabs{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-radius:0;background:none;padding:13px 0 11px;min-height:0;font-size:15px;color:var(--mute);border-bottom:2.5px solid transparent;display:inline-flex;align-items:center;gap:7px}
+.tab:hover{color:var(--ink);border-color:var(--rule)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tab .n{font-size:12px;font-weight:600;min-width:20px;text-align:center;border-radius:99px;padding:1px 6px;background:var(--soft);color:var(--mute)}
+.tab .n.red{background:color-mix(in srgb,var(--stuck) 14%,var(--bg));color:var(--stuck)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel{display:none;min-height:calc(100svh - var(--top,110px))}
+.panel.on{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.panel.tint-dh{background:var(--dhs)}.panel.tint-pe{background:var(--pes)}
+/* overview */
+.ovtop{padding-bottom:clamp(18px,2.5vw,28px)}
+.cover{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,28px)}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 30px}
+.chead .meta{margin-top:0;flex-direction:column;align-items:flex-end;gap:2px}
+.cover .sum{border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sum .srow{border:1px solid var(--rule);border-top:3px solid var(--dh);border-radius:12px;padding:16px 18px}
+.sum .srow.pe{border-top-color:var(--pe)}
+.sum .srow .hl{min-height:2.9em}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.gc{border:1px solid var(--rule);border-radius:12px;padding:14px 18px 8px;background:var(--bg)}
+.gc>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.gc>header h3{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.gc>header a{font-size:13px;color:var(--mute);text-decoration:none}.gc>header a:hover{color:var(--ink)}
+.gl{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule);text-decoration:none}
+.gc>header+.gl{border-top:0}
+.gl:hover .t{text-decoration:underline;text-underline-offset:3px}
+.gl .t{flex:1;font-size:14.5px;font-weight:500;line-height:1.35}
+.gl .m{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.gl .m.red{color:var(--stuck)}
+.gl .ic{flex:none;color:var(--stuck);transform:translateY(2px)}.gl .ic.ok{color:var(--on)}
+.gl.ga{flex-direction:column;gap:5px}.gl.ga .t{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* HoD remarks */
+.rmband{padding-top:0}
+.rmk{border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:10px;background:var(--bg);padding:14px 18px 14px 16px;margin-top:22px}
+.proj .rmk{margin-top:6px;border-radius:8px}
+.rh{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.rl{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.rs{font-size:13px;color:var(--mute)}
+.rh button.lnk{margin-left:auto;font-size:13.5px}
+.rt{white-space:pre-wrap;margin-top:8px;font-size:15px;line-height:1.5}
+.rf{font-size:12.5px;color:var(--mute);margin-top:6px}
+.rmk .empty{margin-top:6px;font-size:14px}
+.rp{font-size:13.5px;color:var(--mute);margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);white-space:pre-wrap}
+.rp b{font-weight:600}
+.rmk textarea{width:100%;min-height:104px;margin-top:10px;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.rmk textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.rbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.key .sw .rbar{width:5px;height:18px;border-radius:2px;background:var(--ink)}
+@media print{.rmk button,.rmk .empty{display:none}.rmk:not(.has){display:none}}
+/* guide to colours and terms */
+.guide{border-top:1px solid var(--rule)}
+.guide h2{font-size:clamp(22px,2.4vw,28px)}
+.guide .lead{margin:4px 0 20px}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+.gg h3{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.gg h3:not(:first-child){margin-top:26px}
+.key{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:start;font-size:14px}
+.key .sw{display:grid;place-items:center;height:20px}
+.key .sw .dot{width:12px;height:12px}
+.key .sw .bx{width:16px;height:16px;border-radius:4px}
+.key b{font-weight:600}.key p{color:var(--mute);font-size:13.5px;margin-top:1px}
+.key .sw .lk{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:var(--bg)}
+.key .sw .msb{width:18px;height:13px;border:1.5px dashed var(--stuck);border-radius:3px}
+.key .sw .tg{font-size:10px;font-weight:600;color:var(--stuck);border:1px solid color-mix(in srgb,var(--stuck) 45%,var(--rule));border-radius:3px;padding:0 3px;line-height:15px}
+dl.terms{display:grid;grid-template-columns:10.5em minmax(0,1fr);font-size:14px}
+dl.terms dt,dl.terms dd{padding:9px 0;border-bottom:1px solid var(--rule)}
+dl.terms dt{font-weight:600;padding-right:16px}
+dl.terms dd .mute{font-size:13.5px}
+/* side panel for phones */
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgb(10 8 16/.45);opacity:0;transition:opacity .2s}
+.drawer.open .scrim{opacity:1}
+.dpanel{position:absolute;top:0;bottom:0;left:0;width:min(84vw,330px);background:var(--bg);box-shadow:4px 0 28px rgb(0 0 0/.18);transform:translateX(-102%);transition:transform .22s ease-out;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 env(safe-area-inset-bottom,0px)}
+.drawer.open .dpanel{transform:none}
+.dpanel header{display:flex;justify-content:space-between;align-items:center;padding:0 12px 10px 18px;border-bottom:1px solid var(--rule)}
+.dpanel header b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.dlist{overflow-y:auto;padding:8px 0 20px}
+.dlist button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:0;background:none;text-align:left;white-space:normal;padding:12px 18px;min-height:48px;font-size:16px;border-left:3px solid transparent}
+.dlist button[aria-current=true]{background:var(--soft);border-left-color:var(--ink);font-weight:600}
+.dlist button .n{margin-left:auto;font-size:12px;font-weight:600;border-radius:99px;padding:1px 7px;background:var(--soft);color:var(--mute)}
+.dlist button .n.red{background:color-mix(in srgb,var(--stuck) 14%,var(--bg));color:var(--stuck)}
+.dlist .sub{padding:10px 18px 10px 34px;min-height:44px;font-size:14.5px;color:var(--mute)}
+.dlist .sub[aria-current=true]{color:var(--ink);background:none;border-left-color:transparent;font-weight:600}
+.dlist hr{border:0;border-top:1px solid var(--rule);margin:8px 18px}
+.secbtn{display:none}
+/* projects: list and detail */
+.pm{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.rail{position:sticky;top:calc(var(--top,110px) + 14px);display:flex;flex-direction:column;border-top:2px solid var(--dh)}
+.rail button{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;text-align:left;white-space:normal;padding:11px 12px 11px 14px;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;border-left:3px solid transparent}
+.rail button:hover{background:var(--soft)}
+.rail button[aria-current=true]{background:var(--dhs);border-left-color:var(--dh)}
+.rail .rn{font-weight:600;font-size:14.5px;line-height:1.3}
+.rail .rm{grid-column:2;font-size:12.5px;color:var(--mute)}.rail .rm b{color:var(--stuck);font-weight:600}
+.pdetail .proj{display:none}.pdetail .proj.sel{display:flex}
+.pdetail .proj{padding:20px 24px}
+.pdetail .ph .nm{font-size:24px}
+.sum{border-top:2px solid var(--ink)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.srow .nm{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px}
+.srow.dh .nm{color:var(--dh)}.srow.pe .nm{color:var(--pe)}
+.srow .hl{grid-column:1/-1;font-size:15px}
+.figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.fg b{display:block;font:400 28px/1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
+.fg span{font-size:12.5px;color:var(--mute)}
+.fg.red b{color:var(--stuck)}
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--soft);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.s-on .dot,.dot.k-on{background:var(--on)}.s-watch .dot,.dot.k-watch{background:var(--watch)}.s-stuck .dot,.dot.k-stuck{background:var(--stuck)}.s-done .dot,.dot.k-done{background:var(--done)}.s-planned .dot,.dot.k-planned{box-shadow:inset 0 0 0 2px var(--mute)}.s-tbc .dot,.dot.k-tbc{border:1.5px dashed var(--tbc)}
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px;margin-bottom:22px}
+.sh .lead{max-width:760px;margin-top:8px;font-size:16px}
+.tint-dh{background:var(--dhs)}.tint-pe{background:var(--pes)}
+.part-dh h2{color:var(--dh)}.part-pe h2{color:var(--pe)}
+/* arc */
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.gate{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.gate.open{border-color:color-mix(in srgb,var(--stuck) 40%,var(--rule))}
+.gate .gh{display:flex;gap:12px;align-items:flex-start}
+.lock{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--dh);color:var(--bg)}
+.gate.open .lock{background:var(--stuck)}
+.gate.cleared .lock{background:var(--on)}
+.gate .gt{font-weight:600;font-size:16px;line-height:1.3}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:3px 10px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.holds{border-top:1px dashed var(--rule);padding-top:10px}
+.holds .lbl{font-size:13px;color:var(--mute);display:block;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--rule);border-radius:6px;padding:4px 8px;background:var(--soft);text-decoration:none}
+.gate.open .chip{border-color:color-mix(in srgb,var(--stuck) 35%,var(--rule))}
+.road{margin-top:26px}
+.road h3{margin-bottom:12px}
+.lanes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;border-top:2px solid var(--dh)}
+.lane{padding:12px 14px 4px;border-left:1px solid var(--rule)}
+.lane:first-child{border-left:0;padding-left:0}
+.lane .lh b{display:block;font-weight:600}
+.lane .lh span{font-size:13px;color:var(--mute)}
+.ms{margin-top:10px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.ms.locked{border:1.5px dashed var(--stuck)}
+.ms .wt{font-size:12.5px;color:var(--stuck);display:flex;gap:5px;align-items:center}
+.ms.free .wt{color:var(--on)}
+.ms.done{opacity:.75}
+.empty{font-size:13.5px;color:var(--mute);padding:8px 0}
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.proj{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;align-items:baseline}
+.ph .nm{font-family:"Libre Caslon Text",Georgia,serif;font-size:21px;line-height:1.2}
+.hist{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:var(--mute)}
+.hist .dot{width:8px;height:8px}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule)}
+.row .st{font-size:13px;font-weight:600;display:flex;gap:6px;align-items:baseline}
+.row .st .dot{transform:translateY(-1px)}
+.row .tt{font-weight:600}
+.row .up{font-size:14px;margin-top:2px}
+.row .lst{font-size:13.5px;color:var(--mute);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:1px 7px;white-space:nowrap;text-decoration:none}
+.tag.held{color:var(--stuck);border-color:color-mix(in srgb,var(--stuck) 45%,var(--rule))}
+.tag.was{color:var(--mute)}
+.tag.stt{display:inline-flex;align-items:center;gap:5px}
+/* engagement */
+.measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:26px}
+.mea{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.mea .v{font:400 28px/1.1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums;margin-top:4px}
+.mea .c{font-size:13px;color:var(--mute);margin-top:3px}
+.mea .c.up{color:var(--on)}.mea .c.dn{color:var(--stuck)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.bucket{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bucket>header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid var(--pe);padding-bottom:8px}
+.bucket>header b{font-size:15px}
+.bucket>header span{font-size:13px;color:var(--mute)}
+.card{border:1px solid var(--rule);border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.card .tt{font-weight:600}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.stage i{height:5px;border-radius:3px;background:var(--rule)}
+.stage i.f{background:var(--on)}
+.stage.k-watch i.f{background:var(--watch)}
+.stage.k-done i.f{background:var(--done)}
+.stage.k-planned i.f{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.slab .sw{display:inline-flex;align-items:center;gap:6px}
+.slab{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.addcol{border:1.5px dashed var(--rule);border-radius:12px;display:grid;place-items:center;min-height:120px}
+/* asks and actions */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.asks{display:flex;flex-direction:column;gap:10px}
+.ask{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ask .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ptag{font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;color:var(--bg)}
+.ptag.dh{background:var(--dh)}.ptag.pe{background:var(--pe)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.nw{white-space:nowrap}
+.ahead{padding-top:4px;font-size:14px;color:var(--mute)}.ahead h3{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}.ahead .cu b{font-weight:500;color:var(--ink)}
+.cu{display:grid;grid-template-columns:minmax(12em,max-content) minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.cu b{white-space:nowrap}
+/* editing */
+.ed{display:grid;gap:6px;align-content:start}
+body.editing .row{grid-template-columns:9.5em minmax(0,1fr)}
+.ed2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.fl{display:grid;gap:3px}.fl>span{font-size:12px;color:var(--mute)}
+.editbar{display:none}
+body.editing .editbar{display:flex}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+@media(max-width:960px){.cover,.two,.cover .sum{grid-template-columns:minmax(0,1fr)}.chead .meta{align-items:flex-start}.sum .srow .hl{min-height:0}.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}.projs{grid-template-columns:minmax(0,1fr)}.glance{grid-template-columns:minmax(0,1fr)}.pm{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;border-top:0;gap:8px;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px)}.rail::-webkit-scrollbar{display:none}.rail button{flex:none;max-width:240px;border:1px solid var(--rule);border-radius:10px}.rail button[aria-current=true]{border-color:var(--dh)}}
+@media(max-width:700px){
+.bar .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}
+body.editing .bar .wrap{flex-wrap:wrap}
+.brand{margin-right:0;order:0}.brand span{display:none}
+.status{order:1;margin-right:auto}.status .live span,.upd{display:none}.live i{width:9px;height:9px}
+#rev{order:2;min-width:0;width:auto;flex:0 1 auto;max-width:170px}
+.bar .tb:not(.editbar){order:3;flex-wrap:nowrap}
+#xlsBtn,#shareBtn,#themeBtn{display:none}
+.menu .pop .mo{display:block}.menu .pop hr.mo{display:block}
+.bar .tb.editbar{order:5;flex-wrap:nowrap}.bar .me{order:4;flex:1 1 110px}.me input{width:100%;font-size:16px}
+.tabs{display:none}
+.secbtn{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:0;background:none;padding:10px 0;min-height:46px;font-size:15.5px;font-weight:600;text-align:left}
+.secbtn .lab{font-size:12px;font-weight:500;color:var(--mute);margin-left:auto}
+.gg{grid-template-columns:minmax(0,1fr)}dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dt{border-bottom:0;padding-bottom:0}dl.terms dd{padding-top:3px}.pdetail .proj{padding:16px}.pdetail .ph .nm{font-size:21px}.panel{min-height:calc(100svh - var(--top,100px))}
+body:not(.editing) .measures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mea{padding:10px 12px}.mea .v{font-size:22px}
+h1{font-size:38px}
+.dsk{display:none}
+body.editing .row{grid-template-columns:minmax(0,1fr)}
+body.editing .row>.ed:first-child{display:flex;align-items:center;gap:10px}body.editing .row>.ed:first-child select{width:auto;flex:1}.lanes{grid-template-columns:minmax(0,1fr);border-top:0}.lane{border-left:0;padding:12px 0;border-top:2px solid var(--dh)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.cu{grid-template-columns:minmax(0,1fr) auto}.cu .tx{grid-column:1/-1}.ed2{grid-template-columns:minmax(0,1fr)}.me input{width:120px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.drawer,.bar,.tabbar,.rail,.menu,.lnk,.x,.addcol,.editbar{display:none!important}.panel,.pdetail .proj{display:block!important;min-height:0;animation:none}.pm{display:block}.pdetail .proj{margin-bottom:14px}.panel.tint-dh,.panel.tint-pe{background:none}.band{padding-block:16px}.tint-dh,.tint-pe{background:none}.proj,.gate,.bucket{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <div class="brand">SMF <span>Fortnightly review</span></div>
+  <select id="rev" aria-label="Choose a review"></select>
+  <span class="me editbar"><input id="who" placeholder="Your name" aria-label="Your name, shown on your changes" title="Your name, shown on your changes"></span>
+  <span class="tb editbar">
+    <button class="ib" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="ib" id="redoBtn" title="Redo (Ctrl+Shift+Z or Ctrl+Y)" aria-label="Redo" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    <button id="nextBtn" title="Prepare the next fortnightly review, carrying open items forward">New review</button>
+  </span>
+  <span class="tb">
+    <button id="xlsBtn" title="Download this review as an Excel file">Excel</button>
+    <button id="shareBtn" title="Copy a link to this review">Copy link</button>
+    <details class="menu" id="more"><summary>More</summary><div class="pop">
+      <button class="mo" data-proxy="xlsBtn">Download Excel</button>
+      <button class="mo" data-proxy="shareBtn">Copy link</button>
+      <button class="mo" data-proxy="themeBtn">Switch light or dark</button>
+      <hr class="mo">
+      <button id="printBtn">Print view</button>
+      <hr>
+      <button id="expBtn">Export JSON backup</button>
+      <button id="impBtn">Import JSON backup</button>
+    </div></details>
+    <button class="ib" id="themeBtn" title="Switch light or dark" aria-label="Switch light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor"/></svg></button>
+    <button id="editBtn">Edit</button>
+  </span>
+  <span class="status" id="status"><span class="live" id="live"><i></i><span>Connecting</span></span><span class="upd" id="stamp"></span></span>
+  <input type="file" id="impFile" accept="application/json,.json" hidden>
+</div></div>
+
+<div class="tabbar" id="tabbar"><div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Sections of the review"></nav>
+<button type="button" class="secbtn" id="secBtn" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="secName">Overview</span><span class="lab">All sections</span></button></div></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" data-close></div><nav class="dpanel" role="dialog" aria-modal="true" aria-label="Sections of the review"><header><b>Sections</b><button type="button" class="ib" data-close aria-label="Close sections"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="dlist" id="dlist"></div></nav></div>
+<main id="main"></main>
+
+<footer class="band foot"><div class="wrap">
+  <span>Clinical Lead, Digital Health and Patient Engagement. Sundaram Medical Foundation.</span>
+  <span>Anyone with this link can view and edit. Keep patient names and numbers out of it.</span>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var DB="https://hms-33bef-default-rtdb.asia-southeast1.firebasedatabase.app/smf_fortnightly_review";
+var LS="smf_fortnightly_review_v1", LSME="smf_fr_me", LSED="smf_fr_edit";
+var BUILD_ID="425c9e4ab90c450c569716310aa71589a29566fb";
+
+/* ---------- first review: Thursday 3 December 2026 ---------- */
+var ARC_ST_OLD="Service Delivery products, live management reporting and the planned patient access journeys all wait on the same few bottlenecks. Clearing them streamlines the transformation path for the coming quarters.";
+var ARC_ST="Service Delivery products, live management reporting and the planned patient access journeys all wait on the same few bottlenecks. Clearing them streamlines the path for the coming quarters. The destination needs to be equally clear. Every product and module Digital Health builds or proposes under the digital transformation strategy should be planned as part of one interoperable system, not in silos. This is why HIS integration comes first.";
+var MILE_DIR={order:2.5,lane:"l2",title:"Clear direction on the products and modules Digital Health builds or proposes under the digital transformation strategy, with existing modules planned to work together",dependsOn:"",status:"Planned"};
+var ASK_DIR={order:1.5,part:"dh",type:"Decision",state:"Open",text:"Give clear direction on the products and modules Digital Health builds or proposes to build under the digital transformation strategy. Existing modules can then be planned as interoperable parts of one arc rather than in silos, with HIS integration serving all of them.",outcome:""};
+var IVRS_SUM_OLD="After IVRS, the telephone department was reorganised on demand, with the dialpad set to four patient options.";
+var IVRS_I3={order:3,title:"Operator utilisation",status:"watch",update:"Utilisation of telephone operators is low. The team has capacity to take on more work.",next:"",due:"",blockedBy:""};
+var IVRS_I4={order:4,title:"Voluntary patient data update",status:"planned",update:"Operators call patients with incomplete records who have an appointment the next day and ask them to bring the documents needed. While patients wait the next day, their records are verified and updated with MRD.",next:"",due:"",blockedBy:""};
+var SEED={meta:{m20261201:true,m20261201b:true},reviews:{"2026-12-03":{
+ date:"2026-12-03",created:1764720000000,
+ dh:{status:"watch",
+  headline:"Live products are running, but the HIS integration gap now holds several projects at once. Clearing it is the single step that moves the wider transformation forward.",
+  arc:{statement:ARC_ST,
+   gates:{
+    g1:{order:1,title:"HIS integration: Kranium static and transactional APIs",short:"HIS APIs",need:"Kranium, through IT",since:"September 2026",status:"Open",note:"The static API is shared for CRM testing. The transactional APIs needed for booking are not yet available."},
+    g2:{order:2,title:"Meta integration credentials",short:"Meta credentials",need:"SMF Meta business account",since:"",status:"Open",note:"Needed to configure CRM lead capture from Facebook and Instagram."}},
+   lanes:{
+    l1:{order:1,label:"Oct to Dec 2026",sub:"Q3 FY 2026-27"},
+    l2:{order:2,label:"Jan to Mar 2027",sub:"Q4 FY 2026-27"},
+    l3:{order:3,label:"Apr to Jun 2027",sub:"Q1 FY 2027-28"}},
+   miles:{
+    m1:{order:1,lane:"l1",title:"Joint Digital Health and IT document reviewed with the Director, 10 December",dependsOn:"",status:"Planned"},
+    m2:{order:2,lane:"l2",title:"HIS APIs connected for the CRM, the WhatsApp care journey and website booking",dependsOn:"g1",status:"Planned"},
+    m3:{order:3,lane:"l2",title:"Live management dashboard on the SterloCare KPI module",dependsOn:"g1",status:"Planned"},
+    m4:{order:4,lane:"l2",title:"Feedback and complaints filled from HIS, with no manual entry",dependsOn:"g1",status:"Planned"},
+    m5:{order:5,lane:"l2",title:"CRM lead capture from Meta",dependsOn:"g2",status:"Planned"},
+    m6:MILE_DIR}},
+  projects:{
+   p1:{order:1,name:"Service Delivery and patient experience",owner:"Digital Health with Service Delivery",status:"watch",summary:"Service Delivery was restructured first and now runs the patient experience products. Live reporting and automatic capture wait on HIS integration.",
+    items:{
+     i1:{order:1,title:"SterloCare: IP experience and complaints",status:"on",update:"Complaint management live with a 14 KPI dashboard. 371 complaints from August to October, 98% closed, median close time 61 minutes. IP NPS 77.75.",next:"",due:"",blockedBy:""},
+     i2:{order:2,title:"ECHO: OP experience",status:"on",update:"Live pilot with OP NPS of 91 for appointments and 95 for health check-ups, as on 31 October. Admission conversion module in development, kept apart from the live product.",next:"",due:"",blockedBy:""},
+     i3:{order:3,title:"Live management dashboard (SterloCare KPI module)",status:"stuck",update:"Built to pull daily KPIs for all 3 locations from Kranium.",next:"Go live once the HIS APIs are available",due:"",blockedBy:"g1"},
+     i4:{order:4,title:"Patient details filled automatically in feedback and complaints",status:"stuck",update:"Service Delivery attenders key in every feedback and complaint by hand today.",next:"",due:"",blockedBy:"g1"},
+     i5:{order:5,title:"Service Delivery mobilisation",status:"tbc",update:"Tracked task by task in the mobilisation tracker.",next:"",due:"",blockedBy:"",link:"https://nikth007.github.io/hms/SMF_SD_Mobilisation_Tracker.html"}}},
+   p2:{order:2,name:"Telecommunication and IVRS",owner:"Digital Health",status:"on",summary:"After IVRS, the telephone department was reorganised on demand, with the dialpad set to four patient options. Operator utilisation is low, so the team has room to take on more.",
+    items:{
+     i1:{order:1,title:"IVRS",status:"on",update:"Appointment and emergency lines live. Call data now drives front office staffing.",next:"",due:"",blockedBy:""},
+     i2:{order:2,title:"Telephone department unification",status:"done",update:"Two teams at two locations unified into one telephone function, using IVRS demand data.",next:"",due:"",blockedBy:""},
+     i3:IVRS_I3,
+     i4:IVRS_I4}},
+   p3:{order:3,name:"CRM",owner:"Digital Health with Sterlo",status:"stuck",summary:"Three workstreams run in parallel: HIS integration, Meta integration and department-wise template mapping.",
+    items:{
+     i1:{order:1,title:"HIS integration",status:"stuck",update:"Integration testing under way on the Kranium static API. Booking needs the transactional APIs.",next:"",due:"",blockedBy:"g1"},
+     i2:{order:2,title:"Meta integration",status:"stuck",update:"Meta integration credentials are needed to proceed with the configuration.",next:"",due:"",blockedBy:"g2"},
+     i3:{order:3,title:"Department-wise template mapping (SMFCARE)",status:"on",update:"Post-discharge education mapped by condition, such as C-section, normal delivery and ACL tear surgery.",next:"",due:"",blockedBy:""}}},
+   p4:{order:4,name:"Patient access: WhatsApp and website",owner:"Digital Health",status:"stuck",summary:"WhatsApp confirmations run at all 3 locations. Booking on WhatsApp and the website waits on HIS integration.",
+    items:{
+     i1:{order:1,title:"WhatsApp confirmations and route guidance",status:"on",update:"Live at all 3 locations, linked to Kranium.",next:"",due:"",blockedBy:""},
+     i2:{order:2,title:"WhatsApp booking and reports journey",status:"stuck",update:"Journey designed. Bitvoice builds it once the APIs are available.",next:"",due:"",blockedBy:"g1"},
+     i3:{order:3,title:"Website appointment booking",status:"stuck",update:"Website requests are booked by the telephone team today. Direct booking needs the transactional APIs.",next:"",due:"",blockedBy:"g1"},
+     i4:{order:4,title:"Dear Akka",status:"on",update:"Women's wellness service on WhatsApp, 160 users.",next:"",due:"",blockedBy:""}}},
+   p5:{order:5,name:"In-house products in development",owner:"Digital Health",status:"tbc",summary:"Products built by Digital Health, beyond ECHO.",
+    items:{
+     i1:{order:1,title:"Homeward",status:"tbc",update:"Discharge tool for TPA and cash pathways.",next:"",due:"",blockedBy:""},
+     i2:{order:2,title:"Emergency Triage",status:"tbc",update:"Predictive triage on past emergency data.",next:"",due:"",blockedBy:""}}}}},
+ pe:{status:"tbc",headline:"",
+  buckets:{
+   b1:{order:1,name:"Digital campaigns"},
+   b2:{order:2,name:"Website maintenance and updates"},
+   b3:{order:3,name:"Branding activities"},
+   b4:{order:4,name:"Other digital marketing initiatives"}},
+  measures:{
+   m1:{order:1,name:"Facebook followers",value:"",prev:""},
+   m2:{order:2,name:"Instagram followers",value:"",prev:""},
+   m3:{order:3,name:"YouTube subscribers",value:"",prev:""},
+   m4:{order:4,name:"Google profile calls, last month",value:"",prev:""},
+   m5:{order:5,name:"Website keywords in the top 10",value:"",prev:""}}},
+ asks:{
+  a1:{order:1,part:"dh",type:"Support",state:"Open",text:"Help secure a committed delivery date from Kranium for the static and transactional APIs. They hold the CRM, the WhatsApp care journey, website booking and the live management dashboard.",outcome:""},
+  a2:{order:2,part:"dh",type:"Support",state:"Open",text:"Help obtain the Meta integration credentials so the CRM configuration can proceed.",outcome:""},
+  a3:ASK_DIR},
+ upcoming:{
+  u1:{order:1,date:"2026-12-10",text:"Joint review of the Digital Health and IT document with the Director, 2 to 3 pm"},
+  u2:{order:2,date:"2026-12-17",text:"Next fortnightly review"}}
+}}};
+
+/* ---------- vocab ---------- */
+var STATUS=[["on","On track"],["watch","Watch"],["stuck","Stuck"],["planned","Planned"],["done","Done"],["tbc","To confirm"]];
+var SL={};STATUS.forEach(function(s){SL[s[0]]=s[1];});
+var GATE=[["Open","Open"],["Escalated","Escalated"],["Cleared","Cleared"]];
+var MSST=[["Planned","Planned"],["Done","Done"]];
+var STAGES=["Planned","In progress","Live","Done"];
+var STAGEOPT=[["Planned","Planned"],["In progress","In progress"],["Live","Live"],["Done","Done"],["On hold","On hold"]];
+var ASKT=[["Decision","Decision"],["Approval","Approval"],["Support","Support"],["For information","For information"]];
+var ASKS=[["Open","Open"],["Agreed","Agreed"],["Deferred","Deferred"],["Closed","Closed"]];
+var ACTS=[["Open","Open"],["Done","Done"]];
+var PARTS=[["dh","Digital Health"],["pe","Patient Engagement"]];
+/* one colour meaning for every word used in the review */
+var KIND={"On track":"on","In progress":"on","Live":"on","Cleared":"on","Agreed":"on","Watch":"watch","On hold":"watch","Deferred":"watch","Stuck":"stuck","Escalated":"stuck","Done":"done","Closed":"done","Planned":"planned","To confirm":"tbc"};
+function kind(word,ctx){if(word==="Open")return ctx==="gate"?"stuck":"planned";return KIND[word]||"tbc";}
+function stt(word,ctx){return '<span class="tag stt"><i class="dot k-'+kind(word,ctx)+'"></i>'+esc(word)+'</span>';}
+
+/* ---------- state ---------- */
+var S=null,cur=null,editing=false,me="",live="connecting",es=null,queue=[],pending=false;
+var $=function(id){return document.getElementById(id);};
+var main=$("main");
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function ord(o){return Object.keys(o||{}).map(function(k){var v=o[k]||{};var r={};for(var x in v)r[x]=v[x];r.id=k;return r;}).sort(function(a,b){return(a.order||0)-(b.order||0);});}
+function nid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dt(s){var d=new Date(s+"T00:00:00");return isNaN(d)?null:d;}
+function longD(s){var d=dt(s);return d?d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):s;}
+function shortD(s){var d=dt(s);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):s;}
+function revDates(){return Object.keys((S&&S.reviews)||{}).sort();}
+function R(){return S.reviews[cur]||{};}
+function prevRev(){var ds=revDates(),i=ds.indexOf(cur);return i>0?S.reviews[ds[i-1]]:null;}
+function getAt(path){var o=S;var ps=path.split("/").filter(Boolean);for(var i=0;i<ps.length;i++){if(o==null)return undefined;o=o[ps[i]];}return o;}
+function setAt(path,val){var ps=path.split("/").filter(Boolean);if(!ps.length){S=val||{reviews:{}};return;}var o=S;for(var i=0;i<ps.length-1;i++){if(o[ps[i]]==null||typeof o[ps[i]]!=="object")o[ps[i]]={};o=o[ps[i]];}var k=ps[ps.length-1];if(val===null||val===undefined)delete o[k];else o[k]=val;}
+function cache(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("show");},2600);}
+
+/* ---------- sync: Firebase Realtime Database over REST + server-sent events ---------- */
+function setLive(s){live=s;var el=$("live");el.className="live "+(s==="live"?"on":s==="offline"?"off":"");el.lastChild.textContent=s==="live"?"Live sync on":s==="offline"?"Offline":"Connecting";el.title=s==="offline"?"Not connected. Changes are kept on this device and sent when the connection returns.":s==="live"?"Changes appear for everyone as they are made.":"";}
+function send(method,path,body){
+  queue.push({m:method,p:path,b:body});flush();}
+function flush(){
+  if(flush.busy||!queue.length)return;flush.busy=true;var q=queue[0];
+  fetch(DB+q.p+".json",{method:q.m,body:q.b===undefined?undefined:JSON.stringify(q.b)}).then(function(r){
+    flush.busy=false;if(r.ok){queue.shift();if(live!=="live")setLive("live");flush();}else{setLive("offline");setTimeout(flush,5000);}
+  },function(){flush.busy=false;setLive("offline");setTimeout(flush,5000);});}
+function put(path,val){setAt(path,val);cache();send(val===null?"DELETE":"PUT",path,val===null?undefined:val);}
+function patch(path,obj){var o=getAt(path);if(!o||typeof o!=="object"){setAt(path,{});}for(var k in obj)setAt(path+"/"+k,obj[k]);cache();send("PATCH",path,obj);}
+function stamp(){return{at:Date.now(),by:me||""};}
+function connect(){
+  try{es=new EventSource(DB+".json");}catch(e){setLive("offline");return;}
+  es.addEventListener("put",function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}setLive("live");
+    if(m.path==="/"){if(m.data==null){if(!S||!S.reviews)S=clone(SEED);send("PUT","",S);}else{S=m.data;migrate();migrateB();}}
+    else setAt(m.path,m.data);
+    if(!S.reviews)S.reviews={};cache();route(true);});
+  es.addEventListener("patch",function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}for(var k in m.data)setAt(m.path.replace(/\/$/,"")+"/"+k,m.data[k]);cache();route(true);});
+  es.onerror=function(){setLive("offline");};}
+window.addEventListener("online",function(){flush();});
+
+/* one-off content updates for data saved before this build; each runs once and is flagged in the database */
+function migrate(){if(!S||!S.reviews||(S.meta&&S.meta.m20261201))return;
+  Object.keys(S.reviews).forEach(function(d){var p=(((S.reviews[d]||{}).dh||{}).projects||{}).p2;if(!p)return;var base="/reviews/"+d+"/dh/projects/p2";
+    if(p.summary===IVRS_SUM_OLD)put(base+"/summary",IVRS_SUM_OLD+" Operator utilisation is low, so the team has room to take on more.");
+    var its=p.items||{};if(!its.i3)put(base+"/items/i3",clone(IVRS_I3));if(!its.i4)put(base+"/items/i4",clone(IVRS_I4));});
+  put("/meta/m20261201",true);}
+function migrateB(){if(!S||!S.reviews||(S.meta&&S.meta.m20261201b))return;
+  Object.keys(S.reviews).forEach(function(d){var r=S.reviews[d]||{},a=(r.dh||{}).arc,base="/reviews/"+d;
+    if(a){if(a.statement===ARC_ST_OLD)put(base+"/dh/arc/statement",ARC_ST);
+      if(a.lanes&&a.lanes.l2&&!(a.miles||{}).m6)put(base+"/dh/arc/miles/m6",clone(MILE_DIR));}
+    if(!(r.asks||{}).a3)put(base+"/asks/a3",clone(ASK_DIR));});
+  put("/meta/m20261201b",true);}
+
+/* ---------- field helpers (each control knows its own path) ---------- */
+function ti(p,v,ph){return '<input data-p="'+esc(p)+'" value="'+esc(v)+'" placeholder="'+esc(ph||"")+'" aria-label="'+esc(ph||"")+'">';}
+function ta(p,v,ph){return '<textarea data-p="'+esc(p)+'" placeholder="'+esc(ph||"")+'" aria-label="'+esc(ph||"")+'">'+esc(v)+'</textarea>';}
+function da(p,v,lab){return '<input type="date" data-p="'+esc(p)+'" value="'+esc(v)+'" aria-label="'+esc(lab||"Date")+'">';}
+function sl(p,v,opts,lab){return '<select data-p="'+esc(p)+'" aria-label="'+esc(lab||"")+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?" selected":"")+'>'+esc(o[1])+'</option>';}).join("")+'</select>';}
+function L(lab,h){return '<label class="fl"><span>'+esc(lab)+'</span>'+h+'</label>';}
+function del(p,what){return editing?'<button class="x" data-del="'+esc(p)+'" data-what="'+esc(what||"this")+'">Remove</button>':"";}
+function add(p,tpl,label){return editing?'<button class="lnk" data-add="'+esc(p)+'" data-tpl="'+tpl+'">'+esc(label)+'</button>':"";}
+function pill(s){s=s||"tbc";return '<span class="pill s-'+esc(s)+'"><i class="dot"></i>'+esc(SL[s]||"To confirm")+'</span>';}
+var LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+var OPEN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5"/></svg>';
+var TICK='<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+/* ---------- derived ---------- */
+function gates(){return ord(((R().dh||{}).arc||{}).gates);}
+function gateById(id){var g=(((R().dh||{}).arc||{}).gates||{})[id];return g||null;}
+function allItems(){var out=[];ord((R().dh||{}).projects).forEach(function(p){ord(p.items).forEach(function(i){i.pid=p.id;i.pname=p.name;out.push(i);});});return out;}
+function history(pid){var ds=revDates().filter(function(d){return d<=cur;}).slice(-6);return ds.map(function(d){var p=(((S.reviews[d]||{}).dh||{}).projects||{})[pid];return p?(p.status||"tbc"):null;}).filter(function(x){return x;});}
+function prevItemStatus(pid,iid){var pr=prevRev();if(!pr)return null;var p=((pr.dh||{}).projects||{})[pid];var i=p&&p.items&&p.items[iid];return i?i.status:null;}
+
+/* ---------- sections ---------- */
+function cover(){
+  var r=R(),dh=r.dh||{},pe=r.pe||{},items=allItems(),stuck=items.filter(function(i){return i.status==="stuck";}).length;
+  var openG=gates().filter(function(g){return g.status!=="Cleared";}).length;
+  var asks=ord(r.asks).filter(function(a){return(a.state||"Open")==="Open";});
+  var peItems=[];ord(pe.buckets).forEach(function(b){ord(b.items).forEach(function(i){peItems.push(i);});});
+  var ix=revDates().indexOf(cur);
+  function srow(k,name,o,figs){
+    var hl=editing?'<div class="hl ed">'+L("Overall status",sl("/reviews/"+cur+"/"+k+"/status",o.status||"tbc",STATUS,"Overall status"))+L("Headline for the Director",ta("/reviews/"+cur+"/"+k+"/headline",o.headline,"One or two lines on where things stand"))+'</div>'
+      :'<p class="hl'+(o.headline?"":" mute")+'">'+(o.headline?esc(o.headline):(k==="pe"?"To be filled by the Patient Engagement team.":"No headline yet."))+'</p>';
+    return '<div class="srow '+k+'"><span class="nm">'+name+'</span>'+pill(o.status)+hl+'<div class="figs">'+figs.map(function(f){return '<a class="fg'+(f[2]?" red":"")+'" href="#" data-go="'+f[3]+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></a>';}).join("")+'</div></div>';}
+  return '<section class="band ovtop"><div class="wrap cover"><div class="chead"><div>'
+   +'<p class="kick">Fortnightly review with the Director'+(dt(cur)?', '+dt(cur).toLocaleDateString("en-GB",{weekday:"long"}):'')+(ix>=0?', review '+(ix+1):'')+'</p><h1>'+esc(dt(cur)?dt(cur).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):cur)+'</h1>'
+   +'</div><div class="meta"><span>Clinical Lead, Digital Health and Patient Engagement</span><span>Sundaram Medical Foundation</span></div>'
+   +'</div>'
+   +'<div class="sum">'
+   +srow("dh","Digital Health",dh,[[ord(dh.projects).length,"Projects",0,"projects"],[stuck,"Items stuck",stuck>0,"projects"],[openG,"Open bottlenecks",openG>0,"arc"],[asks.filter(function(a){return a.part!=="pe";}).length,"Open asks",0,"asks"]])
+   +srow("pe","Patient Engagement",pe,[[peItems.filter(function(i){return i.stage==="In progress";}).length,"In progress",0,"engagement"],[peItems.filter(function(i){return i.stage==="Live";}).length,"Live",0,"engagement"],[ord(pe.buckets).length,"Buckets",0,"engagement"],[asks.filter(function(a){return a.part==="pe";}).length,"Open asks",0,"asks"]])
+   +'</div></div></section>';}
+
+function glance(){
+  var r=R(),dh=r.dh||{},items=allItems(),gs=gates(),ps=ord(dh.projects),asks=ord(r.asks).filter(function(a){return(a.state||"Open")==="Open";});
+  var G=gs.map(function(g){var n=items.filter(function(i){return i.blockedBy===g.id&&i.status!=="done";}).length,cl=g.status==="Cleared";
+    return '<a class="gl" href="#" data-go="arc"><span class="ic'+(cl?" ok":"")+'">'+(cl?OPEN:LOCK).replace(/18/g,"15")+'</span><span class="t">'+esc(g.title)+'</span><span class="m'+(cl?"":" red")+'">'+(cl?"Cleared":"Holds "+n)+'</span></a>';}).join("");
+  var P=ps.map(function(p){var its=ord(p.items),st=its.filter(function(i){return i.status==="stuck";}).length;
+    return '<a class="gl" href="#" data-go="projects" data-sel="'+esc(p.id)+'"><span class="st s-'+esc(p.status||"tbc")+'"><i class="dot"></i></span><span class="t">'+esc(p.name)+'</span><span class="m'+(st?" red":"")+'">'+(st?st+" stuck":esc(SL[p.status]||"To confirm"))+'</span></a>';}).join("");
+  var A=asks.map(function(a){return '<a class="gl ga" href="#" data-go="asks"><span><span class="ptag '+(a.part==="pe"?"pe":"dh")+'">'+(a.part==="pe"?"Patient Engagement":"Digital Health")+'</span> <span class="tag">'+esc(a.type||"Decision")+'</span></span><span class="t">'+esc(a.text)+'</span></a>';}).join("");
+  function card(h,go,body,empty){return '<div class="gc"><header><h3>'+h+'</h3><a href="#" data-go="'+go+'">View</a></header>'+(body||'<p class="empty">'+empty+'</p>')+'</div>';}
+  return '<section class="band" style="padding-top:0"><div class="wrap glance">'
+   +card("Bottlenecks","arc",G,"No bottlenecks recorded.")+card("Digital Health projects","projects",P,"No projects yet.")+card("For the Director","asks",A,"No open asks.")
+   +'</div></section>';}
+
+/* remarks from the HoD: one per section and one per project, kept with each review */
+var RMK={overall:"on this review as a whole",arc:"on the transformation arc",pe:"on Patient Engagement",asks:"on asks and actions"};
+var openRk=null,rkDraft={};
+function rkLabel(key){if(RMK[key])return RMK[key];var p=((R().dh||{}).projects||{})[key.slice(5)];return "on "+(p&&p.name?p.name:"this project");}
+function remark(key){
+  var p="/reviews/"+cur+"/remarks/"+key,m=(R().remarks||{})[key]||{},pv=prevRev(),pm=pv&&pv.remarks&&pv.remarks[key]&&pv.remarks[key].text;
+  var head='<div class="rh"><span class="rl">HoD remarks</span><span class="rs">'+esc(rkLabel(key))+'</span>';
+  var prev=pm?'<p class="rp"><b>At the last review:</b> '+esc(pm)+'</p>':'';
+  var foot=m.text&&m.at?'<p class="rf">Updated '+esc(new Date(m.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+(m.by?' by '+esc(m.by):'')+'</p>':'';
+  if(editing)return '<div class="rmk ed has" id="rk-'+esc(key)+'">'+head+'</div>'+ta(p+"/text",m.text,"Remarks from the HoD")+foot+prev+'</div>';
+  if(openRk===key){var v=rkDraft[key]!=null?rkDraft[key]:(m.text||"");
+    return '<div class="rmk" id="rk-'+esc(key)+'">'+head+'</div><textarea data-rkta="'+esc(key)+'" aria-label="HoD remarks '+esc(rkLabel(key))+'" placeholder="Write the remarks here">'+esc(v)+'</textarea><div class="rbtns"><button type="button" data-rkcancel="'+esc(key)+'">Cancel</button><button type="button" class="pri" data-rksave="'+esc(key)+'">Save remarks</button></div>'+prev+'</div>';}
+  return '<div class="rmk'+(m.text?" has":"")+'" id="rk-'+esc(key)+'">'+head+'<button type="button" class="lnk" data-rkopen="'+esc(key)+'">'+(m.text?"Edit":"Add remarks")+'</button></div>'
+   +(m.text?'<p class="rt">'+esc(m.text)+'</p>'+foot:'<p class="empty">No remarks yet.</p>')+prev+'</div>';}
+function remarkBand(key){return '<section class="band rmband"><div class="wrap">'+remark(key)+'</div></section>';}
+main.addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.rkta;if(k)rkDraft[k]=e.target.value;});
+main.addEventListener("click",function(e){var t=e.target.closest("[data-rkopen],[data-rksave],[data-rkcancel]");if(!t)return;
+  if(t.dataset.rkopen){openRk=t.dataset.rkopen;delete rkDraft[openRk];render();var x=main.querySelector('[data-rkta="'+openRk+'"]');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}return;}
+  if(t.dataset.rkcancel){delete rkDraft[t.dataset.rkcancel];openRk=null;render();return;}
+  var k=t.dataset.rksave,x=main.querySelector('[data-rkta="'+k+'"]'),v=(x?x.value:"").trim(),p="/reviews/"+cur+"/remarks/"+k,had=((R().remarks||{})[k]||{}).text;
+  delete rkDraft[k];openRk=null;
+  if(!v){if(had)doOps([{p:p,a:null}]);render();toast(had?"Remarks removed":"Nothing to save");return;}
+  var st=stamp();doOps([{p:p+"/text",a:v},{p:p+"/at",a:st.at},{p:p+"/by",a:st.by}]);render();toast("Remarks saved");});
+
+function guide(){
+  function key(sw,name,what){return '<div class="key"><span class="sw">'+sw+'</span><div><b>'+name+'</b><p>'+what+'</p></div></div>';}
+  function d(k){return '<i class="dot k-'+k+'"></i>';}
+  var lk=function(c,svg){return '<span class="lk" style="background:var(--'+c+')">'+svg.replace(/18/g,"13")+'</span>';};
+  var colours='<h3>Portfolio colours</h3>'
+   +key('<span class="bx" style="background:var(--dh)"></span>',"Purple: Digital Health","Headings, tags and the tinted Transformation arc page.")
+   +key('<span class="bx" style="background:var(--pe)"></span>',"Blue: Patient Engagement","Headings, tags and the tinted Patient Engagement page.")
+   +'<h3>Status colours</h3>'
+   +key(d("on"),"Green: moving","On track, In progress, Live, Cleared, Agreed.")
+   +key(d("watch"),"Amber: needs attention","Watch, On hold, Deferred.")
+   +key(d("stuck"),"Red: blocked","Stuck, and any bottleneck that is Open or Escalated.")
+   +key(d("done"),"Grey: finished","Done, Closed.")
+   +key(d("planned"),"Hollow ring: not started or awaiting","Planned, and asks or actions still Open.")
+   +key(d("tbc"),"Dashed ring: not confirmed","To confirm.")
+   +'<h3>Other markers</h3>'
+   +key(lk("stuck",LOCK),"Red lock","A bottleneck still holding work. A green open lock means it is cleared.")
+   +key('<span class="tg">Held</span>',"Held by tag","The workstream is waiting on the bottleneck named in the tag.")
+   +key('<span class="rbar"></span>',"Black side bar","Remarks from the HoD, at the end of each section and each project.")
+   +key('<span class="msb"></span>',"Dashed red box","A milestone on the path ahead that cannot start until its bottleneck clears.")
+   +key('<b style="color:var(--stuck);font-family:\'Libre Caslon Text\',Georgia,serif;font-size:17px;font-weight:400">2</b>',"Red number","A count of stuck items or open bottlenecks.");
+  function t(term,def){return '<dt>'+term+'</dt><dd>'+def+'</dd>';}
+  var terms='<h3>Status of a project or workstream</h3><dl class="terms">'
+   +t("On track","Moving as planned. No help needed.")
+   +t("Watch","Moving, but could slip. Being followed closely.")
+   +t("Stuck","Cannot move until something outside the team is resolved, usually a bottleneck.")
+   +t("Planned","Agreed, but work has not started.")
+   +t("Done","Completed. It leaves the list at the next review.")
+   +t("To confirm","Status not yet confirmed by the owner.")
+   +'</dl><h3>Stage of a Patient Engagement activity</h3><dl class="terms">'
+   +t("Planned","Approved, not yet started.")
+   +t("In progress","Being created or set up.")
+   +t("Live","Published or running.")
+   +t("Done","Finished. It leaves the board at the next review.")
+   +t("On hold","Paused for now.")
+   +'</dl><h3>Other terms</h3><dl class="terms">'
+   +t("Transformation arc","How today\'s projects lead to the planned destination, and what stands in the way.")
+   +t("Bottleneck","One dependency outside Digital Health that holds several pieces of work at once. <span class=\"mute\">Open: still holding work. Escalated: raised for leadership help, still holding work. Cleared: resolved, work can move.</span>")
+   +t("Project","A body of work owned by Digital Health, made up of workstreams.")
+   +t("Workstream","One piece of work inside a project, with its own status.")
+   +t("Milestone","A step on the quarter-wise path ahead.")
+   +t("Bucket","A group of Patient Engagement activities, such as Digital campaigns.")
+   +t("Ask","Something needed from the Director. <span class=\"mute\">Decision, Approval, Support or For information. Open until the meeting settles it as Agreed, Deferred or Closed.</span>")
+   +t("Remarks","The HoD\'s comments on a section or project for this review. Earlier remarks show below for comparison.")
+   +t("Last review","What the item said at the previous review, shown for comparison.")
+   +t("From last review","Still open from the previous review, so carried forward.")
+   +'</dl>';
+  return '<section class="band guide" id="guide"><div class="wrap"><h2>Guide to colours and terms</h2><p class="lead mute">Each colour means the same thing on every page of this review.</p><div class="gg"><div>'+colours+'</div><div>'+terms+'</div></div></div></section>';}
+
+function arc(){
+  var base="/reviews/"+cur+"/dh/arc",a=((R().dh||{}).arc)||{},items=allItems();
+  var gs=gates().map(function(g){
+    var held=items.filter(function(i){return i.blockedBy===g.id&&i.status!=="done";});
+    var heldMs=ord(a.miles).filter(function(m){return m.dependsOn===g.id&&m.status!=="Done";});
+    var cls=g.status==="Cleared"?"cleared":"open",gp=base+"/gates/"+g.id;
+    if(editing)return '<div class="gate '+cls+' ed">'+L("Bottleneck",ti(gp+"/title",g.title))+'<div class="ed2">'+L("Short name for tags",ti(gp+"/short",g.short))+L("Status",sl(gp+"/status",g.status||"Open",GATE,"Status"))+'</div><div class="ed2">'+L("Needed from",ti(gp+"/need",g.need))+L("Since",ti(gp+"/since",g.since))+'</div>'+L("Note",ta(gp+"/note",g.note))+'<p class="mute" style="font-size:13px">Holding '+held.length+' project items. Link items to this bottleneck from the Projects section.</p>'+del(gp,"this bottleneck")+'</div>';
+    return '<div class="gate '+cls+'"><div class="gh"><span class="lock">'+(g.status==="Cleared"?OPEN:LOCK)+'</span><div style="flex:1"><p class="gt">'+esc(g.title)+'</p><div style="margin-top:6px"><span class="pill s-'+kind(g.status||"Open","gate")+'"><i class="dot"></i>'+esc(g.status||"Open")+'</span></div></div></div>'
+      +'<dl class="kv">'+(g.need?'<dt>Needed from</dt><dd>'+esc(g.need)+'</dd>':'')+(g.since?'<dt>Since</dt><dd>'+esc(g.since)+'</dd>':'')+'</dl>'+(g.note?'<p style="font-size:14px">'+esc(g.note)+'</p>':'')
+      +'<div class="holds"><span class="lbl">'+(g.status==="Cleared"?"Released":"Holding")+' '+held.length+' project item'+(held.length===1?"":"s")+' and '+heldMs.length+' milestone'+(heldMs.length===1?"":"s")+'</span><div class="chips">'+held.map(function(i){return '<a class="chip" href="#" data-go="projects" data-sel="'+esc(i.pid)+'" title="'+esc(i.pname)+'">'+esc(i.title)+'</a>';}).join("")+'</div></div></div>';}).join("");
+  var lanes=ord(a.lanes),ms=ord(a.miles);
+  var laneHtml=lanes.map(function(l){var lp=base+"/lanes/"+l.id;var mine=ms.filter(function(m){return m.lane===l.id;});
+    return '<div class="lane">'+(editing?'<div class="ed">'+ti(lp+"/label",l.label,"Period, e.g. Jan to Mar 2027")+ti(lp+"/sub",l.sub,"Quarter label")+del(lp,"this period")+'</div>':'<div class="lh"><b>'+esc(l.label)+'</b><span>'+esc(l.sub)+'</span></div>')
+     +mine.map(function(m){var mp=base+"/miles/"+m.id,g=m.dependsOn?gateById(m.dependsOn):null,locked=g&&g.status!=="Cleared"&&m.status!=="Done";
+       if(editing)return '<div class="ms ed">'+ta(mp+"/title",m.title,"Milestone")+'<div class="ed2">'+L("Depends on",sl(mp+"/dependsOn",m.dependsOn||"",[["","Nothing"]].concat(gates().map(function(x){return[x.id,x.short||x.title];})),"Depends on"))+L("Period",sl(mp+"/lane",m.lane,lanes.map(function(x){return[x.id,x.label||x.sub];}),"Period"))+'</div>'+L("Status",sl(mp+"/status",m.status||"Planned",MSST,"Status"))+del(mp,"this milestone")+'</div>';
+       return '<div class="ms'+(locked?" locked":g?" free":"")+(m.status==="Done"?" done":"")+'"><span>'+esc(m.title)+'</span>'+(m.status==="Done"?'<span class="wt" style="color:var(--on)">'+TICK+' Done</span>':locked?'<span class="wt">'+LOCK.replace(/18/g,"13")+' Waits on '+esc(g.short||g.title)+'</span>':g?'<span class="wt">'+TICK+' '+esc(g.short||g.title)+' cleared</span>':'')+'</div>';}).join("")
+     +(mine.length?'':'<p class="empty">To be planned in the joint transformation document.</p>')
+     +(editing?'<div>'+add(base+"/miles","mile:"+l.id,"Add a milestone")+'</div>':'')+'</div>';}).join("");
+  return '<section class="band tint-dh part-dh" id="arc"><div class="wrap">'
+   +'<div class="sh"><div><h2>Digital Health: the transformation arc</h2>'+(editing?'<div style="margin-top:8px;max-width:760px">'+L("What this fortnight shows",ta(base+"/statement",a.statement))+'</div>':'<p class="lead">'+esc(a.statement||"")+'</p>')+'</div></div>'
+   +'<div class="gates">'+(gs||'<p class="empty">No bottlenecks recorded.</p>')+'</div>'+add(base+"/gates","gate","Add a bottleneck")
+   +'<div class="road"><h3>The path ahead, once the bottlenecks clear</h3><div class="lanes" style="--n:'+Math.max(lanes.length,1)+'">'+laneHtml+'</div>'+add(base+"/lanes","lane","Add a period")+'</div>'
+   +'</div></section>';}
+
+function projects(){
+  var base="/reviews/"+cur+"/dh/projects",ps=ord((R().dh||{}).projects);
+  var gopts=[["","Nothing"]].concat(gates().map(function(g){return[g.id,g.short||g.title];}));
+  var sel=curProj(ps);
+  var rail=ps.map(function(p){var its=ord(p.items),st=its.filter(function(i){return i.status==="stuck";}).length;
+    return '<button type="button" data-sel="'+esc(p.id)+'" aria-current="'+(p.id===sel)+'"><span class="st s-'+esc(p.status||"tbc")+'"><i class="dot"></i></span><span class="rn">'+esc(p.name||"Untitled project")+'</span><span class="rm">'+its.length+' workstream'+(its.length===1?"":"s")+(st?', <b>'+st+' stuck</b>':'')+'</span></button>';}).join("");
+  return '<section class="band part-dh" id="projects"><div class="wrap"><div class="sh"><div><h2>Digital Health: projects</h2><p class="lead mute">Pick a project to see its workstreams and what holds any that are stuck.</p></div></div><div class="pm"><nav class="rail" aria-label="Projects">'+rail+'</nav><div class="pdetail">'
+   +ps.map(function(p){var pp=base+"/"+p.id,h=history(p.id);
+     var head=editing?'<div class="ed">'+L("Project",ti(pp+"/name",p.name))+'<div class="ed2">'+L("Owner",ti(pp+"/owner",p.owner))+L("Status",sl(pp+"/status",p.status||"tbc",STATUS,"Status"))+'</div>'+L("Summary",ta(pp+"/summary",p.summary))+'</div>'
+       :'<div class="ph"><span class="nm">'+esc(p.name)+'</span>'+pill(p.status)+'</div><p class="mute" style="font-size:13.5px;margin-top:-6px">'+esc(p.owner||"")+(h.length>1?' &nbsp;<span class="hist" title="Status over recent reviews">'+h.map(function(s){return '<i class="dot k-'+esc(s)+'"></i>';}).join("")+'</span>':'')+'</p>'+(p.summary?'<p>'+esc(p.summary)+'</p>':'');
+     var rows=ord(p.items).map(function(i){var ip=pp+"/items/"+i.id,g=i.blockedBy?gateById(i.blockedBy):null,was=prevItemStatus(p.id,i.id);
+       if(editing)return '<div class="row"><div class="ed">'+sl(ip+"/status",i.status||"tbc",STATUS,"Status")+del(ip,"this workstream")+'</div><div class="ed">'+ti(ip+"/title",i.title,"Workstream")+ta(ip+"/update",i.update,"Update this fortnight")+(i.last?'<p class="mute" style="font-size:13px">Last review: '+esc(i.last)+'</p>':'')+'<div class="ed2">'+ti(ip+"/next",i.next,"Next step")+ti(ip+"/due",i.due,"Due")+'</div><div class="ed2">'+L("Held by",sl(ip+"/blockedBy",i.blockedBy||"",gopts,"Held by"))+L("Link (optional)",ti(ip+"/link",i.link,"https://"))+'</div></div></div>';
+       var tags=[];if(g&&i.status!=="done")tags.push('<a class="tag held" href="#" data-go="arc">Held by '+esc(g.short||g.title)+'</a>');if(i.due)tags.push('<span class="tag">Due '+esc(i.due)+'</span>');if(was&&was!==i.status)tags.push('<span class="tag was">Was '+esc(SL[was]||was)+'</span>');if(i.link&&/^https:\/\//.test(i.link))tags.push('<a class="tag" href="'+esc(i.link)+'" target="_blank" rel="noopener">Open tracker</a>');
+       return '<div class="row"><span class="st s-'+esc(i.status||"tbc")+'"><i class="dot"></i>'+esc(SL[i.status]||"To confirm")+'</span><div><p class="tt">'+esc(i.title)+'</p>'+(i.update?'<p class="up">'+esc(i.update)+'</p>':(i.last?'<p class="lst">Last review: '+esc(i.last)+'</p>':''))+(i.next?'<p class="up mute">Next: '+esc(i.next)+'</p>':'')+(tags.length?'<div class="tags">'+tags.join("")+'</div>':'')+'</div></div>';}).join("");
+     return '<article class="proj'+(p.id===sel?" sel":"")+'" id="p-'+esc(p.id)+'">'+head+'<div class="rows">'+(rows||'<p class="empty">No workstreams yet.</p>')+'</div>'+(editing?'<div style="display:flex;justify-content:space-between">'+add(pp+"/items","item","Add a workstream")+del(pp,"this project and its workstreams")+'</div>':'')+remark("proj_"+p.id)+'</article>';}).join("")
+   +(ps.length?'':'<p class="empty">No projects yet.</p>')+'</div></div>'+add(base,"project","Add a project")+'</div></section>';}
+
+function engagement(){
+  var base="/reviews/"+cur+"/pe",pe=R().pe||{},bs=ord(pe.buckets),ms=ord(pe.measures);
+  var bopts=bs.map(function(b){return[b.id,b.name||"Untitled bucket"];});
+  var meas=ms.map(function(m){var mp=base+"/measures/"+m.id;
+    if(editing)return '<div class="mea ed">'+L("Measure",ti(mp+"/name",m.name))+'<div class="ed2">'+L("This review",ti(mp+"/value",m.value))+L("Last review",ti(mp+"/prev",m.prev))+'</div>'+del(mp,"this measure")+'</div>';
+    var v=parseFloat(String(m.value).replace(/,/g,"")),pv=parseFloat(String(m.prev).replace(/,/g,"")),c="";
+    if(!isNaN(v)&&!isNaN(pv)&&pv){var d=v-pv;c='<p class="c '+(d>0?"up":d<0?"dn":"")+'">'+(d>0?"+":"")+d.toLocaleString("en-IN")+' ('+(d>0?"+":"")+(d/pv*100).toFixed(1)+'%) since last review</p>';}else if(m.prev)c='<p class="c">Last review '+esc(m.prev)+'</p>';
+    return '<div class="mea"><p class="mute" style="font-size:13.5px">'+esc(m.name)+'</p><p class="v">'+(m.value?esc(m.value):'<span class="mute" style="font-size:15px;font-family:Inter,sans-serif">Not filled</span>')+'</p>'+c+'</div>';}).join("");
+  var board=bs.map(function(b){var bp=base+"/buckets/"+b.id,its=ord(b.items);
+    var cards=its.map(function(i){var ip=bp+"/items/"+i.id,si=STAGES.indexOf(i.stage),hold=i.stage==="On hold";
+      if(editing)return '<div class="card ed">'+ti(ip+"/title",i.title,"Activity")+'<div class="ed2">'+L("Stage",sl(ip+"/stage",i.stage||"Planned",STAGEOPT,"Stage"))+L("Bucket",'<select data-move="'+esc(ip)+'" aria-label="Move to bucket">'+bopts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===b.id?" selected":"")+'>'+esc(o[1])+'</option>';}).join("")+'</select>')+'</div><div class="ed2">'+ti(ip+"/owner",i.owner,"Owner")+ti(ip+"/date",i.date,"Date or launch")+'</div>'+ta(ip+"/note",i.note,"Update or note")+del(ip,"this activity")+'</div>';
+      return '<div class="card"><p class="tt">'+esc(i.title||"Untitled")+'</p><div class="stage k-'+kind(i.stage||"Planned")+'" aria-hidden="true">'+STAGES.map(function(s,k){return '<i class="'+(hold?(k===0?"f":""):(k<=Math.max(si,0)?"f":""))+'"></i>';}).join("")+'</div><p class="slab"><span class="sw"><i class="dot k-'+kind(i.stage||"Planned")+'"></i>'+esc(i.stage||"Planned")+'</span><span>'+esc([i.owner,i.date].filter(Boolean).join(" · "))+'</span></p>'+(i.note?'<p>'+esc(i.note)+'</p>':'')+'</div>';}).join("");
+    return '<div class="bucket"><header>'+(editing?ti(bp+"/name",b.name,"Bucket name"):'<b>'+esc(b.name)+'</b>')+'<span>'+its.length+'</span></header>'+(cards||'<p class="empty">Nothing in this bucket yet.</p>')+(editing?'<div style="display:flex;justify-content:space-between;align-items:center">'+add(bp+"/items","peitem","Add an activity")+del(bp,its.length?"this bucket and its "+its.length+" activities":"this bucket")+'</div>':'')+'</div>';}).join("");
+  return '<section class="band tint-pe part-pe" id="engagement"><div class="wrap"><div class="sh"><div><h2>Patient Engagement</h2><p class="lead mute">Digital marketing and branding, grouped by bucket. Buckets can be added, renamed or removed.</p></div></div>'
+   +(ms.length||editing?'<div class="measures">'+meas+'</div>':'')+(editing?'<div style="margin:-14px 0 20px">'+add(base+"/measures","measure","Add a measure")+'</div>':'')
+   +'<div class="board">'+board+(editing?'<div class="addcol">'+add(base+"/buckets","bucket","Add a bucket")+'</div>':'')+'</div></div></section>';}
+
+function asksActions(){
+  var r=R(),base="/reviews/"+cur,asks=ord(r.asks),acts=ord(r.actions);
+  var A=asks.map(function(a){var ap=base+"/asks/"+a.id;
+    if(editing)return '<div class="ask ed"><div class="ed2">'+L("Portfolio",sl(ap+"/part",a.part||"dh",PARTS,"Portfolio"))+L("Type",sl(ap+"/type",a.type||"Decision",ASKT,"Type"))+'</div>'+L("The ask",ta(ap+"/text",a.text))+'<div class="ed2">'+L("State",sl(ap+"/state",a.state||"Open",ASKS,"State"))+L("Outcome in the meeting",ti(ap+"/outcome",a.outcome))+'</div>'+del(ap,"this ask")+'</div>';
+    return '<div class="ask"><div class="top"><span class="ptag '+(a.part==="pe"?"pe":"dh")+'">'+(a.part==="pe"?"Patient Engagement":"Digital Health")+'</span><span class="tag">'+esc(a.type||"Decision")+'</span>'+stt(a.state||"Open")+(a.carried?'<span class="tag was">From last review</span>':'')+'</div><p>'+esc(a.text)+'</p>'+(a.outcome?'<p class="mute" style="font-size:14px">Outcome: '+esc(a.outcome)+'</p>':'')+'</div>';}).join("");
+  var T=acts.length||editing?'<div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>State</th>'+(editing?'<th></th>':'')+'</tr></thead><tbody>'+acts.map(function(x){var xp=base+"/actions/"+x.id;
+      if(editing)return '<tr><td data-l="Action">'+ta(xp+"/text",x.text,"Action agreed")+'</td><td data-l="Owner">'+ti(xp+"/owner",x.owner,"Owner")+'</td><td data-l="Due">'+da(xp+"/due",x.due,"Due")+'</td><td data-l="State">'+sl(xp+"/state",x.state||"Open",ACTS,"State")+'</td><td>'+del(xp,"this action")+'</td></tr>';
+      return '<tr><td data-l="Action">'+esc(x.text)+(x.carried?' <span class="tag was">From last review</span>':'')+'</td><td data-l="Owner">'+esc(x.owner)+'</td><td data-l="Due" class="nw">'+esc(x.due?shortD(x.due):"")+'</td><td data-l="State">'+stt(x.state||"Open")+'</td></tr>';}).join("")+'</tbody></table></div>':'<p class="empty">Actions agreed in the meeting are recorded here, and open ones carry into the next review.</p>';
+  return '<section class="band" id="asks"><div class="wrap two"><div><h2 style="margin-bottom:16px">For the Director</h2><div class="asks">'+(A||'<p class="empty">No asks this time.</p>')+'</div>'+add(base+"/asks","ask","Add an ask")+'</div>'
+   +'<div><h2 style="margin-bottom:16px">Decisions and actions</h2>'+T+add(base+"/actions","action","Add an action")+'</div></div></section>';}
+
+function ahead(){
+  var base="/reviews/"+cur+"/upcoming",us=ord(R().upcoming).sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+  if(!us.length&&!editing)return "";
+  return '<section class="band" id="ahead" style="padding-top:0"><div class="wrap ahead"><h3>Coming up</h3>'
+   +us.map(function(u){var up=base+"/"+u.id;if(editing)return '<div class="cu">'+da(up+"/date",u.date)+ti(up+"/text",u.text,"What")+del(up,"this date")+'</div>';return '<div class="cu"><b>'+esc(longD(u.date).replace(/ \d{4}$/,""))+'</b><span class="tx">'+esc(u.text)+'</span><span></span></div>';}).join("")
+   +add(base,"upcoming","Add a date")+'</div></section>';}
+
+/* ---------- tabs ---------- */
+var TABS=[["overview","Overview"],["arc","Transformation arc"],["projects","Projects"],["engagement","Patient Engagement"],["asks","Asks and actions"]];
+var tab="overview",selProj="";
+try{tab=sessionStorage.getItem("smf_fr_tab")||"overview";selProj=sessionStorage.getItem("smf_fr_proj")||"";}catch(e){}
+function curProj(ps){ps=ps||ord((R().dh||{}).projects);return ps.some(function(p){return p.id===selProj;})?selProj:(ps[0]?ps[0].id:"");}
+function remember(){try{sessionStorage.setItem("smf_fr_tab",tab);sessionStorage.setItem("smf_fr_proj",selProj);}catch(e){}}
+function showTab(id,focus){if(!TABS.some(function(t){return t[0]===id;}))return;var changed=id!==tab;tab=id;remember();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){var on=b.dataset.go===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();if(on&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"});});
+  Array.prototype.forEach.call(main.querySelectorAll(".panel"),function(p){p.classList.toggle("on",p.id==="tab-"+id);});
+  $("secName").textContent=(TABS.filter(function(t){return t[0]===id;})[0]||TABS[0])[1];
+  Array.prototype.forEach.call($("dlist").querySelectorAll("button:not(.sub)"),function(b){b.setAttribute("aria-current",b.dataset.go===id);});
+  if(changed)window.scrollTo(0,0);}
+function showProj(id){selProj=id;remember();
+  Array.prototype.forEach.call(main.querySelectorAll(".rail button"),function(b){b.setAttribute("aria-current",b.dataset.sel===id);});
+  Array.prototype.forEach.call($("dlist").querySelectorAll(".sub[data-sel]"),function(b){b.setAttribute("aria-current",tab==="projects"&&b.dataset.sel===id);});
+  Array.prototype.forEach.call(main.querySelectorAll(".pdetail .proj"),function(a){a.classList.toggle("sel",a.id==="p-"+id);});
+  var d=main.querySelector(".pdetail"),top=d&&d.getBoundingClientRect().top,lim=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||110)+10;
+  if(d&&(top<lim||top>innerHeight*0.6))window.scrollTo(0,Math.max(0,scrollY+top-lim));}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go],[data-sel]");if(!g||g.closest(".menu"))return;e.preventDefault();
+  var inD=!!g.closest("#drawer");if(inD)closeDrawer(true);
+  if(g.dataset.go)showTab(g.dataset.go);if(g.dataset.sel)showProj(g.dataset.sel);
+  if(g.dataset.guide){var gd=$("guide");if(gd)window.scrollTo(0,Math.max(0,scrollY+gd.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||100)));}});
+/* side panel of sections on phones */
+var drawer=$("drawer");
+function openDrawer(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");$("secBtn").setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";
+  setTimeout(function(){var c=drawer.querySelector('.dlist button[aria-current=true]')||drawer.querySelector(".dlist button");if(c)c.focus();},60);}
+function closeDrawer(silent){if(!drawer.classList.contains("open"))return;drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");$("secBtn").setAttribute("aria-expanded","false");document.documentElement.style.overflow="";if(!silent)$("secBtn").focus();}
+$("secBtn").addEventListener("click",openDrawer);
+drawer.addEventListener("click",function(e){if(e.target.closest("[data-close]"))closeDrawer();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();
+  if(e.key==="Tab"&&drawer.classList.contains("open")){var f=drawer.querySelectorAll("button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+addEventListener("resize",function(){if(innerWidth>700)closeDrawer(true);});
+$("tabs").addEventListener("keydown",function(e){var i=TABS.map(function(t){return t[0];}).indexOf(tab),n=TABS.length,j=-1;
+  if(e.key==="ArrowRight")j=(i+1)%n;else if(e.key==="ArrowLeft")j=(i-1+n)%n;else if(e.key==="Home")j=0;else if(e.key==="End")j=n-1;
+  if(j>=0){e.preventDefault();showTab(TABS[j][0],true);}});
+function measureTop(){var b=document.querySelector(".bar").offsetHeight,t=$("tabbar").offsetHeight;document.documentElement.style.setProperty("--barh",b+"px");document.documentElement.style.setProperty("--top",(b+t)+"px");}
+if(window.ResizeObserver){var ro=new ResizeObserver(measureTop);ro.observe(document.querySelector(".bar"));ro.observe($("tabbar"));}
+addEventListener("resize",measureTop);
+
+/* ---------- render ---------- */
+function busy(){var a=document.activeElement;return a&&main.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
+function render(){
+  if(!S||!S.reviews||!cur){main.innerHTML='<section class="band"><div class="wrap"><p class="empty">Loading the review.</p></div></section>';return;}
+  var ds=revDates();$("rev").innerHTML=ds.slice().reverse().map(function(d){return '<option value="'+d+'"'+(d===cur?" selected":"")+'>'+esc(shortD(d))+' '+d.slice(0,4)+'</option>';}).join("");
+  document.body.classList.toggle("editing",editing);
+  var r=R(),items=allItems(),openG=gates().filter(function(g){return g.status!=="Cleared";}).length,peN=0;ord((r.pe||{}).buckets).forEach(function(b){peN+=ord(b.items).length;});
+  var cnt={arc:[openG,openG>0],projects:[ord((r.dh||{}).projects).length,0],engagement:[peN,0],asks:[ord(r.asks).filter(function(a){return(a.state||"Open")==="Open";}).length,0]};
+  if(!TABS.some(function(t){return t[0]===tab;}))tab="overview";
+  $("tabs").innerHTML=TABS.map(function(t){var c=cnt[t[0]];return '<button type="button" class="tab" role="tab" id="t-'+t[0]+'" aria-controls="tab-'+t[0]+'" aria-selected="'+(t[0]===tab)+'" tabindex="'+(t[0]===tab?0:-1)+'" data-go="'+t[0]+'">'+t[1]+(c&&c[0]?'<span class="n'+(c[1]?" red":"")+'">'+c[0]+'</span>':'')+'</button>';}).join("");
+  var ps0=ord((r.dh||{}).projects),sp=curProj(ps0);
+  $("dlist").innerHTML=TABS.map(function(t){var c=cnt[t[0]];
+    var b='<button type="button" data-go="'+t[0]+'" aria-current="'+(t[0]===tab)+'">'+t[1]+(c&&c[0]?'<span class="n'+(c[1]?" red":"")+'">'+c[0]+'</span>':'')+'</button>';
+    if(t[0]==="projects")b+=ps0.map(function(p){var st=ord(p.items).filter(function(i){return i.status==="stuck";}).length;return '<button type="button" class="sub" data-go="projects" data-sel="'+esc(p.id)+'" aria-current="'+(tab==="projects"&&p.id===sp)+'"><i class="dot k-'+esc(p.status||"tbc")+'"></i>'+esc(p.name||"Untitled project")+(st?'<span class="n red">'+st+'</span>':'')+'</button>';}).join("");
+    return b;}).join("")+'<hr><button type="button" class="sub" data-go="overview" data-guide="1">Guide to colours and terms</button>';
+  $("secName").textContent=(TABS.filter(function(t){return t[0]===tab;})[0]||TABS[0])[1];
+  function panel(id,cls,html){return '<div class="panel'+(cls?" "+cls:"")+(id===tab?" on":"")+'" id="tab-'+id+'" role="tabpanel" aria-labelledby="t-'+id+'">'+html+'</div>';}
+  main.innerHTML=panel("overview","",cover()+glance()+remarkBand("overall")+guide())+panel("arc","tint-dh",arc()+remarkBand("arc"))+panel("projects","",projects())+panel("engagement","tint-pe",engagement()+remarkBand("pe"))+panel("asks","",asksActions()+remarkBand("asks")+ahead());
+  var last=latestStamp();$("stamp").textContent=last?("Last updated "+new Date(last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No changes yet";$("stamp").title=last?("Last change"+(last.by?" by "+last.by:"")+", "+new Date(last.at).toLocaleString("en-GB")):"";
+  document.title="SMF Fortnightly Review, "+shortD(cur);}
+function latestStamp(){var best=null;(function walk(o){if(!o||typeof o!=="object")return;if(o.at&&(!best||o.at>best.at))best={at:o.at,by:o.by};for(var k in o)if(typeof o[k]==="object")walk(o[k]);})(R());return best;}
+function draw(){if(busy()){pending=true;return;}pending=false;render();}
+main.addEventListener("focusout",function(){setTimeout(function(){if(pending&&!busy())draw();},0);});
+function route(fromSync){var ds=revDates(),h=decodeURIComponent(location.hash.slice(1));var want=ds.indexOf(h)>=0?h:(cur&&ds.indexOf(cur)>=0&&fromSync?cur:ds[ds.length-1]);cur=want||null;if(cur&&/^#\d{4}-/.test(location.hash)&&h!==cur){try{window.history.replaceState(null,"","#"+cur);}catch(e){}}draw();}
+window.addEventListener("hashchange",function(){if(/^\d{4}-\d{2}-\d{2}$/.test(location.hash.slice(1)))route();});
+
+/* ---------- edits ---------- */
+var TPL={
+ project:function(){return{name:"New project",owner:"",status:"tbc",summary:""};},
+ item:function(){return{title:"",status:"tbc",update:"",next:"",due:"",blockedBy:""};},
+ gate:function(){return{title:"",short:"",need:"",since:"",status:"Open",note:""};},
+ lane:function(){return{label:"",sub:""};},
+ mile:function(l){return{title:"",lane:l,dependsOn:"",status:"Planned"};},
+ bucket:function(){return{name:"New bucket"};},
+ peitem:function(){return{title:"",stage:"Planned",owner:"",date:"",note:""};},
+ measure:function(){return{name:"",value:"",prev:""};},
+ ask:function(){return{part:"dh",type:"Decision",state:"Open",text:"",outcome:""};},
+ action:function(){return{text:"",owner:"",due:"",state:"Open"};},
+ upcoming:function(){return{date:"",text:""};}};
+/* undo and redo: every change made here is kept as a list of path edits with the value before and after */
+var UNDO=[],REDO=[];
+function snap(p){var v=getAt(p);return v===undefined?null:clone(v);}
+function doOps(ops){ops.forEach(function(o){o.b=snap(o.p);});ops.forEach(function(o){put(o.p,o.a);});UNDO.push(ops);if(UNDO.length>50)UNDO.shift();REDO=[];undoBtns();}
+function undoBtns(){$("undoBtn").disabled=!UNDO.length;$("redoBtn").disabled=!REDO.length;}
+function undo(){var ops=UNDO.pop();if(!ops){toast("Nothing to undo");return;}ops.slice().reverse().forEach(function(o){put(o.p,o.b);});REDO.push(ops);undoBtns();pending=false;route(true);toast("Undone");}
+function redo(){var ops=REDO.pop();if(!ops){toast("Nothing to redo");return;}ops.forEach(function(o){put(o.p,o.a);});UNDO.push(ops);undoBtns();pending=false;route(true);toast("Redone");}
+document.addEventListener("keydown",function(e){if(!(e.ctrlKey||e.metaKey)||e.altKey)return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var k=e.key.toLowerCase();
+  if(k==="z"&&!e.shiftKey){e.preventDefault();undo();}else if((k==="z"&&e.shiftKey)||k==="y"){e.preventDefault();redo();}});
+$("undoBtn").addEventListener("click",undo);$("redoBtn").addEventListener("click",redo);
+main.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset.move){var from=t.dataset.move,item=clone(getAt(from)||{}),to="/reviews/"+cur+"/pe/buckets/"+t.value+"/items/"+from.split("/").pop();var st=stamp();item.at=st.at;item.by=st.by;doOps([{p:to,a:item},{p:from,a:null}]);pending=false;render();toast("Moved");return;}
+  var p=t.dataset.p;if(!p)return;var parts=p.split("/"),f=parts.pop(),parent=parts.join("/"),st=stamp();doOps([{p:p,a:t.value},{p:parent+"/at",a:st.at},{p:parent+"/by",a:st.by}]);toast("Saved");});
+main.addEventListener("click",function(e){
+  var a=e.target.closest("[data-add]"),d=e.target.closest("[data-del]");
+  if(a){var tp=a.dataset.tpl.split(":"),obj=TPL[tp[0]](tp[1]),id=nid(tp[0].charAt(0)),st=stamp();obj.order=Date.now();obj.at=st.at;obj.by=st.by;if(tp[0]==="project"){selProj=id;remember();}doOps([{p:a.dataset.add+"/"+id,a:obj}]);render();
+    var el=main.querySelector('[data-p^="'+a.dataset.add+"/"+id+'/"]');if(el)el.focus();return;}
+  if(d){if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent="Confirm: remove "+d.dataset.what;setTimeout(function(){if(d.isConnected){d.classList.remove("arm");d.textContent="Remove";}},3500);return;}
+    doOps([{p:d.dataset.del,a:null}]);render();toast("Removed. Ctrl+Z brings it back");}});
+$("rev").addEventListener("change",function(e){location.hash=e.target.value;});
+$("editBtn").addEventListener("click",function(){editing=!editing;try{localStorage.setItem(LSED,editing?"1":"");}catch(e){}this.innerHTML=editing?'Done<span class="dsk"> editing</span>':"Edit";this.classList.toggle("pri",editing);render();if(editing&&!me)$("who").focus();});
+$("who").addEventListener("change",function(e){me=e.target.value.trim();try{localStorage.setItem(LSME,me);}catch(x){}});
+function closeMenu(){$("more").open=false;}
+$("more").addEventListener("click",function(e){var b=e.target.closest("[data-proxy]");if(!b)return;closeMenu();$(b.dataset.proxy).click();});
+document.addEventListener("click",function(e){if(!$("more").contains(e.target))closeMenu();});
+function saveBlob(blob,name){var u=URL.createObjectURL(blob),x=document.createElement("a");x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);}
+$("printBtn").addEventListener("click",function(){closeMenu();if(editing)$("editBtn").click();setTimeout(function(){window.print();},150);});
+$("expBtn").addEventListener("click",function(){closeMenu();saveBlob(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),"SMF_Fortnightly_Review_backup_"+iso(new Date())+".json");toast("Backup downloaded");});
+$("impBtn").addEventListener("click",function(){closeMenu();$("impFile").value="";$("impFile").click();});
+$("impFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){var d;try{d=JSON.parse(rd.result);}catch(e){toast("That file is not valid JSON");return;}
+    if(!d||typeof d!=="object"||!d.reviews||typeof d.reviews!=="object"||!Object.keys(d.reviews).length||!Object.keys(d.reviews).every(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&d.reviews[k]&&typeof d.reviews[k]==="object";})){toast("That file is not a backup of this tracker");return;}
+    var n=Object.keys(d.reviews).length;
+    if(!window.confirm("Replace everything in this tracker with the "+n+" review"+(n===1?"":"s")+" in "+f.name+"? Everyone with the link will see the change. Ctrl+Z undoes it."))return;
+    doOps([{p:"",a:d}]);cur=null;location.hash="";route();toast("Imported "+n+" review"+(n===1?"":"s"));};
+  rd.readAsText(f);});
+$("shareBtn").addEventListener("click",function(){var url=location.origin+location.pathname+(cur?"#"+cur:"");
+  function ok(){toast("Link copied. Anyone with it can view and edit");}
+  function fb(){var t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var done=false;try{done=document.execCommand("copy");}catch(e){}t.remove();if(done)ok();else window.prompt("Copy this link",url);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(ok,fb);else fb();});
+/* theme: follows the device until someone picks, then remembered on this device */
+var LSTH="smf_fr_theme";
+function effTheme(){var t=document.documentElement.dataset.theme;return t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}
+try{var th=localStorage.getItem(LSTH);if(th==="light"||th==="dark")document.documentElement.dataset.theme=th;}catch(e){}
+$("themeBtn").addEventListener("click",function(){var n=effTheme()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem(LSTH,n);}catch(e){}toast(n==="dark"?"Dark theme":"Light theme");});
+
+/* ---------- Excel download ----------
+   A genuine .xlsx built with no libraries: a zip of XML parts with "stored" entries, one sheet per section of the review. */
+function crc32(bytes){if(!crc32.t){crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);crc32.t[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=(crc>>>8)^crc32.t[(crc^bytes[i])&0xFF];return(crc^0xFFFFFFFF)>>>0;}
+function u16(n){return[n&255,(n>>8)&255];}
+function u32(n){return[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];}
+function makeZip(files){var enc=new TextEncoder(),chunks=[],central=[],off=0,csz=0;
+  files.forEach(function(f){var nb=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    var loc=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(nb.length),u16(0)));
+    chunks.push(loc,nb,data);
+    central.push({h:new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(nb.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),n:nb});
+    off+=loc.length+nb.length+data.length;});
+  central.forEach(function(c){chunks.push(c.h,c.n);csz+=c.h.length+c.n.length;});
+  chunks.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(csz),u32(off),u16(0))));
+  return new Blob(chunks,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});}
+function xe(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"");}
+function colL(i){var s="";i++;while(i){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26;}return s;}
+function sheetXml(sh){
+  var cols='<cols>'+sh.w.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join("")+'</cols>';
+  var rows=[sh.h].concat(sh.rows);
+  var body=rows.map(function(r,ri){return '<row r="'+(ri+1)+'">'+r.map(function(v,ci){var num=ri>0&&typeof v==="number";return '<c r="'+colL(ci)+(ri+1)+'"'+(num?'':' t="inlineStr"')+' s="'+(ri===0?1:2)+'">'+(num?'<v>'+v+'</v>':'<is><t xml:space="preserve">'+xe(v)+'</t></is>')+'</c>';}).join("")+'</row>';}).join("");
+  return '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+cols+'<sheetData>'+body+'</sheetData>'+(rows.length>1?'<autoFilter ref="A1:'+colL(sh.h.length-1)+rows.length+'"/>':'')+'</worksheet>';}
+function reviewSheets(){
+  var r=R(),dh=r.dh||{},pe=r.pe||{},a=dh.arc||{},gs={};ord(a.gates).forEach(function(g){gs[g.id]=g.short||g.title;});
+  var lanes={};ord(a.lanes).forEach(function(l){lanes[l.id]=[l.label,l.sub].filter(Boolean).join(", ");});
+  var PL={dh:"Digital Health",pe:"Patient Engagement"};
+  var sh=[];
+  sh.push({n:"Overview",h:["Portfolio","Status","Headline"],w:[22,14,110],rows:[["Review date",longD(cur),""],["Digital Health",SL[dh.status]||"To confirm",dh.headline||""],["Patient Engagement",SL[pe.status]||"To confirm",pe.headline||""],["Transformation arc","",a.statement||""]]});
+  var pr=[];ord(dh.projects).forEach(function(p){var its=ord(p.items);if(!its.length)pr.push([p.name,SL[p.status]||"",p.owner||"","","","","","","",""]);its.forEach(function(i){pr.push([p.name,SL[p.status]||"",p.owner||"",i.title||"",SL[i.status]||"To confirm",i.update||"",i.last||"",i.next||"",i.due||"",i.blockedBy?(gs[i.blockedBy]||""):""]);});});
+  sh.push({n:"DH projects",h:["Project","Project status","Owner","Workstream","Status","Update this fortnight","Last review","Next step","Due","Held by"],w:[30,14,24,40,12,70,50,36,12,18],rows:pr});
+  var items=allItems();
+  sh.push({n:"Bottlenecks",h:["Bottleneck","Status","Needed from","Since","Note","Items held"],w:[46,12,26,16,70,70],rows:ord(a.gates).map(function(g){return[g.title||"",g.status||"Open",g.need||"",g.since||"",g.note||"",items.filter(function(i){return i.blockedBy===g.id&&i.status!=="done";}).map(function(i){return i.title;}).join("; ")];})});
+  sh.push({n:"Path ahead",h:["Period","Milestone","Depends on","Status"],w:[30,70,20,12],rows:ord(a.miles).map(function(m){return[lanes[m.lane]||"",m.title||"",m.dependsOn?(gs[m.dependsOn]||""):"",m.status||"Planned"];})});
+  var pa=[];ord(pe.buckets).forEach(function(b){var its=ord(b.items);if(!its.length)pa.push([b.name||"","","","","",""]);its.forEach(function(i){pa.push([b.name||"",i.title||"",i.stage||"Planned",i.owner||"",i.date||"",i.note||""]);});});
+  sh.push({n:"PE activities",h:["Bucket","Activity","Stage","Owner","Date or launch","Note"],w:[30,44,14,20,18,70],rows:pa});
+  sh.push({n:"PE measures",h:["Measure","This review","Last review"],w:[36,16,16],rows:ord(pe.measures).map(function(m){function nv(x){var n=parseFloat(String(x).replace(/,/g,""));return x!==""&&!isNaN(n)&&/^[\d,.\s]+$/.test(String(x))?n:(x||"");}return[m.name||"",nv(m.value),nv(m.prev)];})});
+  sh.push({n:"Asks",h:["Portfolio","Type","State","Ask","Outcome","From last review"],w:[20,14,12,80,50,16],rows:ord(r.asks).map(function(x){return[PL[x.part]||"Digital Health",x.type||"",x.state||"Open",x.text||"",x.outcome||"",x.carried?"Yes":""];})});
+  sh.push({n:"Actions",h:["Action","Owner","Due","State","From last review"],w:[80,22,14,12,16],rows:ord(r.actions).map(function(x){return[x.text||"",x.owner||"",x.due||"",x.state||"Open",x.carried?"Yes":""];})});
+  var rm=r.remarks||{},rk=["overall","arc"].concat(ord(dh.projects).map(function(p){return "proj_"+p.id;})).concat(["pe","asks"]);
+  sh.push({n:"Remarks",h:["Section","HoD remarks","Updated by","Updated on"],w:[34,90,20,20],rows:rk.filter(function(k){return rm[k]&&rm[k].text;}).map(function(k){var lab=rkLabel(k).replace(/^on /,"");return[lab.charAt(0).toUpperCase()+lab.slice(1),rm[k].text,rm[k].by||"",rm[k].at?new Date(rm[k].at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):""];})});
+  sh.push({n:"Coming up",h:["Date","What"],w:[16,80],rows:ord(r.upcoming).sort(function(p,q){return String(p.date).localeCompare(String(q.date));}).map(function(u){return[u.date||"",u.text||""];})});
+  return sh;}
+function buildXlsx(){
+  var sh=reviewSheets(),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  var files=[{name:"[Content_Types].xml",text:X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sh.map(function(s,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';}).join("")+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:"_rels/.rels",text:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:"xl/workbook.xml",text:X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map(function(s,i){return '<sheet name="'+xe(s.n)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';}).join("")+'</sheets><definedNames>'+sh.map(function(s,i){return s.rows.length?'<definedName name="_xlnm._FilterDatabase" localSheetId="'+i+'" hidden="1">\''+xe(s.n)+'\'!$A$1:$'+colL(s.h.length-1)+'$'+(s.rows.length+1)+'</definedName>':'';}).join("")+'</definedNames></workbook>'},
+    {name:"xl/_rels/workbook.xml.rels",text:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map(function(s,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';}).join("")+'<Relationship Id="rId'+(sh.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:"xl/styles.xml",text:X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4B2A6B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"><alignment vertical="center"/></xf><xf xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}];
+  sh.forEach(function(s,i){files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",text:X+sheetXml(s)});});
+  return makeZip(files);}
+$("xlsBtn").addEventListener("click",function(){if(!cur)return;saveBlob(buildXlsx(),"SMF_Fortnightly_Review_"+cur+".xlsx");toast("Excel downloaded: one sheet per section of this review");});
+
+/* next review: same template, open items carried forward */
+$("nextBtn").addEventListener("click",function(){var b=this;
+  var ds=revDates(),last=ds[ds.length-1],nd=dt(last);nd.setDate(nd.getDate()+14);var nk=iso(nd);
+  if(S.reviews[nk]){location.hash=nk;return;}
+  if(!b.classList.contains("arm")){b.classList.add("arm","pri");b.textContent="Confirm: create review of "+shortD(nk);setTimeout(function(){b.classList.remove("arm","pri");b.textContent="New review";},4000);return;}
+  b.classList.remove("arm","pri");b.textContent="New review";
+  var r=clone(S.reviews[last]),st=stamp();r.date=nk;r.created=Date.now();r.from=last;r.at=st.at;r.by=st.by;
+  r.dh=r.dh||{};r.dh.headline="";r.pe=r.pe||{};r.pe.headline="";delete r.remarks;
+  Object.keys(r.dh.projects||{}).forEach(function(pk){var p=r.dh.projects[pk];Object.keys(p.items||{}).forEach(function(ik){var i=p.items[ik];if(i.status==="done"&&!i.keep){delete p.items[ik];return;}if(i.update)i.last=i.update;i.update="";});});
+  if(r.dh.arc&&r.dh.arc.miles)Object.keys(r.dh.arc.miles).forEach(function(k){if(r.dh.arc.miles[k].status==="Done")delete r.dh.arc.miles[k];});
+  Object.keys(r.pe.buckets||{}).forEach(function(bk){var bb=r.pe.buckets[bk];Object.keys(bb.items||{}).forEach(function(ik){if(bb.items[ik].stage==="Done")delete bb.items[ik];});});
+  Object.keys(r.pe.measures||{}).forEach(function(mk){var m=r.pe.measures[mk];m.prev=m.value||m.prev||"";m.value="";});
+  Object.keys(r.asks||{}).forEach(function(k){var a=r.asks[k];if((a.state||"Open")!=="Open")delete r.asks[k];else{a.carried=true;a.outcome="";}});
+  Object.keys(r.actions||{}).forEach(function(k){var x=r.actions[k];if(x.state==="Done")delete r.actions[k];else x.carried=true;});
+  Object.keys(r.upcoming||{}).forEach(function(k){var u=r.upcoming[k];if(!u.date||u.date<=nk)delete r.upcoming[k];});
+  doOps([{p:"/reviews/"+nk,a:r}]);location.hash=nk;route();toast("Review of "+shortD(nk)+" created");});
+
+/* ---------- auto-update: open pages reload when a new build is published ---------- */
+function checkForUpdate(){if(location.protocol==="file:"||!/^[0-9a-f]{7,40}$/.test(BUILD_ID))return;
+  fetch(location.pathname+"?upd="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(h){var m=/var BUILD_ID="([0-9a-f]{7,40})"/.exec(h);if(m&&m[1]!==BUILD_ID&&!busy()){var k="smf_fr_reload_"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){return;}location.reload();}}).catch(function(){});}
+setInterval(checkForUpdate,5*60*1000);setTimeout(checkForUpdate,5000);
+
+/* ---------- boot ---------- */
+try{S=JSON.parse(localStorage.getItem(LS)||"null");}catch(e){S=null;}
+if(!S||!S.reviews)S=clone(SEED);
+migrate();migrateB();
+try{me=localStorage.getItem(LSME)||"";editing=localStorage.getItem(LSED)==="1";}catch(e){}
+$("who").value=me;if(editing){$("editBtn").innerHTML='Done<span class="dsk"> editing</span>';$("editBtn").classList.add("pri");}
+undoBtns();route();setLive("connecting");connect();
+})();
+</script>
+</body>
+</html>
