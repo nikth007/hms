@@ -107,6 +107,24 @@ body.editing .brand span{display:none}
 .gl .ic{flex:none;color:var(--stuck);transform:translateY(2px)}.gl .ic.ok{color:var(--on)}
 .gl.ga{flex-direction:column;gap:5px}.gl.ga .t{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 a.fg{text-decoration:none;border-radius:6px}a.fg:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* Clinical Lead's remarks */
+.rmband{padding-top:0}
+.rmk{border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:10px;background:var(--bg);padding:14px 18px 14px 16px;margin-top:22px}
+.proj .rmk{margin-top:6px;border-radius:8px}
+.rh{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.rl{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.rs{font-size:13px;color:var(--mute)}
+.rh button.lnk{margin-left:auto;font-size:13.5px}
+.rt{white-space:pre-wrap;margin-top:8px;font-size:15px;line-height:1.5}
+.rf{font-size:12.5px;color:var(--mute);margin-top:6px}
+.rmk .empty{margin-top:6px;font-size:14px}
+.rp{font-size:13.5px;color:var(--mute);margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);white-space:pre-wrap}
+.rp b{font-weight:600}
+.rmk textarea{width:100%;min-height:104px;margin-top:10px;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.rmk textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.rbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.key .sw .rbar{width:5px;height:18px;border-radius:2px;background:var(--ink)}
+@media print{.rmk button,.rmk .empty{display:none}.rmk:not(.has){display:none}}
 /* guide to colours and terms */
 .guide{border-top:1px solid var(--rule)}
 .guide h2{font-size:clamp(22px,2.4vw,28px)}
@@ -542,6 +560,30 @@ function glance(){
    +card("Bottlenecks","arc",G,"No bottlenecks recorded.")+card("Digital Health projects","projects",P,"No projects yet.")+card("For the Director","asks",A,"No open asks.")
    +'</div></section>';}
 
+/* remarks from the Clinical Lead: one per section and one per project, kept with each review */
+var RMK={overall:"on this review as a whole",arc:"on the transformation arc",pe:"on Patient Engagement",asks:"on asks and actions"};
+var openRk=null,rkDraft={};
+function rkLabel(key){if(RMK[key])return RMK[key];var p=((R().dh||{}).projects||{})[key.slice(5)];return "on "+(p&&p.name?p.name:"this project");}
+function remark(key){
+  var p="/reviews/"+cur+"/remarks/"+key,m=(R().remarks||{})[key]||{},pv=prevRev(),pm=pv&&pv.remarks&&pv.remarks[key]&&pv.remarks[key].text;
+  var head='<div class="rh"><span class="rl">Clinical Lead\'s remarks</span><span class="rs">'+esc(rkLabel(key))+'</span>';
+  var prev=pm?'<p class="rp"><b>At the last review:</b> '+esc(pm)+'</p>':'';
+  var foot=m.text&&m.at?'<p class="rf">Updated '+esc(new Date(m.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+(m.by?' by '+esc(m.by):'')+'</p>':'';
+  if(editing)return '<div class="rmk ed has" id="rk-'+esc(key)+'">'+head+'</div>'+ta(p+"/text",m.text,"Remarks from the Clinical Lead")+foot+prev+'</div>';
+  if(openRk===key){var v=rkDraft[key]!=null?rkDraft[key]:(m.text||"");
+    return '<div class="rmk" id="rk-'+esc(key)+'">'+head+'</div><textarea data-rkta="'+esc(key)+'" aria-label="Clinical Lead\'s remarks '+esc(rkLabel(key))+'" placeholder="Write the remarks here">'+esc(v)+'</textarea><div class="rbtns"><button type="button" data-rkcancel="'+esc(key)+'">Cancel</button><button type="button" class="pri" data-rksave="'+esc(key)+'">Save remarks</button></div>'+prev+'</div>';}
+  return '<div class="rmk'+(m.text?" has":"")+'" id="rk-'+esc(key)+'">'+head+'<button type="button" class="lnk" data-rkopen="'+esc(key)+'">'+(m.text?"Edit":"Add remarks")+'</button></div>'
+   +(m.text?'<p class="rt">'+esc(m.text)+'</p>'+foot:'<p class="empty">No remarks yet.</p>')+prev+'</div>';}
+function remarkBand(key){return '<section class="band rmband"><div class="wrap">'+remark(key)+'</div></section>';}
+main.addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.rkta;if(k)rkDraft[k]=e.target.value;});
+main.addEventListener("click",function(e){var t=e.target.closest("[data-rkopen],[data-rksave],[data-rkcancel]");if(!t)return;
+  if(t.dataset.rkopen){openRk=t.dataset.rkopen;delete rkDraft[openRk];render();var x=main.querySelector('[data-rkta="'+openRk+'"]');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}return;}
+  if(t.dataset.rkcancel){delete rkDraft[t.dataset.rkcancel];openRk=null;render();return;}
+  var k=t.dataset.rksave,x=main.querySelector('[data-rkta="'+k+'"]'),v=(x?x.value:"").trim(),p="/reviews/"+cur+"/remarks/"+k,had=((R().remarks||{})[k]||{}).text;
+  delete rkDraft[k];openRk=null;
+  if(!v){if(had)doOps([{p:p,a:null}]);render();toast(had?"Remarks removed":"Nothing to save");return;}
+  var st=stamp();doOps([{p:p+"/text",a:v},{p:p+"/at",a:st.at},{p:p+"/by",a:st.by}]);render();toast("Remarks saved");});
+
 function guide(){
   function key(sw,name,what){return '<div class="key"><span class="sw">'+sw+'</span><div><b>'+name+'</b><p>'+what+'</p></div></div>';}
   function d(k){return '<i class="dot k-'+k+'"></i>';}
@@ -559,6 +601,7 @@ function guide(){
    +'<h3>Other markers</h3>'
    +key(lk("stuck",LOCK),"Red lock","A bottleneck still holding work. A green open lock means it is cleared.")
    +key('<span class="tg">Held</span>',"Held by tag","The workstream is waiting on the bottleneck named in the tag.")
+   +key('<span class="rbar"></span>',"Black side bar","Remarks from the Clinical Lead, at the end of each section and each project.")
    +key('<span class="msb"></span>',"Dashed red box","A milestone on the path ahead that cannot start until its bottleneck clears.")
    +key('<b style="color:var(--stuck);font-family:\'Libre Caslon Text\',Georgia,serif;font-size:17px;font-weight:400">2</b>',"Red number","A count of stuck items or open bottlenecks.");
   function t(term,def){return '<dt>'+term+'</dt><dd>'+def+'</dd>';}
@@ -583,6 +626,7 @@ function guide(){
    +t("Milestone","A step on the quarter-wise path ahead.")
    +t("Bucket","A group of Patient Engagement activities, such as Digital campaigns.")
    +t("Ask","Something needed from the Director. <span class=\"mute\">Decision, Approval, Support or For information. Open until the meeting settles it as Agreed, Deferred or Closed.</span>")
+   +t("Remarks","The Clinical Lead\'s comments on a section or project for this review. Earlier remarks show below for comparison.")
    +t("Last review","What the item said at the previous review, shown for comparison.")
    +t("From last review","Still open from the previous review, so carried forward.")
    +'</dl>';
@@ -626,7 +670,7 @@ function projects(){
        if(editing)return '<div class="row"><div class="ed">'+sl(ip+"/status",i.status||"tbc",STATUS,"Status")+del(ip,"this workstream")+'</div><div class="ed">'+ti(ip+"/title",i.title,"Workstream")+ta(ip+"/update",i.update,"Update this fortnight")+(i.last?'<p class="mute" style="font-size:13px">Last review: '+esc(i.last)+'</p>':'')+'<div class="ed2">'+ti(ip+"/next",i.next,"Next step")+ti(ip+"/due",i.due,"Due")+'</div><div class="ed2">'+L("Held by",sl(ip+"/blockedBy",i.blockedBy||"",gopts,"Held by"))+L("Link (optional)",ti(ip+"/link",i.link,"https://"))+'</div></div></div>';
        var tags=[];if(g&&i.status!=="done")tags.push('<a class="tag held" href="#" data-go="arc">Held by '+esc(g.short||g.title)+'</a>');if(i.due)tags.push('<span class="tag">Due '+esc(i.due)+'</span>');if(was&&was!==i.status)tags.push('<span class="tag was">Was '+esc(SL[was]||was)+'</span>');if(i.link&&/^https:\/\//.test(i.link))tags.push('<a class="tag" href="'+esc(i.link)+'" target="_blank" rel="noopener">Open tracker</a>');
        return '<div class="row"><span class="st s-'+esc(i.status||"tbc")+'"><i class="dot"></i>'+esc(SL[i.status]||"To confirm")+'</span><div><p class="tt">'+esc(i.title)+'</p>'+(i.update?'<p class="up">'+esc(i.update)+'</p>':(i.last?'<p class="lst">Last review: '+esc(i.last)+'</p>':''))+(i.next?'<p class="up mute">Next: '+esc(i.next)+'</p>':'')+(tags.length?'<div class="tags">'+tags.join("")+'</div>':'')+'</div></div>';}).join("");
-     return '<article class="proj'+(p.id===sel?" sel":"")+'" id="p-'+esc(p.id)+'">'+head+'<div class="rows">'+(rows||'<p class="empty">No workstreams yet.</p>')+'</div>'+(editing?'<div style="display:flex;justify-content:space-between">'+add(pp+"/items","item","Add a workstream")+del(pp,"this project and its workstreams")+'</div>':'')+'</article>';}).join("")
+     return '<article class="proj'+(p.id===sel?" sel":"")+'" id="p-'+esc(p.id)+'">'+head+'<div class="rows">'+(rows||'<p class="empty">No workstreams yet.</p>')+'</div>'+(editing?'<div style="display:flex;justify-content:space-between">'+add(pp+"/items","item","Add a workstream")+del(pp,"this project and its workstreams")+'</div>':'')+remark("proj_"+p.id)+'</article>';}).join("")
    +(ps.length?'':'<p class="empty">No projects yet.</p>')+'</div></div>'+add(base,"project","Add a project")+'</div></section>';}
 
 function engagement(){
@@ -720,7 +764,7 @@ function render(){
     return b;}).join("")+'<hr><button type="button" class="sub" data-go="overview" data-guide="1">Guide to colours and terms</button>';
   $("secName").textContent=(TABS.filter(function(t){return t[0]===tab;})[0]||TABS[0])[1];
   function panel(id,cls,html){return '<div class="panel'+(cls?" "+cls:"")+(id===tab?" on":"")+'" id="tab-'+id+'" role="tabpanel" aria-labelledby="t-'+id+'">'+html+'</div>';}
-  main.innerHTML=panel("overview","",cover()+glance()+guide())+panel("arc","tint-dh",arc())+panel("projects","",projects())+panel("engagement","tint-pe",engagement())+panel("asks","",asksActions()+ahead());
+  main.innerHTML=panel("overview","",cover()+glance()+remarkBand("overall")+guide())+panel("arc","tint-dh",arc()+remarkBand("arc"))+panel("projects","",projects())+panel("engagement","tint-pe",engagement()+remarkBand("pe"))+panel("asks","",asksActions()+remarkBand("asks")+ahead());
   var last=latestStamp();$("stamp").textContent=last?("Last updated "+new Date(last.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No changes yet";$("stamp").title=last?("Last change"+(last.by?" by "+last.by:"")+", "+new Date(last.at).toLocaleString("en-GB")):"";
   document.title="SMF Fortnightly Review, "+shortD(cur);}
 function latestStamp(){var best=null;(function walk(o){if(!o||typeof o!=="object")return;if(o.at&&(!best||o.at>best.at))best={at:o.at,by:o.by};for(var k in o)if(typeof o[k]==="object")walk(o[k]);})(R());return best;}
@@ -826,6 +870,8 @@ function reviewSheets(){
   sh.push({n:"PE measures",h:["Measure","This review","Last review"],w:[36,16,16],rows:ord(pe.measures).map(function(m){function nv(x){var n=parseFloat(String(x).replace(/,/g,""));return x!==""&&!isNaN(n)&&/^[\d,.\s]+$/.test(String(x))?n:(x||"");}return[m.name||"",nv(m.value),nv(m.prev)];})});
   sh.push({n:"Asks",h:["Portfolio","Type","State","Ask","Outcome","From last review"],w:[20,14,12,80,50,16],rows:ord(r.asks).map(function(x){return[PL[x.part]||"Digital Health",x.type||"",x.state||"Open",x.text||"",x.outcome||"",x.carried?"Yes":""];})});
   sh.push({n:"Actions",h:["Action","Owner","Due","State","From last review"],w:[80,22,14,12,16],rows:ord(r.actions).map(function(x){return[x.text||"",x.owner||"",x.due||"",x.state||"Open",x.carried?"Yes":""];})});
+  var rm=r.remarks||{},rk=["overall","arc"].concat(ord(dh.projects).map(function(p){return "proj_"+p.id;})).concat(["pe","asks"]);
+  sh.push({n:"Remarks",h:["Section","Clinical Lead's remarks","Updated by","Updated on"],w:[34,90,20,20],rows:rk.filter(function(k){return rm[k]&&rm[k].text;}).map(function(k){var lab=rkLabel(k).replace(/^on /,"");return[lab.charAt(0).toUpperCase()+lab.slice(1),rm[k].text,rm[k].by||"",rm[k].at?new Date(rm[k].at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):""];})});
   sh.push({n:"Coming up",h:["Date","What"],w:[16,80],rows:ord(r.upcoming).sort(function(p,q){return String(p.date).localeCompare(String(q.date));}).map(function(u){return[u.date||"",u.text||""];})});
   return sh;}
 function buildXlsx(){
@@ -846,7 +892,7 @@ $("nextBtn").addEventListener("click",function(){var b=this;
   if(!b.classList.contains("arm")){b.classList.add("arm","pri");b.textContent="Confirm: create review of "+shortD(nk);setTimeout(function(){b.classList.remove("arm","pri");b.textContent="New review";},4000);return;}
   b.classList.remove("arm","pri");b.textContent="New review";
   var r=clone(S.reviews[last]),st=stamp();r.date=nk;r.created=Date.now();r.from=last;r.at=st.at;r.by=st.by;
-  r.dh=r.dh||{};r.dh.headline="";r.pe=r.pe||{};r.pe.headline="";
+  r.dh=r.dh||{};r.dh.headline="";r.pe=r.pe||{};r.pe.headline="";delete r.remarks;
   Object.keys(r.dh.projects||{}).forEach(function(pk){var p=r.dh.projects[pk];Object.keys(p.items||{}).forEach(function(ik){var i=p.items[ik];if(i.status==="done"&&!i.keep){delete p.items[ik];return;}if(i.update)i.last=i.update;i.update="";});});
   if(r.dh.arc&&r.dh.arc.miles)Object.keys(r.dh.arc.miles).forEach(function(k){if(r.dh.arc.miles[k].status==="Done")delete r.dh.arc.miles[k];});
   Object.keys(r.pe.buckets||{}).forEach(function(bk){var bb=r.pe.buckets[bk];Object.keys(bb.items||{}).forEach(function(ik){if(bb.items[ik].stage==="Done")delete bb.items[ik];});});
