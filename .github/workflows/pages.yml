@@ -21,6 +21,7 @@ jobs:
         run: |
           mkdir site
           cp index.html SMF_SD_Mobilisation_Tracker.html SMF_Fortnightly_Review.html site/
+          cp -r xat-grammar site/
           sed -i "s/__BUILD__/${GITHUB_SHA}/" site/SMF_SD_Mobilisation_Tracker.html site/SMF_Fortnightly_Review.html
           cd site
           git init -b gh-pages
