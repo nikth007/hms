@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAT grammar tutor</title>
+<meta name="claude:search" content="A Socratic tutor for the grammar questions in XAT. It opens with an exam level test, asks a chain of short questions about every sentence misjudged, and then lets the learner state the rule. Includes ten stages, endless practice sets, a timed paper, a rulebook and a map of what past papers tested. Cobalt and white, made for a phone.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#1f3fd1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1224);--ink:light-dark(#14172b,#eef0fb);--co:light-dark(#1f3fd1,#2b49d6);--on:#fff;--k:light-dark(#1f3fd1,#a9b8ff);--mut:light-dark(#555a75,#adb3d0);--ln:light-dark(#d4d8ea,#343b60);--so:light-dark(#eef1ff,#1a2040);--ye:light-dark(#ffe45c,#6b5b00);--re:light-dark(#c8243c,#ff8d9b);--rs:light-dark(#ffeaed,#43182a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Optima,Candara,"Avenir Next","Segoe UI",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7vw,40px)}h2{font-size:clamp(25px,6vw,34px)}h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}h2+p{margin-top:8px}a{color:var(--k)}
+button,textarea,input{font:inherit;color:inherit}
+button{min-height:46px;border-radius:8px;border:1.5px solid var(--ln);background:var(--bg);padding:9px 14px;cursor:pointer;text-align:left}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.go{background:var(--co);border-color:var(--co);color:var(--on);font-weight:600;text-align:center;padding:11px 22px}button.go:disabled{opacity:.42;cursor:default}
+button.tx{border:0;background:none;color:var(--k);text-decoration:underline;padding:9px 0}
+.w{max-width:760px;margin:0 auto;padding:0 16px}main.w{padding-block:22px 70px}
+.mut{color:var(--mut)}.sm{font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--co);color:var(--on)}
+header .w{padding-top:18px;padding-bottom:14px;display:flex;justify-content:space-between;align-items:end;gap:14px}
+header h1{font-weight:700}#days{text-align:right;font-size:15px;line-height:1.2;flex:none}#days b{display:block;font:700 34px/1 Optima,Candara,"Segoe UI",sans-serif}
+#key{display:block;width:100%;height:26px}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1.5px solid var(--ln)}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px}
+nav button{border:0;border-radius:0;background:none;text-align:center;padding:10px 2px;border-bottom:4px solid transparent;font-weight:600;color:var(--mut)}
+nav button[aria-current=page]{color:var(--k);border-bottom-color:var(--k)}
+</style>
+<header><div class="w"><h1>XAT grammar tutor</h1><div id="days"></div></div>
+<svg id="key" aria-hidden="true"><defs><pattern id="mk" width="30" height="26" patternUnits="userSpaceOnUse"><path d="M0 22H26V4H7V15H18V10H13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square"/><path d="M26 22H30" stroke="#fff" stroke-width="3"/></pattern></defs><rect width="100%" height="26" fill="url(#mk)"/></svg></header>
+<nav aria-label="Sections"><div class="w" id="nav"></div></nav>
+<noscript><p class="w" style="padding-top:20px"><b>This preview does not run scripts.</b> Open the file in a browser such as Chrome or Safari, or use the live link.</p></noscript>
+<style>
+.say{background:var(--so);border-radius:4px 16px 16px 16px;padding:13px 16px;margin:0 0 14px;font-size:18px;line-height:1.42;max-width:64ch}
+.me{margin:0 0 14px auto;width:fit-content;max-width:86%;background:var(--co);color:var(--on);border-radius:16px 4px 16px 16px;padding:9px 15px}
+.stem{font-weight:600;font-size:18px;margin:14px 0 8px}mark{background:var(--ye);color:inherit;padding:0 .15em;border-radius:2px}
+.ss{list-style:none;margin:0 0 18px;padding:0;border-top:1.5px solid var(--ln)}
+.ss li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1.5px solid var(--ln)}
+.ss .n{font-weight:700;color:var(--k);align-self:start;padding-top:9px}.ss.sh .n{padding-top:0}.ss .tx1{padding:4px 0}
+.jd{display:flex;gap:6px}.jd button{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%}
+.jd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.jd .on{background:var(--co);border-color:var(--co);color:#fff}.jd .on.x{background:var(--re);border-color:var(--re);color:var(--bg)}
+.op{display:grid;gap:8px;margin:0 0 18px}.op.s{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:560px){.op.s{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.op button{display:flex;gap:10px;align-items:baseline}.op b{color:var(--k);flex:none}
+.op .sel{border-color:var(--k);background:var(--so);box-shadow:inset 0 0 0 1px var(--k)}
+.op .yes{background:var(--co);border-color:var(--co);color:#fff}.op .yes b{color:#fff}.op .no{background:var(--rs);border-color:var(--re);text-decoration:line-through}.op button:disabled{cursor:default}
+.vd{font-size:15px;font-weight:600;grid-column:2/-1;margin-top:-4px}.vd.r{color:var(--re)}.vd.k{color:var(--k)}
+.fx{display:block;margin-top:3px}s{text-decoration-color:var(--re);text-decoration-thickness:2.5px}
+.rule{background:var(--co);color:#fff;border-radius:12px;padding:18px 18px 16px;margin:4px 0 16px}.rule p{margin:8px 0 0}.rule .big{font-size:19px;line-height:1.42}.rule .yr{font-size:15px;font-weight:600}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--ln);border-radius:8px;padding:11px;background:var(--bg);margin-bottom:10px}
+.row{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.dots{display:flex;gap:4px;margin:0 0 16px}.dots i{height:7px;flex:1;background:var(--ln);border-radius:2px}.dots .d{background:var(--k)}.dots .c{background:var(--ye);outline:1.5px solid var(--k)}
+.dg{max-width:430px;margin:8px 0 18px}.dg svg{display:block;width:100%;height:auto}
+.dg text{font:15px "Avenir Next","Segoe UI",Roboto,sans-serif;fill:var(--ink)}.dg text.b{font-weight:700;fill:var(--k)}.dg text.ft{fill:#fff;font-weight:600}.dg text.badt{fill:var(--re)}
+.dg .bx{fill:var(--bg);stroke:var(--ln);stroke-width:1.5}.dg .f{fill:var(--co);stroke:var(--co)}.dg .bad{fill:var(--rs);stroke:var(--re)}.dg .ln{fill:none;stroke:var(--mut);stroke-width:2}.dg .ln.r{stroke:var(--re);stroke-width:3}.dg .ln.k{stroke:var(--k);stroke-width:6}.dg .hd{fill:var(--mut)}.dg .dot{fill:var(--k)}
+.st{display:grid;gap:0;list-style:none;margin:16px 0 24px;padding:0;border-top:1.5px solid var(--ln)}.st>li{border-bottom:1.5px solid var(--ln)}
+.st button{width:100%;border:0;border-radius:0;padding:14px 0;display:grid;gap:7px;background:none}.st .nm{font-weight:600;font-size:18px}
+.cells{display:flex;gap:3px}.cells i{height:14px;flex:1;max-width:44px;border:1.5px solid var(--ln);border-radius:2px}
+.cells .l1{background:var(--rs);border-color:var(--re)}.cells .l2{background:linear-gradient(90deg,var(--co) 50%,transparent 50%);border-color:var(--k)}.cells .l3{background:var(--co);border-color:var(--co)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.lg span{display:flex;gap:6px;align-items:center}.lg .cells{width:24px}
+.big3{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}.big3 div{font-size:15px;line-height:1.3}.big3 b{display:block;font:700 40px/1 Optima,Candara,"Segoe UI",sans-serif;color:var(--k)}
+.bar{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:10px;align-items:center;margin:0 0 9px;line-height:1.25}.bar span:last-child{display:flex;align-items:center;gap:8px;font-weight:700}.bar i{height:20px;background:var(--co);border-radius:2px}
+details{border-bottom:1.5px solid var(--ln)}summary{cursor:pointer;padding:13px 0;font-weight:600}details>div{padding:0 0 16px}
+.ex{list-style:none;padding:0;margin:8px 0}.ex li{padding:5px 0 5px 26px;position:relative}.ex li::before{content:"";position:absolute;left:3px;top:13px;width:12px;height:6px;border:solid var(--k);border-width:0 0 3px 3px;transform:rotate(-45deg)}.ex .x::before{border:0;height:3px;width:14px;top:17px;background:var(--re);transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;padding:0;list-style:none;font-size:15px}.chips li{border:1.5px solid var(--k);border-radius:20px;padding:3px 11px}.chips .x{border-color:var(--re);color:var(--re)}
+section{margin:0 0 34px}section h2{margin-bottom:12px}input[type=search]{width:100%;min-height:46px;border:1.5px solid var(--ln);border-radius:8px;padding:9px 12px;background:var(--bg);font-size:17px}
+ol.m{padding-left:22px}ol.m li{margin-bottom:9px;max-width:62ch}ol.m li::marker{color:var(--k);font-weight:700}
+</style>
+<main class="w" id="app" aria-live="polite"></main>
+<script>
+{
+const RULES=[];
+const r=(s,i,t,y,rule,trap,p,b)=>RULES.push({s,i,t,y:y?y.split(' '):[],rule,trap,p,b});
+/* p: [question, [right option first, others], nudge if wrong]   b: [sentence] if correct, [sentence, repair] if incorrect */
+
+/* 1. Verbs that refuse a preposition */
+r(1,'discuss','When you discuss, do you discuss about?','2025 2026','Discuss, describe and mention already contain the idea of "about". They take the object directly.','The nouns behave differently. "A discussion about the plan" and "a description of the plan" are both fine.',
+[['Say what "discuss" means without using the word itself. What did you need?',['talk about','talk','speak'],'Try to swap your phrase into "They discussed the plan". Does the sentence still work?'],
+['If "discuss" already means "talk about", what does "discuss about the plan" literally say?',['talk about about the plan','talk loudly about the plan','talk briefly about the plan'],'Replace the verb by its meaning and leave every other word where it stands.'],
+['Now test the noun. Which one is right?',['We had a discussion about fees.','We had a discussion fees.','We discussed about fees.'],'Only the verb hides "about" inside it. A noun has nothing hidden.']],
+[['The board discussed about the merger for three hours.','The board discussed the merger for three hours.'],['The witness described about the accident in detail.','The witness described the accident in detail.'],['He mentioned about the delay in his last email.','He mentioned the delay in his last email.'],['The witness described the accident in detail.'],['We had a long discussion about the merger.'],['Nobody mentioned the delay to the client.']]);
+
+r(1,'request','Do you request for leave, or request leave?','2026','As verbs, request, order and demand take a direct object. As nouns, they take "for".','Look at the word before it. "Made a request for" is a noun. "Requested" is a verb.',
+[['In "She made a request for leave", what job is "request" doing?',['It is a noun','It is a verb','It is an adjective'],'Look at the little word "a" standing before it.'],
+['In "She requested leave", what does she request?',['leave, directly','for leave','about leave'],'Ask "requested what?" and read out the answer. Did you need an extra word?'],
+['So which sentence mixes the two patterns?',['He demanded for a refund.','He demanded a refund.','His demand for a refund was rejected.'],'Find the one where a verb is wearing the preposition that belongs to the noun.']],
+[['The tenant requested for a copy of the agreement.','The tenant requested a copy of the agreement.'],['The union has demanded for a wage revision.','The union has demanded a wage revision.'],['We have ordered for two laptops.','We have ordered two laptops.'],['The tenant made a request for a copy of the agreement.'],['The union has demanded a wage revision.'],['There is a growing demand for skilled nurses.']]);
+
+r(1,'emphasise','Do you emphasise on a point?','2025','Emphasise and stress take a direct object. The noun forms take "on": lay emphasis on, put stress on.','XAT 2025 used "emphasized on". The cure is to drop "on" or to switch to the noun "emphasis on".',
+[['Which verb could replace "emphasise" with no other change in "She emphasised the deadline"?',['underlined','insisted','focused'],'Two of these would force you to add "on". One would not.'],
+['Then where does the wrong "emphasised on" come from?',['It is copied from the noun phrase "emphasis on"','It is the American form','It is the past tense form'],'Say "She laid ___ the deadline". What two words filled the gap?']],
+[['The dean emphasised on the value of field work.','The dean emphasised the value of field work.'],['The report stresses on the need for early diagnosis.','The report stresses the need for early diagnosis.'],['The dean laid emphasis on field work.'],['The report stresses the need for early diagnosis.'],['The coach stressed that fitness came first.']]);
+
+r(1,'await','Are you awaiting for a reply?','2025 2026','Await = wait for, so await takes a direct object. Ask for something and wait for something keep "for".','XAT 2026 put the correct "awaiting her reply" among errors to make you doubt it. A sentence can look bare and still be right.',
+[['Which pair says the same thing?',['await the result and wait for the result','await for the result and wait the result','await the result and wait the result'],'Count the "for". One of the two verbs has it built in.'],
+['The dean "asked additional funding". What went wrong?',['Ask needs "for" when you want to receive the thing','Ask can never take an object','Funding needs an article'],'Compare "ask a question" with "ask for water". In which one do you want to be given something?']],
+[['The candidates are awaiting for the final list.','The candidates are awaiting the final list.'],['The director asked more staff before the audit.','The director asked for more staff before the audit.'],['The candidates are awaiting the final list.'],['The director asked for more staff before the audit.'],['We waited for the auditor until noon.'],['We waited the auditor until noon.','We waited for the auditor until noon.']]);
+
+r(1,'enter','When is "enter into" right?','2023','Enter a place, with no preposition. Enter into something abstract: an agreement, a discussion, a contract.','XAT 2023 gave both in one question: "entering into the college building" was wrong and "entered into a discussion" was right.',
+[['You walk through a door. Which one?',['You enter the room','You enter into the room','You enter to the room'],'What does "into" add that "enter" has not already told you?'],
+['Two firms sign a contract. Why does "into" survive here?',['A contract is an arrangement, not a place','A contract is singular','Firms are not people'],'Can you physically stand inside a contract?']],
+[['She entered into the hall just as the lights went out.','She entered the hall just as the lights went out.'],['The two hospitals have entered an agreement into sharing data.','The two hospitals have entered into an agreement to share data.'],['The two hospitals have entered into an agreement to share data.'],['She entered the hall just as the lights went out.'],['On entering the building, he switched off his phone.'],['On entering into the building, he switched off his phone.','On entering the building, he switched off his phone.']]);
+
+r(1,'direct','Which other verbs hide a preposition?','','Reach, approach, resemble, accompany, lack, contact, attack, inform (a person) and comprise take the object directly.','"Comprise of" is wrong. "Consist of" and "be composed of" are right.',
+[['"The jury comprises five members." Which word would you have to add if you used "consist"?',['of','with','in'],'Say it aloud: "The jury consists ___ five members".'],
+['Which of these really needs its preposition?',['arrive at the station','reach at the station','approach to the station'],'One of these three verbs cannot take a place as its object.'],
+['Your friend writes "I will contact with you". What is the test you should run?',['Swap in "phone" and see if "with" is needed','Check if the tense is future','Check if "you" is an object'],'"I will phone with you"? Listen to it.']],
+[['The committee comprises of seven members.','The committee comprises seven members.'],['The train reached at Chennai before dawn.','The train reached Chennai before dawn.'],['The child resembles to his grandfather.','The child resembles his grandfather.'],['The committee consists of seven members.'],['The child resembles his grandfather.'],['The proposal lacks clarity.'],['The proposal lacks of clarity.','The proposal lacks clarity.']]);
+
+r(1,'particle','Which small word is doing nothing?','2022 2024','Do not add a particle that the verb does not need: cope with (not cope up with), keep off (not off of), return (not return back).','XAT 2022 tested "cope up with" and XAT 2024 tested "off of". Both sound normal in speech, and that is why they are chosen.',
+[['Remove "up" from "cope up with pressure". What meaning is lost?',['None','The idea of completion','The idea of effort'],'Say both versions. Can you name what "up" contributed?'],
+['Now remove "up" from "give up smoking". What happens?',['The meaning changes completely','Nothing changes','Only the tense changes'],'"Give smoking"? Is that still the same act?'],
+['So what is the test for an extra particle?',['Delete it; if the meaning holds, it was extra','Delete it; if it sounds formal, it was extra','Keep it if people say it often'],'You just ran the test twice. Put it in words.']],
+[['Small firms are struggling to cope up with the new tax.','Small firms are struggling to cope with the new tax.'],['Please take your feet off of the table.','Please take your feet off the table.'],['He returned back to Pune after the interview.','He returned to Pune after the interview.'],['Small firms are struggling to cope with the new tax.'],['Please keep off the grass.'],['She gave up a secure job to study music.']]);
+
+/* 2. The one preposition that fits */
+r(2,'goodat','Good at, or good in?','2022 2023 2025','Skill takes "at": good at, bad at, brilliant at, an expert at or in. After "at", an action takes the ing form.','This has come up in three separate papers. "Good in" is the trap each time.',
+[['Which one names a skill you perform?',['He is good at chess','He is good to children','Milk is good for bones'],'Three meanings of "good" are here: skill, kindness, benefit.'],
+['After "good at", which form can follow?',['good at solving','good at solve','good at to solve'],'A preposition needs a noun, or a verb that has been turned into one.']],
+[['Meera is good in negotiation.','Meera is good at negotiation.'],['He was never good in handling criticism.','He was never good at handling criticism.'],['Meera is good at negotiation.'],['My brother is good at mimicking politicians.'],['She is hopeless at keeping secrets.']]);
+
+r(2,'accuse','Accused of, charged with, blamed for?','2022 2023','Accuse someone of. Charge someone with. Blame, criticise, praise, punish someone for. Acquit someone of.','XAT 2022 and 2023 both used "accused for". They lend "accuse" the preposition that belongs to "blame".',
+[['Three accusations, three prepositions. Which set is right?',['accused of, charged with, blamed for','accused for, charged with, blamed of','accused with, charged for, blamed for'],'Start from the one you are sure of and cancel sets.'],
+['Why is "accused for" such a tempting mistake?',['Its meaning is close to "blamed for"','Its spelling is close to "excused for"','It is the older English form'],'Which neighbour of "accuse" does take "for"?']],
+[['The clerk was accused for leaking the paper.','The clerk was accused of leaking the paper.'],['The trader was charged for insider dealing by the regulator.','The trader was charged with insider dealing by the regulator.'],['The clerk was accused of leaking the paper.'],['The pilot was blamed for the delay.'],['The trader was charged with insider dealing.'],['The court acquitted him from all charges.','The court acquitted him of all charges.']]);
+
+r(2,'married','Married with, or married to?','2023','Married to and engaged to a person. As a verb, marry takes a direct object: she married him.','"Married with two children" is correct, because there "with" means "having".',
+[['Which sentence tells you who the husband is?',['She is married to a pilot','She is married with a son','She is married in May'],'One of these gives a spouse, one gives a family and one gives a time.'],
+['Now make "marry" a verb. Which is right?',['She married a pilot','She married with a pilot','She married to a pilot'],'Remember the first family of verbs that refuse help.']],
+[['Her cousin is married with a diplomat.','Her cousin is married to a diplomat.'],['He married with his classmate in 2019.','He married his classmate in 2019.'],['Her cousin is married to a diplomat.'],['He is married with two children.'],['Anita is engaged to a naval officer.']]);
+
+r(2,'insist','Insist on, persist in, consist of: can you keep them apart?','2026','Insist on. Persist in. Consist of. Depend on. Refrain from. Abstain from.','XAT 2026 used "insisted for an apology". The verb "ask" takes "for" there and "insist" does not.',
+[['Match the verb that needs "in".',['persist','insist','consist'],'He ___ in calling me at midnight.'],
+['"He insisted for a receipt." Which verb would make "for" correct?',['asked','demanded','requested'],'Two of these take a bare object. You met them in stage 1.']],
+[['The guest insisted for a room with a view.','The guest insisted on a room with a view.'],['She persisted on asking the same question.','She persisted in asking the same question.'],['The guest insisted on a room with a view.'],['She persisted in asking the same question.'],['He insisted that the bill be split.'],['Kindly refrain to smoke inside the ward.','Kindly refrain from smoking inside the ward.']]);
+
+r(2,'angry','Angry with, at, or about?','2024 2026','Angry with or at a person. Angry about or at a thing or event.','Older books allow only "angry with" a person. The reported XAT 2024 key accepted "angry at my friend", so do not mark "at" wrong on that ground.',
+[['Your train was cancelled. What are you?',['angry about the cancellation','angry with the cancellation','angry on the cancellation'],'"With" wants somebody who could apologise to you.'],
+['XAT 2024 had "I was angry at my friend" in a "find the incorrect" question. The two marked errors were elsewhere. What should you conclude?',['Treat "angry at" a person as acceptable','Treat "angry at" a person as wrong','Skip any question with "angry"'],'If the setters did not count it as an error, how did they see it?']],
+[['The captain was angry on the umpire.','The captain was angry with the umpire.'],['Passengers were angry with the sudden cancellation of the flight.','Passengers were angry about the sudden cancellation of the flight.'],['The captain was angry with the umpire.'],['She was angry at her brother for lying.'],['Passengers were angry about the cancellation.']]);
+
+r(2,'nounto','Exception to, key to, solution to: what do they share?','2022','These nouns take "to": exception, key, solution, answer, objection, damage, threat, alternative, access, heir.','"Alternative of" and "solution for" are the usual baits. "To" is the safe one.',
+[['A key belongs with a lock. Which picture fits "the key to success"?',['One thing fitted to another','One thing owned by another','One thing placed inside another'],'Does success own the key, or does the key fit it?'],
+['Which one breaks the family pattern?',['the cause of the fire','the answer to the riddle','an objection to the plan'],'One of these nouns is not a member of the "to" family at all, and it is still correct.']],
+[['There is no exception of this rule.','There is no exception to this rule.'],['Patience is the key of good teaching.','Patience is the key to good teaching.'],['The flood caused serious damage of the bridge.','The flood caused serious damage to the bridge.'],['Patience is the key to good teaching.'],['Nobody raised an objection to the proposal.'],['The cause of the fire is still unknown.']]);
+
+r(2,'leavefor','Leaving to London, or leaving for London?','2022','Leave for a destination. Go to, travel to, fly to a destination. Arrive in a city or country, at a building or point.','"Leave London" means depart from it. "Leave for London" means head towards it. "Leave to London" means nothing.',
+[['"She left Delhi." Where is she now?',['Somewhere outside Delhi','In Delhi','On the way to Delhi'],'"Leave" with a bare place gives the starting point.'],
+['So what does "for" do in "She left for Delhi"?',['It marks the goal of the journey','It marks the reason for the journey','It marks the length of the journey'],'Compare "a train for Delhi" on a station board.'],
+['"Arrive" with a country takes which word?',['in','at','to'],'A country is an area that you can be inside.']],
+[['The delegates are leaving to Geneva tonight.','The delegates are leaving for Geneva tonight.'],['We arrived to the airport an hour early.','We arrived at the airport an hour early.'],['The delegates are leaving for Geneva tonight.'],['The team flew to Colombo after the final.'],['They arrived in Nepal just before the monsoon.'],['He left the office at six.']]);
+
+r(2,'clock','When does an event begin: at, on, from?','2023 2024','An event begins at a clock time, on a date, in a month. "From" marks the start of a stretch: from 2 to 4 p.m. A tour can start from a place.','XAT 2024 also counted "at about 9 a.m." as an error. Modern usage accepts it, but in this exam choose either "at" or "about".',
+[['"From" should make you ask one question. Which?',['Until when?','Why then?','How often?'],'Finish this: "The shop is open from nine..."'],
+['Does "begin" happen over a stretch or at a point?',['At a point','Over a stretch','Both together'],'How long does it take to begin?'],
+['Then why is "I will start my tour from Goa" fine?',['Goa is the place where the route starts','Goa is a short word','Tours have no clock time'],'Here "from" is about a line on a map, and not about a clock.']],
+[['The auction will begin from 11 a.m. on Monday.','The auction will begin at 11 a.m. on Monday.'],['The interviews start from Tuesday morning at 9.','The interviews start on Tuesday morning at 9.'],['I shall reach the clinic at about 10 a.m.','I shall reach the clinic about 10 a.m.'],['The auction will begin at 11 a.m. on Monday.'],['The clinic is open from 9 a.m. to 1 p.m.'],['We will start the yatra from Haridwar.']]);
+
+r(2,'strand','Can a sentence end with a preposition?','2022','Yes, when the verb needs it: clothes to dispose of, a house to live in, a pen to write with. Dropping it is the error.','XAT 2022 marked "Have you any clothes to dispose of?" correct. Many people reject it only for the "of" at the end.',
+[['Turn it round: "I live ___ this house". What fills the gap?',['in','on','nothing'],'Put the noun back after the verb and listen.'],
+['So "a house to live" is missing what?',['the "in" that "live" needs','an article','a subject'],'The verb did not lose its need just because the noun moved to the front.'],
+['Which phrase needs no preposition at the end?',['a book to read','a chair to sit','a friend to talk'],'Put each noun back after its verb: read a book, sit a chair, talk a friend.']],
+[['The refugees have no house to live.','The refugees have no house to live in.'],['She needs somebody to talk.','She needs somebody to talk to.'],['Do you have any files to dispose?','Do you have any files to dispose of?'],['Have you any old books to give away?'],['The refugees have no house to live in.'],['This is a problem worth thinking about.']]);
+
+/* 3. After the verb: to do or doing */
+r(3,'toing','When is "to" followed by an ing form?','2020 2023 2026','In accustomed to, look forward to, committed to, addicted to, object to, devoted to and with a view to, "to" is a preposition. It takes a noun or an ing form.','Test: put a plain noun after "to". If "look forward to the trip" works, then use the ing form.',
+[['Which of these can be followed by the noun "hard work"?',['She is accustomed to ___','She decided to ___','She hopes to ___'],'Read each with "hard work" in the gap.'],
+['If a noun fits after "to", what is "to" there?',['a preposition','part of the infinitive','a conjunction'],'What kind of word takes a noun after it?'],
+['So which form must a verb take in that place?',['working','work','worked'],'It has to behave like a noun.']],
+[['The nurses are accustomed to work at night.','The nurses are accustomed to working at night.'],['I look forward to meet the new trustees.','I look forward to meeting the new trustees.'],['The state is committed to reduce infant deaths.','The state is committed to reducing infant deaths.'],['We object to be treated as outsiders.','We object to being treated as outsiders.'],['The nurses are accustomed to working at night.'],['The state is committed to providing clean water.'],['I look forward to hearing from you.']]);
+
+r(3,'usedto','Used to run, or used to running?','','"Used to run" is a past habit. "Am used to running" means running is now familiar. "Get used to" also takes the ing form.','The verb "be" or "get" before "used" is the signal for the ing form.',
+[['"He used to smoke." Does he smoke now?',['Probably not','Certainly yes','He is about to start'],'It describes a habit that belongs to the past.'],
+['"He is used to smoke-filled rooms." What does "used to" mean now?',['accustomed to','did it in the past','made use of'],'Swap in the word you met in the last rule.'],
+['What told you the meaning had changed?',['the "is" before "used"','the word "rooms"','the subject "he"'],'Compare the word directly before "used" in each sentence.']],
+[['I am used to wake up before sunrise.','I am used to waking up before sunrise.'],['My father used to playing hockey for the state.','My father used to play hockey for the state.'],['I am used to waking up before sunrise.'],['My father used to play hockey for the state.'],['You will soon get used to living alone.']]);
+
+r(3,'knowhow','Can you "know to swim"?','2020 2025','For a skill, say know how to swim. Learn and teach allow both: learn to swim, learn how to swim.','XAT 2020 had "He knows to swim" as an error. XAT 2025 had "I know how to swim" as a correct sentence. It is the same rule from two sides.',
+[['"Know" needs an answer to a question. Which question does swimming answer?',['How is it done?','Is it done?','Who does it?'],'Knowing a skill means knowing the method.'],
+['So what must stand between "know" and "to swim"?',['how','about','of'],'Use the question word from your last answer.']],
+[['Very few residents know to use the defibrillator.','Very few residents know how to use the defibrillator.'],['She knows to drive a truck.','She knows how to drive a truck.'],['Very few residents know how to use the defibrillator.'],['She learnt to drive in a week.'],['Do you know how to tie this knot?']]);
+
+r(3,'better','What follows "had better" and "would rather"?','2020 2023','Had better + base verb: you had better tell her. Would rather + base verb: I would rather stay. The order is fixed, and "had" does not make it past.','"Would rather X than Y" keeps both sides in the base form. "Would rather you came" takes a past form when the person changes.',
+[['"You had better leave." Is this about the past or about now?',['About now','About the past','About a past habit'],'Would you say it to someone who has already gone?'],
+['If it is advice for now, which verb form follows?',['the bare base form: tell','the past form: told','the form with to: to tell'],'It behaves like "should". What follows "should"?'],
+['Where does "not" go?',['You had better not go','You had not better go','You had better not to go'],'Keep "had better" together as if it were one word.']],
+[['You had better told the client the truth.','You had better tell the client the truth.'],['We had better to leave before the rain starts.','We had better leave before the rain starts.'],['I would rather to walk than wait for the bus.','I would rather walk than wait for the bus.'],['You better had tell the client the truth.','You had better tell the client the truth.'],['The manager had better speak to the staff concerned.'],['I would rather walk than wait for the bus.'],['You had better not miss the deadline.']]);
+
+r(3,'neednot','Need not go, or need not to go?','2022','As a helping verb, need not takes a bare base form: you need not go. As a main verb, it takes "to": you do not need to go. Dare works the same way.','Watch the third person. The helping verb has no s: "He need not worry" is correct. "He needs not worry" is wrong.',
+[['Which other word behaves like "need" in "You need not go"?',['must','want','hope'],'Put each into "You ___ not go" with nothing else added.'],
+['So with "need not", which is right for "he"?',['He need not worry','He needs not worry','He need not to worry'],'Would you ever write "He musts not"?'],
+['And with "does not need"?',['He does not need to worry','He does not need worry','He does not needs to worry'],'Now "need" is an ordinary verb like "want".']],
+[['You need not to submit the form again.','You need not submit the form again.'],['He needs not pay the fine this month.','He need not pay the fine this month.'],['You need not submit the form again.'],['She need not apologise for asking.'],['Visitors do not need to sign the register.'],['No one dares to question the chairman.'],['Visitors do not need sign the register.','Visitors do not need to sign the register.']]);
+
+r(3,'ability','Ability to do, or ability of doing?','2012','Ability to do, inability to do, capacity to do. Capable of doing. Prevent, stop, prohibit someone from doing.','XAT 2012 gave five versions of one sentence about bats. The wrong one used "the ability of flying".',
+[['Which adjective pairs with "of flying"?',['capable','able','unable'],'Able ___ fly. Capable ___ flying.'],
+['Then "ability" follows which pattern?',['the pattern of "able": to fly','the pattern of "capable": of flying','both equally'],'"Able" and "ability" are from the same word family. Say "able ___ fly".']],
+[['Some reptiles have the ability of changing colour.','Some reptiles have the ability to change colour.'],['The device is capable to detect tiny leaks.','The device is capable of detecting tiny leaks.'],['The rain prevented us to reach the venue.','The rain prevented us from reaching the venue.'],['Some reptiles have the ability to change colour.'],['The device is capable of detecting tiny leaks.'],['Nothing can stop her from applying again.']]);
+
+r(3,'ingverbs','Suggest to go, enjoy to read: what is wrong?','','Suggest, avoid, enjoy, finish, mind, consider, postpone and deny take the ing form. Make, let and "had someone" take the bare base. Suggest and recommend also take "that he go".','"He suggested me to go" is wrong. Say "He suggested that I go" or "He suggested going".',
+[['Which verb looks back at, or treats, the action as a thing?',['avoid','want','decide'],'Wanting and deciding point forward to something not yet done.'],
+['"She suggested me to apply." Swap in "told". Does it work?',['Yes, so "told" allows a person + to, and "suggested" does not','No, so both are wrong','Yes, so both are right'],'"She told me to apply" is perfect. Now ask if "suggest" can take a person directly.'],
+['After "made him", what comes?',['wait','to wait','waiting'],'My mother made me ___ my room.']],
+[['The auditor suggested to close the account.','The auditor suggested closing the account.'],['My mentor suggested me to take a break.','My mentor suggested that I take a break.'],['Would you mind to open the window?','Would you mind opening the window?'],['The guard made us to wait outside.','The guard made us wait outside.'],['The auditor suggested closing the account.'],['My mentor suggested that I take a break.'],['She let the children play in the rain.']]);
+
+/* 4. Who does the verb belong to? */
+r(4,'every','Everybody: one or many?','2024 2026','Everybody, everyone, nobody, somebody, each and every take a singular verb. In this exam "his" with "everybody" is accepted.','"Each of the boys" is singular. "The boys each have" is plural, because the subject there is "boys".',
+[['Split "everybody" into two words. What do you get?',['every + body','ever + ybody','every + bodies'],'Is the second half singular or plural?'],
+['So "Nobody in the wards ___ informed." What fills it?',['was','were','have been'],'Which word is the subject: "nobody" or "wards"?'],
+['Why does the ear want "were" there?',['"wards" stands next to the verb','"nobody" sounds plural','the sentence is passive'],'Which plural noun is standing closest to the gap?']],
+[['Everybody in the two buildings were asked to leave.','Everybody in the two buildings was asked to leave.'],['Each of the applicants have to bring a photograph.','Each of the applicants has to bring a photograph.'],['Nobody among the trustees want a public inquiry.','Nobody among the trustees wants a public inquiry.'],['Each of the applicants has to bring a photograph.'],['Everyone knows his own weakness.'],['Every nurse and every doctor was vaccinated.']]);
+
+r(4,'either','Either of the boys is, or are?','2024','Either of, neither of, one of and each of are singular. The noun after "of" must be plural: one of my friends.','"One of my friend is" has two possible errors. Check the noun and then the verb.',
+[['"Either of the plans" gives you how many plans?',['one, whichever you like','two together','none'],'If you accept either, how many do you end up with?'],
+['And "one of my ___": which noun fits?',['friends','friend','friendship'],'You are choosing one out of a group. What must the group be?']],
+[['Either of the routes are safe after dark.','Either of the routes is safe after dark.'],['Neither of the witnesses were telling the truth.','Neither of the witnesses was telling the truth.'],['One of my colleague has resigned.','One of my colleagues has resigned.'],['Either of the routes is safe after dark.'],['Neither of the witnesses was telling the truth.'],['One of my colleagues has resigned.']]);
+
+r(4,'both','Both, few, many, a number of: which are plural?','2024','Both, few, several, many and "a number of" are plural. "The number of" is singular.','The article decides it. "A number of patients are waiting" but "The number of patients is rising".',
+[['"The number of accidents has risen." What has risen?',['the number','the accidents','both'],'Did each accident go up, or did a figure go up?'],
+['"A number of patients are waiting." Who is waiting?',['the patients','the number','the hospital'],'Can a number sit in a waiting room?'],
+['So what does "a number of" mean?',['many','one','the total'],'Replace the phrase with one word.']],
+[['Both of the printers is out of order.','Both of the printers are out of order.'],['A number of residents has complained about the noise.','A number of residents have complained about the noise.'],['The number of complaints have doubled since May.','The number of complaints has doubled since May.'],['The number of complaints has doubled since May.'],['A number of residents have complained about the noise.'],['Few of the mice were underfed.']]);
+
+r(4,'media','Media, data, criteria, news: how many?','2025','Media and criteria are plurals (medium, criterion). News, mathematics, physics, economics and measles end in s but are singular.','XAT 2025 marked "The media are divided" correct. A "criteria is" in the options is an error.',
+[['One newspaper is a medium. Newspapers, radio and TV together are what?',['media','medias','medium'],'The Latin plural is already plural.'],
+['"Criteria" is the plural of what?',['criterion','criterium','criteria'],'"The only ___ is experience."'],
+['"News" ends in s. Can you count "one new, two news"?',['No, so it is singular','Yes, so it is plural','No, so it takes no verb'],'Think of "The news ___ good".']],
+[['The main criteria for selection is honesty.','The main criterion for selection is honesty.'],['The news from the coast are alarming.','The news from the coast is alarming.'],['Mathematics are taught in the last period.','Mathematics is taught in the last period.'],['The media are divided on the new policy.'],['The news from the coast is alarming.'],['The criteria for selection have changed.']]);
+
+r(4,'gap','Which noun owns the verb across a long gap?','2026','Cross out everything between the head noun and the verb: relative clauses, of phrases, in phrases. Match the verb to the head noun.','A plural noun placed right before the verb is bait. "The list of names was" is right.',
+[['"The report that the committees wrote ___ ignored." Who was ignored?',['the report','the committees','the writers'],'Ask "what was ignored?"'],
+['What can you delete without changing the answer?',['that the committees wrote','the report','ignored'],'Which part only tells you which report?'],
+['So what goes in the gap?',['was','were','have been'],'Read the short version: "The report ___ ignored".']],
+[['The quality of the vegetables sold in these shops are poor.','The quality of the vegetables sold in these shops is poor.'],['The reasons for his sudden exit was never explained.','The reasons for his sudden exit were never explained.'],['A bouquet of yellow roses were lying on the desk.','A bouquet of yellow roses was lying on the desk.'],['The quality of the vegetables sold in these shops is poor.'],['The proposals that the minister rejected were revived later.'],['The list of approved drugs is updated every year.']]);
+
+r(4,'along','Does "along with" make a plural?','','As well as, along with, together with, in addition to and like do not add to the subject. The verb follows the first noun. Only "and" joins two subjects into a plural.','"Bread and butter is" can be singular when the pair is one thing.',
+[['Put "along with his sons" inside brackets. What is left as the subject in "The farmer (along with his sons) ___ busy"?',['the farmer','the sons','the farmer and the sons'],'Read only what stands outside the brackets.'],
+['Which word alone has the power to add subjects together?',['and','with','besides'],'It is the plus sign of grammar.']],
+[['The surgeon, along with two residents, were present.','The surgeon, along with two residents, was present.'],['The minister as well as his advisers have denied the claim.','The minister as well as his advisers has denied the claim.'],['The surgeon, along with two residents, was present.'],['The surgeon and the resident were present.'],['The coach, together with the players, is staying in Pune.']]);
+
+r(4,'nearest','With "or" and "nor", who wins?','','With either...or, neither...nor and not only...but also, the verb agrees with the nearer subject.','Read only the second half: "nor the players were". If that is right, the sentence is right.',
+[['"Neither the coach nor the players ___ ready." Which noun is nearer the gap?',['players','coach','neither'],'Look at the word just before the gap.'],
+['Now swap them: "Neither the players nor the coach ___ ready."',['was','were','have been'],'The rule stayed the same. What changed is the neighbour.']],
+[['Neither the driver nor the passengers was hurt.','Neither the driver nor the passengers were hurt.'],['Either the students or the teacher have the key.','Either the students or the teacher has the key.'],['Neither the driver nor the passengers were hurt.'],['Either the students or the teacher has the key.'],['Not only the walls but also the roof was damaged.']]);
+
+r(4,'oneofthose','One of those who know, or who knows?','','In "one of those people who...", "who" refers to "people", so the verb is plural. With "the only one of those who", it is singular.','"Who" has no number of its own. It borrows number and person from the word it stands for.',
+[['"He is one of those men who never ___ late." How many men are never late?',['many','one','none'],'There is a whole group of such men. He is one of them.'],
+['So what does "who" stand for?',['men','he','one'],'Which noun does the description fit?'],
+['Now add "the only one of the men who". What happens?',['Only one man is described, so singular','Many men are described, so plural','The verb disappears'],'If he is the only one, how many others share it?']],
+[['She is one of those leaders who listens before speaking.','She is one of those leaders who listen before speaking.'],['He is the only one of the brothers who play cricket.','He is the only one of the brothers who plays cricket.'],['She is one of those leaders who listen before speaking.'],['He is the only one of the brothers who plays cricket.'],['This is one of the books that have shaped my thinking.']]);
+
+/* 5. Pronouns */
+r(5,'object','He and I, or him and me?','2024','Remove the other person and read again. "The teacher told I" fails, so it is "told him and me". After verbs and prepositions use me, him, her, us, them.','"Between you and I" is wrong. "Between" is a preposition, so it takes "me".',
+[['Delete "he and" from "The teacher told he and I". What is left?',['The teacher told I','The teacher told me','He told I'],'Delete only those two words and read what remains.'],
+['Does your ear accept it now?',['No, it must be "me"','Yes, it is fine','Yes, but only in speech'],'Nobody says "She told I".'],
+['So why did "he and I" sound polite?',['We are taught it as a subject and overuse it','It is the older object form','It is plural'],'Where did you first learn "He and I"? What was its place in the sentence?']],
+[['The principal invited Ravi and I to the panel.','The principal invited Ravi and me to the panel.'],['This secret must stay between you and I.','This secret must stay between you and me.'],['Him and his sister run the bakery.','He and his sister run the bakery.'],['The principal invited Ravi and me to the panel.'],['He and his sister run the bakery.'],['The letter was addressed to her and me.']]);
+
+r(5,'iwho','It is I who am: can that be right?','2024','After "be", formal grammar uses I, he, she, we, they. A verb after "who" agrees with the word that "who" stands for: It is I who am, it is you who are.','It sounds odd and it is right. XAT 2024 used "It is I who am next" exactly for that reason.',
+[['"Who" is standing in for which word in "It is I who ___ next"?',['I','it','next'],'Who is next?'],
+['And which verb does "I" take?',['am','is','are'],'Remove "It is" and "who". What sentence is left?']],
+[['It is I who is responsible for the error.','It is I who am responsible for the error.'],['It is you who is holding the map.','It is you who are holding the map.'],['It is I who am responsible for the error.'],['It was she who raised the alarm.'],['It was her who raised the alarm.','It was she who raised the alarm.']]);
+
+r(5,'whothat','The girl that won, or the girl who won?','2025','For XAT, use "who" for people and "that" or "which" for things and animals.','Modern books allow "the girl that won". XAT 2025 treated it as an error. Follow the exam.',
+[['Which word would you use if the noun were "engine"?',['that','who','whom'],'An engine is not a person.'],
+['XAT 2025 had "the girl that won". The correct option left it out. What does the setter believe?',['People need "who"','People need "which"','"That" is always wrong'],'Which alternative word was the setter waiting for?']],
+[['He is the officer that signed the order.','He is the officer who signed the order.'],['The patients which came late had to wait.','The patients who came late had to wait.'],['He is the officer who signed the order.'],['This is the engine that failed twice.'],['The patients who came late had to wait.']]);
+
+r(5,'those','People who, those who, they who?','2012','Use "those who" for a general group. "They who" and "that who" are wrong. For one unnamed person, use "anyone who".','XAT 2012 offered five versions of a sentence about a manager and changed only this pronoun.',
+[['"The manager got help from ___ who had opposed him." The gap follows a preposition. Which subject word is ruled out at once?',['they','those','people'],'After "from", would you say "from they"?'],
+['Which word points to a group without naming it?',['those','that','they'],'You are pointing at them from a distance, and there are many of them.']],
+[['The award goes to they who served longest.','The award goes to those who served longest.'],['That who arrive first will get the front seats.','Those who arrive first will get the front seats.'],['The award goes to those who served longest.'],['Those who arrive first will get the front seats.'],['Anyone who has a ticket may enter.']]);
+
+r(5,'whom','Who or whom?','','Answer the clause with he or him. If "he" fits, use who. If "him" fits, use whom.','Ignore inserted words like "I think" or "we believe": the man who we believe is guilty.',
+[['"The man ___ I met." Did I meet he, or meet him?',['him, so whom','he, so who','him, so who'],'Turn the clause into a sentence: I met ___.'],
+['"The man ___ (we believe) is guilty." Drop the brackets. What fits?',['who, because he is guilty','whom, because we believe him','whose, because guilt is his'],'With the brackets gone, what is the subject of "is"?']],
+[['The lawyer whom I think is best charges too much.','The lawyer who I think is best charges too much.'],['The candidate who the panel rejected has appealed.','The candidate whom the panel rejected has appealed.'],['The lawyer who I think is best charges too much.'],['The candidate whom the panel rejected has appealed.'],['To whom should this letter be addressed?']]);
+
+r(5,'self','Rahul and myself: is it more polite?','','Use a -self word only when the subject and object are the same person (I hurt myself) or for stress (I myself saw it). It cannot replace I or me.','"One" pairs with "one\'s" in formal use: One must do one\'s duty.',
+[['Use the deletion test on "Rahul and myself will attend". What remains?',['Myself will attend','I will attend','Rahul will attend'],'Delete "Rahul and".'],
+['When does "myself" earn its place?',['when I am both doer and receiver','when I want to be polite','when I am second in a list'],'Who did the cutting in "I cut myself"? Who got cut?']],
+[['Rahul and myself will attend the hearing.','Rahul and I will attend the hearing.'],['Please send the draft to Priya and myself.','Please send the draft to Priya and me.'],['I myself checked the figures twice.'],['She blamed herself for the leak.'],['One must know one\'s limits.']]);
+
+/* 6. Counting and comparing */
+r(6,'fewer','Less cars, or fewer cars?','2018 2025','Fewer for things you can count: fewer cars. Less for things you cannot: less gold. Also many/much, number/amount.','Money, time and distance as a total take "less": less than ten kilometres, less than 500 rupees.',
+[['Can you say "one gold, two golds"?',['No, so "less gold"','No, so "fewer gold"','Yes, so "fewer gold"'],'Counting is the whole test.'],
+['The noun before "than" can hide. "The army has ___ than 10,000 men." Which?',['fewer','less','lesser'],'What is being counted?'],
+['Same idea: "a large ___ of students"?',['number','amount','quantity'],'Which one goes with things you can count?']],
+[['There are less buses on this route on Sundays.','There are fewer buses on this route on Sundays.'],['A large amount of tourists visit the fort.','A large number of tourists visit the fort.'],['He made less mistakes than his partner.','He made fewer mistakes than his partner.'],['There are fewer buses on this route on Sundays.'],['The new pump uses less water.'],['The village is less than ten kilometres away.']]);
+
+r(6,'superior','Superior than, or superior to?','2022 2025 2026','Superior, inferior, senior, junior, prior and prefer take "to". Never "than", and never "more superior".','This has appeared in three papers, usually as the correct sentence. Do not tick it wrong by reflex.',
+[['Most comparisons end in "er" and take "than". Which of these does not end that way?',['senior','older','taller'],'Look at the last two letters.'],
+['These Latin words end in "or". What do they take?',['to','than','from'],'He is junior ___ me.'],
+['Is "prefer" part of the family?',['Yes: prefer tea to coffee','No: prefer tea than coffee','No: prefer tea over than coffee'],'XAT 2022 tested exactly this verb.']],
+[['Her second novel is superior than her first.','Her second novel is superior to her first.'],['He prefers walking than cycling.','He prefers walking to cycling.'],['This model is more superior to the old one.','This model is superior to the old one.'],['Her second novel is superior to her first.'],['Prior to the merger, both firms made losses.'],['She is senior to me by two years.']]);
+
+r(6,'manya','Many a time, or many a times?','2022','Many a + singular noun + singular verb: many a soldier has died. Without "a": many soldiers have died.','XAT 2022 used "many a times". The plural s and the "a" cannot live together.',
+[['What kind of noun follows "a"?',['singular','plural','either'],'A book. A books?'],
+['So "Many a promise ___ been broken" takes what?',['has','have','are'],'The meaning is plural. The grammar follows "a promise".']],
+[['I have warned him many a times.','I have warned him many a time.'],['Many a student have failed this paper.','Many a student has failed this paper.'],['I have warned him many a time.'],['Many a student has failed this paper.'],['Many students have failed this paper.']]);
+
+r(6,'between','Between two, among many: is it that simple?','2021','Among fits a group. Between fits two, and also three or more when each is named separately. Among never fits only two.','XAT 2021 accepted "between Jessica, Neha and Swati" and rejected "among Jessica and Neha".',
+[['"Among" needs a crowd. How many is the least?',['three','two','one'],'Can you be in the middle of a group of two?'],
+['A treaty between India, Nepal and Bhutan: why can "between" stay?',['Each country is named as a separate party','Countries are large','Treaties are formal'],'Is it a crowd, or are they three separate parties?'],
+['"Between 5 ___ 10"?',['and','to','or'],'Between X ___ Y. It joins two ends.']],
+[['The estate was divided among the husband and the wife.','The estate was divided between the husband and the wife.'],['The shop is open between 9 to 11.','The shop is open between 9 and 11.'],['The money was shared between Asha, Bina and Chitra.'],['The estate was divided between the husband and the wife.'],['There was unrest among the workers.'],['There was a quarrel among the two brothers.','There was a quarrel between the two brothers.']]);
+
+r(6,'few','Few and a few: how can one letter matter?','2021','Few and little mean "almost none" (negative). A few and a little mean "some" (positive). Few for countable, little for uncountable.','XAT 2021 used "few reasons" and "little point" inside tag questions. Because they are negative, the tag is positive.',
+[['"He has few friends." Is he lonely?',['Yes','No','Cannot say'],'Now say "He has a few friends". Do you feel the difference?'],
+['"___ hope remains, so give up." Which?',['Little','A little','A few'],'If you should give up, is the feeling positive or negative?']],
+[['Few milk is left in the jug.','Little milk is left in the jug.'],['Little students turned up for the lecture.','Few students turned up for the lecture.'],['There is little point in arguing now.'],['A few seats are still empty, so hurry.'],['Few people know his real name.'],['There are a little chairs in the store room.','There are a few chairs in the store room.']]);
+
+r(6,'degree','Where can a comparison break?','2024 2025','As + plain form + as. Comparative + than. Do not double it (more faster). Complete each half: as good as, if not better than.','For the superlative, use "the" and "of" or "in". For two things use the comparative: the taller of the two.',
+[['"As ___ as": which form fits?',['tall','taller','tallest'],'Rohit is as capable as Virat. Did "capable" change?'],
+['"She is as good, if not better than, her rival." Remove the part between commas. What do you get?',['She is as good her rival','She is as good as her rival','She is better than her rival'],'Read only what is outside the commas.'],
+['Two brothers. Ravi is the ___.',['taller of the two','tallest of the two','more taller of the two'],'How many are being compared?']],
+[['The new lift is more faster than the old one.','The new lift is faster than the old one.'],['He is as good, if not better than, his teacher.','He is as good as, if not better than, his teacher.'],['Of the two proposals, the second is the best.','Of the two proposals, the second is the better.'],['The new lift is much faster than the old one.'],['Kiran is as capable as his predecessor.'],['Of the two proposals, the second is the better.']]);
+
+r(6,'like','Are you comparing a thing with the right thing?','','Compare like with like. Use "that of", "those of" or a possessive: The climate of Ooty is cooler than that of Chennai. Compared with a group you belong to, add "other": taller than any other boy.','Repeat the idea in full. If you hear "the climate is cooler than Chennai", a thing is compared with a city.',
+[['"The salary of a clerk is lower than an officer." What is being compared?',['a salary and an officer','two salaries','two people'],'Name the thing on each side of "than".'],
+['What small phrase repairs it?',['that of','those which','it of'],'It must stand for "the salary of".'],
+['"Mumbai is bigger than any city in India." Is Mumbai in India?',['Yes, so it needs "any other city"','Yes, so it is fine','No, so it is fine'],'Can Mumbai be bigger than Mumbai?']],
+[['The population of Delhi is larger than Pune.','The population of Delhi is larger than that of Pune.'],['Arjun is taller than any boy in his class.','Arjun is taller than any other boy in his class.'],['The roads of Goa are better than that of Bihar.','The roads of Goa are better than those of Bihar.'],['The population of Delhi is larger than that of Pune.'],['Arjun is taller than any other boy in his class.'],['Her results are better than her brother\'s.']]);
+
+r(6,'unique','Can something be very unique?','2018','Unique, perfect, complete, dead, empty and ideal have no degrees. Also avoid two negatives in one clause: hadn\'t expected no.','Hardly, scarcely, barely and seldom are already negative. "Hardly no" and "couldn\'t hardly" are errors.',
+[['"Unique" means one of a kind. Can one thing be more "one of a kind" than another?',['No','Yes, slightly','Yes, in speech'],'Can one circle be more round than round?'],
+['"I can\'t hardly hear you." How many negatives?',['two','one','none'],'"Hardly" means almost not.']],
+[['His design was the most unique in the show.','His design was unique in the show.'],['We couldn\'t hardly see the road in the fog.','We could hardly see the road in the fog.'],['She hadn\'t expected no help from them.','She hadn\'t expected any help from them.'],['We could hardly see the road in the fog.'],['Every fingerprint is unique.'],['She had expected no help from them.']]);
+
+r(6,'sometime','Some time, sometime, sometimes','2018','Some time = a period. Sometime = at an unknown point. Sometimes = now and then.','Test each by swapping: "a while", "one day", "now and then".',
+[['"I need ___ to think." Swap in "a while". Which spelling is it?',['some time','sometime','sometimes'],'You need an amount of time.'],
+['"Let us meet ___ next week." Which?',['sometime','some time','sometimes'],'At one unknown point.']],
+[['It will take sometime to repair the bridge.','It will take some time to repair the bridge.'],['He sometime forgets to lock the gate.','He sometimes forgets to lock the gate.'],['It will take some time to repair the bridge.'],['The results will be out sometime in March.'],['Sometimes the simplest answer is right.']]);
+
+/* 7. Articles */
+r(7,'theuk','Which countries take "the"?','2021','Use "the" with names that contain a common noun or are plural: the UK, the USA, the UAE, the Netherlands, the Philippines. Others take none: India, France.','The same idea covers rivers, seas, mountain ranges and newspapers: the Ganga, the Himalayas. Single peaks and lakes take none: Mount Everest.',
+[['What does the K in UK stand for?',['kingdom, a common noun','a proper name','king, a person'],'Expand it. Would you say "I live in kingdom"?'],
+['So why does France take no article?',['Its name has no common noun in it','It is a small country','It is a republic'],'Is there an ordinary word hidden inside "France"?'],
+['And "the Netherlands"?',['The name is plural','The name is Dutch','The name is short'],'Look at its last letter.']],
+[['Her brother has moved to UAE for work.','Her brother has moved to the UAE for work.'],['The France won the final on penalties.','France won the final on penalties.'],['They sailed down Brahmaputra in a small boat.','They sailed down the Brahmaputra in a small boat.'],['Her brother has moved to the UAE for work.'],['They saw Mount Everest at dawn.'],['The Philippines exports a lot of fruit.']]);
+
+r(7,'bythe','By the litre, or by a litre?','2021','For units of measure use "by the": by the litre, by the dozen, by the hour. For transport use no article: by car, by train.','"By a car" is right only when it means an accident or an agent: He was hit by a car.',
+[['Milk is sold ___.',['by the litre','by a litre','by litre'],'Think of how a shop board says "eggs, by the dozen".'],
+['You travel ___.',['by bus','by the bus','by a bus'],'You mean the method of travel and not one particular vehicle.']],
+[['In this market cloth is sold by a metre.','In this market cloth is sold by the metre.'],['We went to Mysuru by the car.','We went to Mysuru by car.'],['In this market cloth is sold by the metre.'],['The mechanic charges by the hour.'],['We went to Mysuru by car.']]);
+
+r(7,'zero','Watch TV, or watch a TV?','2021','No article for an activity or purpose: watch TV, go to school, go to bed, have lunch, play cricket. Use "the" with instruments: play the violin.','"Go to the hospital" means the building, perhaps as a visitor. "Be in hospital" means as a patient.',
+[['In "watch TV", are you looking at the box or following programmes?',['following programmes','looking at the box','buying the box'],'If you "watch a TV", what might the TV do?'],
+['"He plays ___." Which is right?',['the flute','a cricket','the football'],'Games take none. Instruments take one.']],
+[['After dinner we usually watch a TV.','After dinner we usually watch TV.'],['The children go to the bed at nine.','The children go to bed at nine.'],['She plays the badminton every morning.','She plays badminton every morning.'],['After dinner we usually watch TV.'],['She plays the veena beautifully.'],['He goes to school by bicycle.']]);
+
+r(7,'general','Life, or the life?','2021','Abstract and general nouns take no article: life, society, nature, honesty, happiness. Add "the" when you say which one: the life of a sailor.','XAT 2021 set "Life teaches us important lessons" beside "The life moves forward" in one question.',
+[['"Life is short." Whose life?',['life in general','one particular life','the listener\'s life'],'Did the speaker point at anybody?'],
+['"The life of a sailor is hard." What earned the "the"?',['of a sailor','is hard','sailor is singular'],'Which words tell you which life?']],
+[['The honesty is rare in this trade.','Honesty is rare in this trade.'],['The society expects too much from mothers.','Society expects too much from mothers.'],['Honesty is rare in this trade.'],['The honesty of the driver surprised us.'],['The life of a sailor is hard.'],['Nature heals slowly.']]);
+
+r(7,'whole','Whole Delhi, or the whole of Delhi?','2020','With a proper noun: the whole of Delhi, or all Delhi. With a common noun: the whole city, or the whole of the city.','"All of the" and "the whole" are not swapped freely with plurals: all the cities, not the whole cities.',
+[['"Whole city was awake." What is missing?',['the','of','an s'],'The ___ city.'],
+['A proper noun like Delhi cannot sit after "the whole". What joins them?',['of','in','at'],'The whole ___ Delhi.']],
+[['Whole Chennai was waiting for the rain.','The whole of Chennai was waiting for the rain.'],['Whole team was dropped after the tour.','The whole team was dropped after the tour.'],['The whole of Chennai was waiting for the rain.'],['The whole team was dropped after the tour.'],['All Mumbai came out to see the parade.']]);
+
+r(7,'goodknow','Why "a good knowledge of"?','2020','Knowledge is uncountable, yet when it is described and limited it takes "a": a good knowledge of German, a thorough understanding of tax law.','The reported XAT 2020 key marked "I have good knowledge of German" as an error. Use the "a".',
+[['"I have knowledge." "I have ___ of German." Which one completes it for XAT?',['a good knowledge','good knowledges','the good knowledge'],'It is one level of knowledge out of many possible levels.'],
+['Which phrase follows the same pattern?',['a deep understanding of music','a good advice on music','a useful information on music'],'Two of these nouns never take "a", with or without an adjective.']],
+[['The guide has good knowledge of local plants.','The guide has a good knowledge of local plants.'],['The post demands thorough knowledges of labour law.','The post demands a thorough knowledge of labour law.'],['The guide has a good knowledge of local plants.'],['The post demands a thorough understanding of labour law.'],['Knowledge is power.']]);
+
+r(7,'indiaof','The India of 1947: why "the"?','2023','A proper noun takes "the" when it means one version among several: the India of 1947, the Chennai of my childhood. It takes "a" or "the" when it is used as a type: the Shakespeare of India.','It looks wrong and is right. XAT 2023 put it in as a correct sentence.',
+[['How many Indias does "the India of 1947" suggest?',['more than one, over time','only one','none'],'It is being compared with the India of 2022.'],
+['Which phrase plays the role of "which one"?',['of 1947','India','the'],'Remember "the life of a sailor".']],
+[['Mumbai of the 1950s was a quieter place.','The Mumbai of the 1950s was a quieter place.'],['Kalidasa is often called Shakespeare of India.','Kalidasa is often called the Shakespeare of India.'],['The Mumbai of the 1950s was a quieter place.'],['Kalidasa is often called the Shakespeare of India.'],['The Europe of today is an ageing continent.']]);
+
+r(7,'uncount','Advices, furnitures, feedbacks: why not?','2022','Advice, information, furniture, luggage, equipment, feedback, news, work, scenery, evidence and research have no plural and take no "a". Count them with "a piece of" or "an item of".','XAT 2022 kept "negative feedback" bare in a correct sentence. A missing article there is right.',
+[['Can you hold up fingers and say "three furnitures"?',['No, you count pieces','Yes, for three chairs','Yes, in formal use'],'What would you really count: furniture, or chairs?'],
+['So how do you ask for one unit of advice?',['a piece of advice','an advice','one advices'],'Borrow a word that can be counted.']],
+[['The consultant gave us several useful advices.','The consultant gave us several useful pieces of advice.'],['She gave a constructive feedback on my draft.','She gave constructive feedback on my draft.'],['The hotel has bought new furnitures.','The hotel has bought new furniture.'],['She gave constructive feedback on my draft.'],['We have received no information about the delay.'],['The hotel has bought two new pieces of furniture.']]);
+
+r(7,'anmba','A or an: letter or sound?','','Follow the sound and not the spelling: an MBA, an hour, an heir, an FIR; a university, a one-rupee coin, a European.','Read abbreviations aloud letter by letter. M starts with "em".',
+[['Say "MBA" aloud. What is the first sound?',['e, a vowel','m, a consonant','a, a vowel'],'You say "em bee ay".'],
+['"University" starts with u. What is its first sound?',['y as in yes','u as in up','oo as in ooze'],'Compare "university" with "umbrella".']],
+[['He holds a MBA from a private university.','He holds an MBA from a private university.'],['It was an unique chance to learn.','It was a unique chance to learn.'],['He holds an MBA from a private university.'],['She filed an FIR within an hour.'],['It was a unanimous decision.']]);
+
+/* 8. Time and conditions */
+r(8,'since','Since, for, or from?','2023 2025','Since + starting point: since Monday. For + length: for three weeks. Both use the perfect tense when the action reaches now. "From" needs an end or a simple starting point.','Two checks in one sentence: the preposition and the tense. "I am working here since 2019" fails on tense.',
+[['Is "Monday" a point or a length?',['a point','a length','both'],'Can you mark Monday with one dot on a timeline?'],
+['"I ___ here since Monday." The line runs from Monday to now. Which tense draws it?',['have been','am','was'],'Which form touches both the past and the present?'],
+['What is wrong with "from Monday" there?',['"From" does not say that it reaches now','"From" is only for places','"From" needs a capital'],'"From Monday..." makes you ask "until when?"']],
+[['I have been on this diet from January.','I have been on this diet since January.'],['He is working in this bank since 2018.','He has been working in this bank since 2018.'],['They have lived here since ten years.','They have lived here for ten years.'],['I have been on this diet since January.'],['They have lived here for ten years.'],['He worked in this bank from 2018 to 2021.']]);
+
+r(8,'yesterday','Have seen him yesterday?','','A finished time word (yesterday, last week, in 2019, ago) takes the simple past. The present perfect takes no finished time.','"This morning" depends on the clock. "I have eaten this morning" needs the morning to be still going on.',
+[['Is "yesterday" over?',['Yes','No','It depends on the clock'],'Can you still do something yesterday?'],
+['"Have seen" ties an event to now. Can it be tied to a time that is over?',['No','Yes','Only in questions'],'The event cannot be both closed and open.']],
+[['I have met the trustee last Friday.','I met the trustee last Friday.'],['She has joined the firm two years ago.','She joined the firm two years ago.'],['I met the trustee last Friday.'],['I have already met the trustee.'],['She has been with the firm for two years.']]);
+
+r(8,'ifwill','Where does "will" go in an if sentence?','2022 2026','Real future: If + present, will + base. If I need help, I will ask. The if clause has no "will". Unless, when, until, as soon as and before follow the same pattern.','XAT 2022 used "unless his father will ask him". "Unless" already means "if not".',
+[['"I will ask if I ___ help." The need lies in the future. Which form still goes in?',['need','will need','needed'],'One "will" in the main clause carries the future for both.'],
+['Replace "unless" by its meaning. "Unless he asks" is what?',['if he does not ask','if he asks','when he will ask'],'Unless hides two words.'],
+['So should "unless he does not ask" be allowed?',['No, it doubles the "not"','Yes, it is formal','Yes, it adds stress'],'Write it out: if he does not not ask.']],
+[['If it will rain tomorrow, the match will be moved.','If it rains tomorrow, the match will be moved.'],['She won\'t sign unless the lawyer will approve.','She won\'t sign unless the lawyer approves.'],['Call me as soon as the parcel will arrive.','Call me as soon as the parcel arrives.'],['If it rains tomorrow, the match will be moved.'],['She won\'t sign unless the lawyer approves.'],['We will wait until the doctor comes.']]);
+
+r(8,'ifwould','If I were, if I shared: why a past form?','2022','Unreal now: If + past, would + base. If we shared our plan, we would be foolish. For "be", formal English uses "were" for every person.','"Would" does not enter the if clause. "If I would have money" is wrong.',
+[['"If I were you." Am I you?',['No, so it is unreal','Yes, so it is real','Perhaps, so it is doubtful'],'Can that condition ever be true?'],
+['What does the past form signal here?',['distance from reality','distance in time','politeness'],'We are talking about now. So the past form is not about time.'],
+['Which half may carry "would"?',['the result half','the if half','both halves'],'If + past, ___ + base.']],
+[['If I would have the time, I would learn Tamil.','If I had the time, I would learn Tamil.'],['If he was the owner, he will sell the land.','If he were the owner, he would sell the land.'],['If I had the time, I would learn Tamil.'],['We would be foolish if we ignored the warning.'],['If he were the owner, he would sell the land.']]);
+
+r(8,'ifhad','If she had left: how do you undo the past?','2022','Unreal past: If + had + third form, would have + third form. If she had left early, she would not have missed the flight.','Two baits from XAT 2022: "would have" inside the if clause, and "would have not missed" where "would not have missed" is the normal order.',
+[['She did miss the flight. Can the condition still come true?',['No, it is closed','Yes, tomorrow','Yes, if she runs'],'The plane has left.'],
+['So the if clause steps one more tense back. "If she ___ early"',['had left','would have left','has left'],'One step before the simple past is what?'],
+['And the result half?',['she would not have missed it','she would have not missed it','she had not missed it'],'Where does "not" sit when there are two helping verbs? Think of "should not have".']],
+[['If the guard would have been alert, the theft would not have happened.','If the guard had been alert, the theft would not have happened.'],['If I had known the rule, I would not make that mistake last week.','If I had known the rule, I would not have made that mistake last week.'],['He had passed if he had studied the last chapter.','He would have passed if he had studied the last chapter.'],['If the guard had been alert, the theft would not have happened.'],['He would have passed if he had studied the last chapter.'],['She would not have fallen if the floor had been dry.']]);
+
+r(8,'invert','Should you wish: where did "if" go?','2022','"If" can be dropped when should, were or had moves to the front: Should you wish to join, Were I rich, Had I known.','Do not keep both. "If should you need" is wrong. XAT 2022 marked "Should you wish to join" correct.',
+[['"Had I known" means what?',['If I had known','I had known','When I knew'],'Move "had" back to its usual place. Which word do you need at the front?'],
+['Which one is a real inverted condition?',['Should you need help, call me.','You should need help, call me.','If should you need help, call me.'],'Count the "if". Then look for the helping verb in front of the subject.']],
+[['If should you miss the bus, call the driver.','Should you miss the bus, call the driver.'],['Had I knew the price, I would have refused.','Had I known the price, I would have refused.'],['Should you miss the bus, call the driver.'],['Had I known the price, I would have refused.'],['Were he to resign, the board would collapse.']]);
+
+r(8,'hardly','Hardly had, no sooner did','','Hardly or scarcely... when. No sooner... than. When these come first, the helping verb moves before the subject: Hardly had he left when...','The same inversion follows never, seldom, rarely, not only and only then at the start of a sentence.',
+[['"Sooner" is a comparative. So what follows "no sooner"?',['than','when','then'],'Faster ___. Taller ___. Sooner ___.'],
+['"Hardly" is not a comparative. So it pairs with what?',['when','than','then'],'It is about time: at what moment did the next thing happen?'],
+['Which opening has the right order?',['Never have I seen','Never I have seen','Never I saw'],'A negative word at the front pulls the helping verb ahead of the subject.']],
+[['No sooner had the bell rung when the children ran out.','No sooner had the bell rung than the children ran out.'],['Hardly he had sat down when the phone rang.','Hardly had he sat down when the phone rang.'],['Seldom I have heard such a clear speech.','Seldom have I heard such a clear speech.'],['No sooner had the bell rung than the children ran out.'],['Hardly had he sat down when the phone rang.'],['Rarely does the river flood this road.']]);
+
+r(8,'stative','I am knowing, or I know?','','State verbs do not take the ing form: know, believe, own, belong, understand, contain, prefer, seem, cost.','Have, think and see change with meaning. "I am having lunch" is an action. "I am having two cars" is wrong.',
+[['Can you be in the middle of knowing a man, and finish it by five o\'clock?',['No, it is a state','Yes, it is an action','Yes, on weekdays'],'Actions have a beginning, a middle and an end.'],
+['"She is having a flat in Kochi." What does "have" mean here?',['own, which is a state','eat, which is an action','hold, which is an action'],'Swap in a clearer verb.']],
+[['I am knowing him since our school days.','I have known him since our school days.'],['She is having two flats in Kochi.','She has two flats in Kochi.'],['This box is containing old records.','This box contains old records.'],['I have known him since our school days.'],['We are having lunch with the auditors.'],['This box contains old records.']]);
+
+/* 9. Idiom and Indian English */
+r(9,'revert','Does "revert" mean reply?','2026','Revert means return to an earlier state: revert to the old system. For an answer, use reply, respond or get back to.','XAT 2026 marked "Please revert to me" wrong. Office habit will tell you that it is fine.',
+[['"The land reverted to forest." What happened?',['It became forest again','It answered the forest','It was sold as forest'],'What was the land before?'],
+['So "Please revert to me" asks a person to do what?',['turn back into me','answer me','call me'],'Use the meaning you just found, even if it is funny.']],
+[['Kindly revert to this email by Friday.','Kindly reply to this email by Friday.'],['The vendor has not reverted on the price.','The vendor has not responded on the price.'],['Kindly reply to this email by Friday.'],['After the trial, the clinic reverted to paper records.'],['I will get back to you by Friday.']]);
+
+r(9,'earliest','At the earliest possible what?','2026','Say "at the earliest", "at your earliest convenience", "as early as possible" or "at the earliest possible time". "At the earliest possible" alone is incomplete.','"Possible" is describing something. If the noun is missing, the phrase is broken.',
+[['"The earliest possible ___." What kind of word is needed?',['a noun','a verb','nothing'],'"The best possible ___." Can you stop there?'],
+['Which phrase is complete as it stands?',['as soon as possible','at the soonest possible','at the earliest possible'],'In one of these, "possible" is not waiting for a noun.']],
+[['Please send the invoice at the earliest possible.','Please send the invoice as early as possible.'],['Reply me at your earliest convenience.','Reply to me at your earliest convenience.'],['Please send the invoice at your earliest convenience.'],['We need the report as soon as possible.'],['The case will be heard at the earliest possible date.']]);
+
+r(9,'accordme','Can I say "according to me"?','2021','"According to" reports someone else or a source: according to the doctor, according to the map. For your own view use "in my opinion" or "I think".','"In my opinion, I think" says it twice. "According to him, in his opinion" does the same.',
+[['Why do we say "according to the forecast"?',['to show whose claim it is','to agree with it','to correct it'],'You are pointing at a source outside yourself.'],
+['Do you need to quote yourself as an outside source?',['No','Yes, in writing','Yes, in court'],'Who is already speaking?']],
+[['According to me, the plan is too costly.','In my opinion, the plan is too costly.'],['As per my opinion, we should wait.','In my opinion, we should wait.'],['In my opinion, the plan is too costly.'],['According to the surgeon, the wound will heal in a week.'],['I think that we should wait.']]);
+
+r(9,'colloc','Did you see a dream, or have one?','2022','Some nouns choose their verb: have a dream, take or sit an exam, make a mistake, take a decision, ask a question, pay attention, commit a crime, deliver a speech.','XAT 2022 marked "I saw a pleasant dream" wrong. It is a word for word translation from Indian languages.',
+[['In your mother tongue, which verb goes with "dream"? Does English follow it?',['English uses "have"','English uses "see"','English uses "watch"'],'I ___ a strange dream last night.'],
+['"The students gave the exam." In English, who gives an exam?',['the teacher','the student','the parent'],'The student sits or takes it. Who hands it out?']],
+[['She saw a terrible dream and woke up.','She had a terrible dream and woke up.'],['He did a serious mistake in the accounts.','He made a serious mistake in the accounts.'],['I am giving my final exam in March.','I am taking my final exam in March.'],['She had a terrible dream and woke up.'],['He made a serious mistake in the accounts.'],['I am taking my final exam in March.']]);
+
+r(9,'redundant','What has already been said once?','','Remove words that repeat a meaning: return back, repeat again, reason is because, combine together, free gift, 9 a.m. in the morning.','"The reason is that" is right. "The reason is because" repeats the cause.',
+[['What does "return" mean?',['go back','go away','go up'],'Now add "back" to your answer.'],
+['"The reason he left is because he was tired." Which two words say the same thing?',['reason and because','left and tired','he and he'],'Which two words both announce a cause?']],
+[['The reason for the delay is because the pump failed.','The reason for the delay is that the pump failed.'],['Could you repeat the last figure again?','Could you repeat the last figure?'],['The flight lands at 6 a.m. in the morning.','The flight lands at 6 a.m.'],['The reason for the delay is that the pump failed.'],['Could you repeat the last figure?'],['He could not come because he was ill.']]);
+
+r(9,'indian','Which everyday office phrases fail the test?','','Avoid: passed out of college (graduated), cousin brother (cousin), out of station (out of town), myself Ravi (I am Ravi), good name, do one thing, what is the time in your watch (by your watch).','"Pass out" in standard English means faint. "Pass away" means die.',
+[['"He passed out in 2019." What would a British reader picture?',['a man fainting','a man graduating','a man retiring'],'What do people do when they see too much blood?'],
+['Can a cousin who is a man be anything other than a "brother" in this phrase?',['No, so "brother" is extra','Yes, so "brother" is needed','Yes, so "male" is needed'],'Does English mark this on the word "cousin"?']],
+[['She passed out of medical college in 2020.','She graduated from medical college in 2020.'],['My cousin brother runs a printing press.','My cousin runs a printing press.'],['The manager is out of station this week.','The manager is out of town this week.'],['She graduated from medical college in 2020.'],['My cousin runs a printing press.'],['The runner passed out from the heat.']]);
+
+/* 10. The frame of the sentence */
+r(10,'tag','How is a tag question built?','2021','Use the same helping verb with the opposite sign, and a pronoun for the subject. He plays well, doesn\'t he? With no helping verb, use do, does or did.','"Isn\'t it?" is not a tag for everything. XAT 2021 had "he plays well, isn\'t it?" as the wrong one. Also: I am right, aren\'t I? Let us go, shall we?',
+[['"He plays well." Which helping verb is hidden inside "plays"?',['does','is','has'],'Make it a question: ___ he play well?'],
+['The statement is positive. What must the tag be?',['negative','positive','either'],'The tag looks at the statement in a mirror.'],
+['And the subject "he" becomes what in the tag?',['he','it','that'],'Does "it" stand for a man?']],
+[['She sings beautifully, isn\'t it?','She sings beautifully, doesn\'t she?'],['You have paid the fee, didn\'t you?','You have paid the fee, haven\'t you?'],['Let us take a break, will we?','Let us take a break, shall we?'],['She sings beautifully, doesn\'t she?'],['You have paid the fee, haven\'t you?'],['Let us take a break, shall we?']]);
+
+r(10,'tagneg','What if the statement is secretly negative?','2021','Few, little, hardly, seldom, never, nobody and nothing make the statement negative, so the tag is positive. For nobody, everybody and someone, the tag uses "they".','"Nobody called, did they?" is right. "A few" and "a little" are positive, so they take a negative tag.',
+[['"There is little point in waiting." Is that hopeful?',['No, it is negative','Yes, it is positive','It is neutral'],'Go back to what "little" without "a" means.'],
+['So the tag must be what?',['is there?','isn\'t there?','isn\'t it?'],'A mirror again. The statement has turned negative without using "not".'],
+['"Nobody has complained, ___?"',['have they','has he not','haven\'t they'],'Is "nobody" positive or negative? Which pronoun covers an unknown person?']],
+[['He hardly speaks at meetings, doesn\'t he?','He hardly speaks at meetings, does he?'],['Nobody objected, didn\'t they?','Nobody objected, did they?'],['Few people know this, don\'t they?','Few people know this, do they?'],['He hardly speaks at meetings, does he?'],['Nobody objected, did they?'],['A few people know this, don\'t they?']]);
+
+r(10,'neither','What order follows "nor" and "neither"?','2020','When nor or neither starts a clause, the helping verb comes before the subject: Nor is the cat responsible. I don\'t smoke, and neither does he. Pair neither with nor, and either with or.','"Neither the dog, nor is the cat" was treated as acceptable in the reported XAT 2020 key. The order "is the cat" was the point.',
+[['Which pair belongs together?',['neither and nor','neither and or','either and nor'],'Listen for the n.'],
+['"He did not call, nor ___." Which one fits?',['did he write','he wrote','he did write'],'Remember "Never have I seen". A negative word is at the front again.']],
+[['Neither the minister or his aide took the call.','Neither the minister nor his aide took the call.'],['She does not drive, nor she cycles.','She does not drive, nor does she cycle.'],['Neither the minister nor his aide took the call.'],['She does not drive, nor does she cycle.'],['I have not seen it, and neither has my brother.']]);
+
+r(10,'notonly','Where do "not only" and "but also" sit?','2014','Put them before matching parts: not only the capital but also the oldest city. The same holds for both...and, either...or, neither...nor.','Check the word just after each half. If one is followed by a verb and the other by a noun, it is broken.',
+[['"He not only plays the sitar but also the tabla." What follows "not only"?',['a verb','a noun','an adverb'],'Look one word to the right.'],
+['And what follows "but also"?',['a noun','a verb','an adjective'],'Again, one word to the right.'],
+['How do you make the two halves match?',['He plays not only the sitar but also the tabla.','He not only the sitar plays but also the tabla.','He not only plays but the sitar also the tabla.'],'Move the verb in front of the pair so that both halves share it.']],
+[['She not only lost her bag but also her passport.','She lost not only her bag but also her passport.'],['The drug is both cheap and works quickly.','The drug is both cheap and quick.'],['You can either pay by card or in cash.','You can pay either by card or in cash.'],['She lost not only her bag but also her passport.'],['The drug is both cheap and effective.'],['You can pay either by card or in cash.']]);
+
+r(10,'therefore','What stops may stand before "therefore"?','2017','Therefore, however, moreover, thus and nevertheless cannot join two sentences with a comma. Use a full stop, a semicolon, or "and therefore".','XAT 2017 showed one idea three ways: with a semicolon, with a full stop, and with "and, therefore". The weak link to look for is a comma alone.',
+[['Can "but" join two full sentences after a comma?',['Yes','No','Only in speech'],'It rained, but we played. Any problem?'],
+['Can "however" do the same? "It rained, however we played."',['No, it is not a joining word','Yes, it equals "but"','Yes, if the sentence is short'],'Try moving it: "We played, however". Could you move "but" to the end like that?'],
+['So what is the mark to put before "however" here?',['a semicolon','a comma','a colon'],'You need something stronger than a comma that still keeps the two together.']],
+[['The bridge was closed, therefore we took the ferry.','The bridge was closed; therefore, we took the ferry.'],['He is rich, however, he lives simply.','He is rich; however, he lives simply.'],['The bridge was closed; therefore, we took the ferry.'],['The bridge was closed, so we took the ferry.'],['He is rich. However, he lives simply.']]);
+
+r(10,'semicolon','Which mark separates a list that already has commas?','2023','Use semicolons between long items that contain commas. Use a comma to show a skipped verb: Italy is famous for its painters; France, for its chefs. A colon comes after a complete clause.','No colon after "are", "such as" or "including": "The items are: pen, book" is faulty.',
+[['"France, for its chefs." What words did the comma replace?',['is famous','and','which has'],'Read the part before it: Italy is famous for its painters.'],
+['If each item already uses a comma, how will the reader see where an item ends?',['by a stronger mark, the semicolon','by another comma','by a dash after each comma'],'You need two levels of separation.']],
+[['The winners are: Asha, Bina and Chitra.','The winners are Asha, Bina and Chitra.'],['We visited Pune, Maharashtra, Surat, Gujarat, and Kochi, Kerala.','We visited Pune, Maharashtra; Surat, Gujarat; and Kochi, Kerala.'],['Asha won the sprint; Bina, the long jump.'],['There were three winners: Asha, Bina and Chitra.'],['We visited Pune, Maharashtra; Surat, Gujarat; and Kochi, Kerala.']]);
+
+r(10,'except','Except, besides, beside: who is in and who is out?','2020','Except and except for leave someone out. Besides means in addition to. Beside means next to.','"Besides Ravi, everybody came" says that Ravi came too.',
+[['"Except for Rajiv, everybody was there." Was Rajiv there?',['No','Yes','Unknown'],'Which side of the door is he on?'],
+['"Besides Rajiv, three others were there." Was Rajiv there?',['Yes','No','Unknown'],'What does the word "others" tell you?']],
+[['Beside teaching, she runs a small press.','Besides teaching, she runs a small press.'],['Besides Monday, when it is shut, the museum is open all week.','Except on Monday, when it is shut, the museum is open all week.'],['Except for the captain, everybody was tired.'],['Besides teaching, she runs a small press.'],['He sat beside the driver.']]);
+
+r(10,'dangle','Who is doing the opening action?','','When a sentence opens with an ing, ed or to phrase, the subject right after the comma must be the doer.','Not seen in the papers read for this tutor, but coaching weightage lists include it. Treat it as insurance.',
+[['"Walking to work, the rain began." Who was walking, according to the grammar?',['the rain','the speaker','nobody'],'Look at the first noun after the comma.'],
+['How do you fix it?',['Walking to work, I got caught in the rain.','Walking to work, the rain caught me.','The rain, walking to work, began.'],'Put the walker right after the comma.']],
+[['Having finished the report, the computer was switched off.','Having finished the report, she switched off the computer.'],['After reading the letter, tears filled his eyes.','After reading the letter, he burst into tears.'],['Having finished the report, she switched off the computer.'],['Driven by hunger, the bear entered the village.'],['Being a rainy day, the match was cancelled.','It being a rainy day, the match was cancelled.']]);
+
+r(10,'parallel','Do the items in a list match?','','Items joined by and, or, but, than and as must share one form: to read, to write and to swim; reading, writing and swimming.','Not seen as its own question in the papers read, but it decides many "best version" options.',
+[['"She likes reading, painting and to cook." Which item is out of uniform?',['to cook','painting','reading'],'Write the three items one under another.'],
+['What is the shortest repair?',['change "to cook" to "cooking"','change all three nouns','add a comma'],'Two already match. How many do you need to touch?']],
+[['The job involves driving, loading and to keep records.','The job involves driving, loading and keeping records.'],['He was honest, brave and a man of patience.','He was honest, brave and patient.'],['It is better to ask than guessing.','It is better to ask than to guess.'],['The job involves driving, loading and keeping records.'],['He was honest, brave and patient.'],['It is better to ask than to guess.']]);
+
+r(10,'indirect','He asked me where was I: can you hear it?','','Inside a statement, a question takes normal order: He asked where I was. No question order, and no "that" before a question word.','"Do you know where is he?" is wrong for the same reason. Only the outer question is inverted.',
+[['"Where is the station?" Put "I know" before it. What do you say?',['I know where the station is','I know where is the station','I know that where is the station'],'You are no longer asking. You are stating.'],
+['So what happens to the helping verb?',['It goes back after the subject','It is dropped','It moves to the front'],'Compare "is the station" with "the station is".']],
+[['The officer asked me where was I going.','The officer asked me where I was going.'],['Do you know what is the fee?','Do you know what the fee is?'],['He asked that why the gate was shut.','He asked why the gate was shut.'],['The officer asked me where I was going.'],['Do you know what the fee is?'],['Could you tell me when the clinic opens?']]);
+
+/* One sentence, five versions. First option is the right one; the page shuffles. */
+const VERS=[];
+const v=(r,o,h,e)=>VERS.push({r,o,h,e});
+v('better',['You had better consult a lawyer, or else you will regret it.','You had better consulted a lawyer, or else you will regret it.','You better had consult a lawyer, or else you will regret it.','You had better to consult a lawyer, or else you would regret it.','You had better consulted a lawyer, or else you would regret it.'],'Is this advice about the past or about now? What form does "should" take after it?','Had better + base verb. The warning is real, so the second half takes "will".');
+v('ifhad',['If the pilot had checked the fuel, the plane would not have landed in a field.','If the pilot would have checked the fuel, the plane would not have landed in a field.','If the pilot had checked the fuel, the plane would have not landed in a field.','If the pilot checked the fuel, the plane had not landed in a field.','If the pilot has checked the fuel, the plane would not have landed in a field.'],'The plane is already in the field. Which form does the if clause need when the past cannot change?','If + had + third form, would not have + third form. "Not" follows the first helping verb.');
+v('tag',['He seldom writes to us, does he?','He seldom writes to us, doesn\'t he?','He seldom writes to us, isn\'t it?','He seldom writes to us, is he?','He seldom writes to us, didn\'t he?'],'Is "seldom" a positive word or a negative one?','"Seldom" makes the statement negative, so the tag is positive. "Writes" hides "does".');
+v('tagneg',['There is little chance of rain, is there?','There is little chance of rain, isn\'t there?','There is little chance of rain, isn\'t it?','There is little chance of rain, does it?','There is little chance of rain, won\'t it?'],'What would change in the meaning if the sentence said "a little chance"?','Little without "a" is negative. The tag must be positive and must repeat "is there".');
+v('therefore',['The road was flooded; therefore, the bus took another route.','The road was flooded, therefore the bus took another route.','The road was flooded therefore, the bus took another route.','The road was flooded, therefore, the bus took another route.','The road was flooded; and therefore; the bus took another route.'],'How many complete sentences are inside this one? What is strong enough to join them?','Two full clauses need a semicolon before "therefore" and a comma after it.');
+v('semicolon',['Kerala is known for its spices; Punjab, for its wheat; and Assam, for its tea.','Kerala is known for its spices, Punjab, for its wheat, and Assam, for its tea.','Kerala is known for its spices; Punjab for its wheat, and Assam; for its tea.','Kerala is known, for its spices; Punjab, for its wheat; and Assam, for its tea.','Kerala is known for its spices: Punjab: for its wheat: and Assam: for its tea.'],'Which commas stand for the missing words "is known"? What must separate the three states?','The comma after Punjab and Assam replaces "is known". The bigger breaks take semicolons.');
+v('notonly',['The new policy protects not only tenants but also small landlords.','The new policy not only protects tenants but also small landlords.','The new policy protects not only tenants but small landlords also protects.','Not only the new policy protects tenants but also small landlords.','The new policy protects not only tenants but also protects small landlords.'],'Look at the word directly after "not only" and the word directly after "but also". Do they match?','Noun after "not only" and noun after "but also". The shared verb stays outside the pair.');
+v('those',['The mayor received support from those who had once opposed her.','The mayor received support from they who had once opposed her.','The mayor received support from that who had once opposed her.','The mayor received support from whom had once opposed her.','The mayor received support from them which had once opposed her.'],'What comes after a preposition? And which word can point to an unnamed group?','"Those who" names a general group and works after a preposition.');
+v('every',['Each of the three candidates has submitted his papers.','Each of the three candidates have submitted his papers.','Each of the three candidate has submitted his papers.','Each of the three candidates have submitted their paper.','Each of the three candidates are submitting his papers.'],'Cover the words "of the three candidates". What verb would you use?','"Each" is the subject and it is singular. The noun after "of" stays plural.');
+v('gap',['The condition of the roads that lead to the villages is getting worse.','The condition of the roads that lead to the villages are getting worse.','The condition of the roads that leads to the villages is getting worse.','The conditions of the roads that lead to the villages is getting worse.','The condition of the road that lead to the villages is getting worse.'],'There are two verbs here, "lead" and "is". What is the subject of each?','Roads lead. The condition is getting worse. Each verb answers to its own noun.');
+v('toing',['She is looking forward to being posted in Shillong.','She is looking forward to be posted in Shillong.','She is looking forward for being posted in Shillong.','She is looking forward to posted in Shillong.','She looks forward of being posted in Shillong.'],'Can you put a noun such as "the posting" after "looking forward to"? What does that tell you about "to"?','"To" is a preposition here, so the verb takes the ing form.');
+v('neither',['Neither the lift nor the stairs were safe to use.','Neither the lift or the stairs were safe to use.','Neither the lift nor the stairs was safe to use.','Neither lift nor were the stairs were safe to use.','Either the lift nor the stairs were safe to use.'],'Which partner does "neither" want? And which noun is closest to the verb?','Neither pairs with nor. The verb agrees with the nearer noun, "stairs".');
+v('hardly',['Hardly had we reached the hill when it began to snow.','Hardly we had reached the hill when it began to snow.','Hardly had we reached the hill than it began to snow.','Hardly did we reached the hill when it began to snow.','Hardly had we reach the hill then it began to snow.'],'A negative word opens the sentence. What moves in front of the subject? And is "hardly" a comparative?','Hardly + had + subject + third form, then "when".');
+v('since',['The clinic has been closed since the first week of May.','The clinic is closed since the first week of May.','The clinic has been closed from the first week of May.','The clinic has been closed for the first week of May onwards.','The clinic was closed since the first week of May.'],'Is "the first week of May" a point or a length? Does the closure reach the present?','A starting point takes "since", and an action that reaches now takes "has been".');
+v('invert',['Had the letter arrived earlier, we would have changed the plan.','If had the letter arrived earlier, we would have changed the plan.','Had the letter arrived earlier, we will have changed the plan.','Would the letter have arrived earlier, we had changed the plan.','Had the letter arrive earlier, we would have changed the plan.'],'Put "if" back at the front. Where does "had" go then?','"Had the letter arrived" replaces "If the letter had arrived". Only one of the two signals can be used.');
+v('fewer',['There were fewer complaints and less noise this year.','There were less complaints and less noise this year.','There were fewer complaints and fewer noise this year.','There were less complaints and fewer noise this year.','There were lesser complaints and lesser noise this year.'],'Which of the two nouns can you count on your fingers?','Complaints can be counted, so fewer. Noise cannot, so less.');
+v('superior',['Most villagers prefer walking to waiting for the bus.','Most villagers prefer walking than waiting for the bus.','Most villagers prefer to walking than waiting for the bus.','Most villagers prefer more walking to waiting for the bus.','Most villagers prefer walking over than waiting for the bus.'],'Which word joins the two sides after "prefer"? Is it the word that follows "better"?','Prefer X to Y, with both sides in the same form.');
+v('like',['The population of Bihar is larger than that of Odisha.','The population of Bihar is larger than Odisha.','The population of Bihar is larger than those of Odisha.','The population of Bihar is more larger than that of Odisha.','The population of Bihar is larger to that of Odisha.'],'What exactly stands on each side of the comparison word?','A population must be compared with a population. "That of" stands for "the population of".');
+v('degree',['The second draft is as good as, if not better than, the first.','The second draft is as good, if not better than, the first.','The second draft is as good as, if not better, the first.','The second draft is so good as, if not better than, the first.','The second draft is as better as, if not good than, the first.'],'Remove everything between the commas. Is the sentence still whole?','Each comparison must be finished: "as good as" and "better than".');
+v('oneofthose',['He is one of those teachers who never raise their voice.','He is one of those teachers who never raises their voice.','He is one of those teacher who never raises his voice.','He is one of those teachers which never raise their voice.','He is one of those teachers whom never raise their voice.'],'How many teachers never raise their voice?','"Who" stands for "teachers", so the verb is plural.');
+v('ifwould',['If I were the editor, I would cut the last chapter.','If I would be the editor, I would cut the last chapter.','If I was the editor, I will cut the last chapter.','If I am the editor, I would have cut the last chapter.','If I were the editor, I will cut the last chapter.'],'Is the speaker the editor? What does the verb do when the condition is unreal?','Unreal now: If I were, I would.');
+v('dangle',['Tired after the long march, the soldiers fell asleep at once.','Tired after the long march, sleep came to the soldiers at once.','Being tired after the long march, sleep was immediate for the soldiers.','Tired after the long march, it was sleep that came at once to the soldiers.','Having been tired after the long march, their eyes closed at once.'],'Who was tired? Is that noun standing right after the comma?','The describing phrase must touch the noun it describes.');
+v('parallel',['The course teaches you to read closely, to argue fairly and to write clearly.','The course teaches you to read closely, arguing fairly and to write clearly.','The course teaches you to read closely, to argue fairly and clear writing.','The course teaches you reading closely, to argue fairly and to write clearly.','The course teaches you to read closely, argue fairly and writing clearly.'],'Write the three skills one below another. Do they wear the same uniform?','Three items, one form: to read, to argue, to write.');
+v('indirect',['Could you tell me why the shipment has not arrived?','Could you tell me why has the shipment not arrived?','Could you tell me why hasn\'t the shipment arrived?','Could you tell me that why the shipment has not arrived?','Could you tell me why did the shipment not arrived?'],'Which part is the real question here, and which part is only its content?','Only "Could you tell me" is inverted. The inner part keeps normal order.');
+v('object',['The committee asked Farah and me to redraft the report.','The committee asked Farah and I to redraft the report.','The committee asked Farah and myself to redraft the report.','The committee asked I and Farah to redraft the report.','The committee asked Farah and mine to redraft the report.'],'Cover "Farah and". What do you say now?','"Asked me" gives the answer. Adding a second person changes nothing.');
+v('ability',['The enzyme has the ability to survive in boiling water.','The enzyme has the ability of surviving in boiling water.','The enzyme has the ability for surviving in boiling water.','The enzyme is capable to survive in boiling water.','The enzyme is able of surviving in boiling water.'],'Which adjective is the parent of "ability"? What follows that adjective?','Able to, ability to. Capable of, with the ing form.');
+v('neednot',['She need not have paid the fee in advance.','She needs not have paid the fee in advance.','She need not to have paid the fee in advance.','She did not need have paid the fee in advance.','She need not had paid the fee in advance.'],'Does "need" behave here like "must" or like "want"?','As a helping verb it has no s and no "to": need not + have paid.');
+v('ingverbs',['The doctor suggested that he give up sugar.','The doctor suggested him to give up sugar.','The doctor suggested to him giving up of sugar.','The doctor suggested that he gives up from sugar.','The doctor suggested him giving up sugar.'],'Put "told" in place of "suggested". Which patterns belong to "told" alone?','Suggest + that + person + base verb. "Suggest someone to" does not exist.');
+v('unique',['Her handling of the crisis was different from his, and she had expected no praise.','Her handling of the crisis was unique from his, and she had expected no praise.','Her handling of the crisis was different from his, and she hadn\'t expected no praise.','Her handling of the crisis was more unique than his, and she had expected no praise.','Her handling of the crisis was different to his, and she hadn\'t hardly expected praise.'],'Can one thing be unique from another? And how many negatives does the second half have?','Different from. "Unique" does not compare. One negative is enough.');
+v('indiaof',['The Chennai of my childhood had more trees and fewer flyovers.','Chennai of my childhood had more trees and fewer flyovers.','The Chennai of my childhood had more trees and less flyovers.','A Chennai of my childhood had more trees and less flyovers.','Chennai of the my childhood had more trees and fewer flyovers.'],'Is the city here one fixed thing, or one version of it?','"The" picks one version of the city. Flyovers can be counted, so fewer.');
+
+const T=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const box=(x,y,w,s,c='')=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="5" class="bx ${c}"/>${T(x+w/2,y+22,s,c+'t')}`;
+const ar=(d,c='')=>`<path d="${d}" class="ln ${c}" marker-end="url(#ah)"/>`;
+const svg=(h,b,l)=>`<svg viewBox="0 0 340 ${h}" role="img" aria-label="${l}"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>${b}</svg>`;
+const STAGES=[
+{s:1,n:'Verbs that refuse a preposition',q:'Some verbs carry their preposition inside them. Can you hear when a second one is added?',d:svg(118,box(4,6,96,'discuss','f')+ar('M102 23H222')+box(226,6,108,'the plan')+box(4,74,96,'discuss','f')+ar('M102 91H132')+box(136,74,58,'about','bad')+ar('M196 91H222')+box(226,74,108,'the plan')+`<path d="M138 72L192 110M192 72L138 110" class="ln r"/>`,'Discuss goes straight to its object. About is struck out.')},
+{s:2,n:'The one preposition that fits',q:'If a preposition is needed, how do you know which one? Is it logic, or is it a fixed partner?',d:svg(196,[['accused','of'],['good','at'],['married','to'],['insist','on'],['leave','for a place']].map(([a,b],i)=>box(4,4+i*38,130,a,'f')+ar(`M136 ${21+i*38}H186`)+box(190,4+i*38,144,b)).join(''),'Pairs: accused of, good at, married to, insist on, leave for')},
+{s:3,n:'To do, or doing',q:'You see "to" and you want to write the base verb. When is that instinct wrong?',d:svg(150,T(170,18,'Does a noun fit after "to"?','b')+ar('M130 26L80 52')+ar('M210 26L260 52')+T(84,42,'yes','',"end")+T(256,42,'no','','start')+box(4,56,150,'"to" is a preposition')+box(186,56,150,'"to" + base verb')+ar('M79 92V110')+ar('M261 92V110')+box(4,113,150,'used to working','f')+box(186,113,150,'decided to work','f'),'If a noun fits after to, use the ing form; otherwise the base verb')},
+{s:4,n:'Which noun owns the verb',q:'The nearest noun shouts the loudest. Is it the one the verb should obey?',d:svg(112,box(4,62,72,'The list','f')+box(82,62,150,'of approved drugs')+box(238,62,98,'is updated','f')+ar('M40 58C60 6 250 6 284 56')+T(162,16,'agrees with','b'),'The list agrees with is updated, skipping of approved drugs')},
+{s:5,n:'Pronouns under pressure',q:'If I remove the other person from the sentence, does it still sound right?',d:svg(118,box(4,6,96,'She told','f')+box(108,6,96,'Ravi and','bad')+box(212,6,60,'I')+`<path d="M110 8L202 38" class="ln r"/>`+ar('M170 46V70')+box(66,76,104,'She told','f')+box(178,76,60,'me','f'),'Remove Ravi and, and She told I becomes She told me')},
+{s:6,n:'Counting and comparing',q:'Before you compare two things, have you checked whether you can count them?',d:svg(150,T(170,18,'Can you count it?','b')+ar('M130 26L80 48')+ar('M210 26L260 48')+box(4,52,150,'yes: cars')+box(186,52,150,'no: gold')+ar('M79 88V108')+ar('M261 88V108')+box(4,112,150,'fewer, many','f')+box(186,112,150,'less, much','f'),'Countable takes fewer; uncountable takes less')},
+{s:7,n:'A, an, the, or nothing',q:'When you say "the", do you and your listener both know which one you mean?',d:svg(150,T(170,18,'Did you say which one?','b')+ar('M130 26L80 48')+ar('M210 26L260 48')+box(4,52,150,'no, in general')+box(186,52,150,'yes, "of a sailor"')+ar('M79 88V108')+ar('M261 88V108')+box(4,112,150,'Life is hard.','f')+box(186,112,150,'The life of a sailor','f'),'General noun takes no article; specified noun takes the')},
+{s:8,n:'Time and conditions',q:'Can you draw the time of this sentence as a line? Where does it start, and does it touch now?',d:svg(132,`<path d="M10 60H326" class="ln" marker-end="url(#ah)"/><path d="M70 60H262" class="ln k"/><circle cx="70" cy="60" r="7" class="dot"/><path d="M262 46V74" class="ln k"/>`+T(70,92,'Monday')+T(262,92,'now')+T(166,44,'for three days','b')+T(70,114,'since Monday','b')+T(262,114,'have been','b'),'Since marks the starting point, for marks the length, the perfect tense reaches now')},
+{s:9,n:'Idiom and Indian English',q:'You have heard this phrase a thousand times at work. Does that make it correct in this exam?',d:svg(158,[['revert to me','reply to me'],['according to me','in my opinion'],['saw a dream','had a dream'],['cope up with','cope with']].map(([a,b],i)=>box(4,4+i*38,152,a,'bad')+ar(`M158 ${21+i*38}H182`)+box(186,4+i*38,150,b,'f')).join(''),'Common Indian English phrases and their exam form')},
+{s:10,n:'The frame of the sentence',q:'Forget the words for a moment. Do the parts of this sentence match, mirror and join properly?',d:svg(112,box(4,6,150,'He plays well','f')+T(79,58,'positive','b')+ar('M158 23H184')+box(188,6,148,'doesn\'t he?')+T(262,58,'negative','b')+box(4,70,150,'He hardly plays','f')+ar('M158 87H184')+box(188,70,148,'does he?'),'A tag question mirrors the statement')}
+];
+/* What the papers tested: year, family, construction, verdict in the paper (x wrong, o right, '-' other format) */
+const FAM={prep:'Prepositions and verb patterns',agr:'Subject and verb agreement',pro:'Pronouns',cmp:'Counting and comparing',art:'Articles',time:'Tense and conditionals',form:'Verb form after a verb',idi:'Idiom and Indian English',str:'Tags, joining and punctuation'};
+const PTS=`2026 agr x everybody were|2026 time o if I need, I will|2026 idi x revert, at the earliest possible|2026 agr o the report that the committee submitted was|2026 form x accustomed to work|2026 prep x describe about|2026 prep o awaiting|2026 cmp o superior to|2026 prep x request for|2026 prep o angry with|2026 prep x insist for|2025 cmp x less cars|2025 cmp o nicer than|2025 time x here from Monday|2025 form o know how to|2025 pro x girl that|2025 agr o the media are|2025 prep o asked for|2025 prep x discuss about|2025 prep x good in|2025 prep o transition into|2025 prep x emphasise on|2025 cmp o superior to|2024 agr o everybody accepts his|2024 agr x nobody have|2024 agr o either of the boys is|2024 agr x both of the mice is|2024 pro o it is I who am|2024 pro x told he and I|2024 prep x at about|2024 prep x off of|2024 cmp o faster than|2024 prep o angry at|2024 cmp o as capable as|2023 prep x accused for|2023 form o had better discuss|2023 art o the India of 1947|2023 form o committed to providing|2023 prep x good in|2023 prep x begin from a clock time|2023 prep x enter into a building|2023 prep o enter into a discussion|2023 prep o start from a place|2023 prep x married with|2023 time o for three weeks|2023 str - semicolon and skipped verb|2022 prep o clothes to dispose of|2022 idi x saw a dream|2022 cmp x many a times|2022 prep x cope up with|2022 form o need not give|2022 prep o good at playing|2022 prep o at the desk|2022 cmp o superior to|2022 cmp x prefer than|2022 prep x accused for|2022 prep o exception to|2022 prep x leaving to|2022 time x would have not missed|2022 time x would have in the if clause|2022 time x had travelled if I weren't|2022 time x unless with will|2022 time o should you wish|2022 time o would if we shared|2021 str o tag after few|2021 str o tag after little|2021 str x plays well, isn't it|2021 str o tag after nobody|2021 art o a restaurant, not yet chosen|2021 art x to UK|2021 art x by a litre|2021 art x watch a TV|2021 idi x according to me|2021 cmp o between three named people|2021 cmp x among two|2021 art o life, in general|2021 art x the life, in general|2020 art x good knowledge without a|2020 str o except for|2020 art x whole Delhi|2020 str o nor is the cat|2020 form x knows to swim|2020 form o look forward to seeing|2020 form - had better, five versions|2018 cmp - less, fewer, some time, sometimes|2018 cmp - unique from, double negative|2017 str - joining with therefore|2014 str - parts of speech|2014 str - not only, but also|2012 time - modal and perfect tense blank|2012 form - ability of flying|2012 pro - those who, five versions`.split('|').map(l=>{const m=l.split(' ');return{y:m[0],f:m[1],v:m[2],t:m.slice(3).join(' ')}});
+const PAPERS=[['2026',2],['2025',2],['2024',2],['2023',3],['2022',3],['2021',3],['2020',2],['2018',2],['2017',1],['2014',2],['2012',3]];
+
+const R={};RULES.forEach(x=>R[x.i]=x);
+const $=s=>document.querySelector(s),app=$('#app'),KEY='xat-grammar-tutor-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()],AZ='ABCDE';
+const fresh=()=>({v:1,at:0,tab:'learn',diag:null,h:{},seen:{},st:{},L:null,hold:null,D:null,M:null,log:{q:0,ok:0},mocks:[],notes:{},draft:''});
+let S=fresh(),cloud=null,ct=0;
+const good=o=>o&&o.v===1&&o.h&&o.seen&&o.st&&o.log;
+const read=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));return good(o)?o:null}catch(e){return null}};
+const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(cloud&&!ct)ct=setTimeout(async()=>{ct=0;try{await cloud.set({s:JSON.stringify(S)})}catch(e){}},1500)};
+
+/* memory of each rule */
+const rec=(id,ok)=>{(S.h[id]=S.h[id]||[]).push(ok?1:0);S.h[id]=S.h[id].slice(-6)};
+const lvl=id=>{const h=S.h[id]||[],n=h.length;return !n?0:!h[n-1]?1:n>1&&h[n-2]?3:2};
+const inStage=s=>RULES.filter(x=>x.s===s);
+const cells=l=>`<span class="cells" aria-hidden="true">${l.map(x=>`<i class="l${lvl(x.i)}"></i>`).join('')}</span>`;
+/* least seen sentence of a rule with the wanted verdict (true = correct) */
+const pick=(id,want,not=[])=>{const b=R[id].b,sn=S.seen[id]=S.seen[id]||{};
+  let c=range(b.length).filter(i=>(want==null||!b[i][1]===want)&&!not.includes(i));
+  if(!c.length)c=range(b.length).filter(i=>want==null||!b[i][1]===want);
+  const m=Math.min(...c.map(i=>sn[i]||0));const i=shuf(c.filter(i=>(sn[i]||0)===m))[0];sn[i]=(sn[i]||0)+1;return i};
+const right=([id,bi])=>!R[id].b[bi][1];
+
+/* question makers */
+const combos=(n,k)=>{const o=[],f=(s,a)=>{if(a.length===k){o.push(a);return}for(let i=s;i<n;i++)f(i+1,[...a,i])};f(0,[]);return o};
+const makeSet=ids=>{ids=shuf(ids);const n=ids.length,stem=Math.random()<.5?1:0,k=n>5?3:n>4?(Math.random()<.5?2:3):2;
+  const want=shuf(range(n).map(i=>i<k)),it=ids.map((id,i)=>[id,pick(id,want[i]?!!stem:!stem)]);
+  const key=range(n).filter(i=>want[i]),same=(a,b)=>a.filter(x=>b.includes(x)).length;
+  const all=combos(n,k).filter(c=>same(c,key)<k),near=shuf(all.filter(c=>same(c,key)===k-1)),far=shuf(all.filter(c=>same(c,key)<k-1));
+  const nn=Math.min(2+(Math.random()<.5?1:0),near.length);let op=[key,...near.slice(0,nn),...far].slice(0,5);
+  if(op.length<5)op=[...op,...near.slice(nn)].slice(0,5);
+  op=shuf(op);return{k:'s',stem,it,op,a:op.indexOf(key),p:null,j:Array(n).fill(null),t0:Date.now(),done:0}};
+const makeVer=i=>({k:'v',i,ord:shuf(range(5)),p:null,bad:[],t0:Date.now(),done:0});
+const verFor=ids=>{const c=range(VERS.length).filter(i=>ids.includes(VERS[i].r)),sn=S.seen._v=S.seen._v||{};if(!c.length)return null;
+  const m=Math.min(...c.map(i=>sn[i]||0)),i=shuf(c.filter(i=>(sn[i]||0)===m))[0];sn[i]=(sn[i]||0)+1;return makeVer(i)};
+const weigh=id=>1+[1.4,4,1.6,.4][lvl(id)]+R[id].y.length*.9;
+const draw=(n,pool)=>{pool=pool.slice();const o=[];while(o.length<n&&pool.length){let t=Math.random()*pool.reduce((a,x)=>a+weigh(x),0),i=0;while(i<pool.length-1&&(t-=weigh(pool[i]))>0)i++;o.push(pool.splice(i,1)[0])}return o};
+const makeDiag=()=>{const N=12,sets=range(N).map(()=>[]);let list=[];STAGES.forEach(s=>list.push(...shuf(inStage(s.s).map(x=>x.i))));
+  let drop=list.length-N*6;list.filter(i=>!R[i].y.length).reverse().forEach(i=>{if(drop>0){list.splice(list.indexOf(i),1);drop--}});
+  list.forEach((id,i)=>sets[i%N].push(id));return{i:0,done:0,q:shuf(sets).map(makeSet)}};
+
+/* marks */
+const SV={o:'<svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const diff=(a,b)=>{const A=a.split(' '),B=b.split(' ');let i=0,j=0;while(i<A.length&&i<B.length&&A[i]===B[i])i++;
+  while(j<A.length-i&&j<B.length-i&&A[A.length-1-j]===B[B.length-1-j])j++;
+  const f=(W,t)=>{const m=W.slice(i,W.length-j).join(' ');return esc(W.slice(0,i).join(' '))+(m?` <${t}>${esc(m)}</${t}> `:' ')+esc(W.slice(W.length-j).join(' '))};return[f(A,'s'),f(B,'mark')]};
+const repair=b=>diff(b[0],b[1]);
+const secs=q=>Math.round((q.t||0)/1000);
+
+/* draw one exam question. m: need = must judge every sentence, exam = no feedback */
+const drawQ=(q,m={})=>{
+  if(q.k==='v'){const V=VERS[q.i];
+    return `<p class="stem">Which of the following is a grammatically <mark>CORRECT</mark> sentence?</p><div class="op">${q.ord.map((o,i)=>{
+      const c=q.done?(o===0?'yes':q.bad.includes(o)||q.p===o?'no':''):q.bad.includes(o)?'no':q.p===o?'sel':'';
+      return `<button data-a="p" data-v="${o}" class="${c}" ${q.done||q.bad.includes(o)?'disabled':''} aria-pressed="${q.p===o}"><b>${AZ[i]}</b><span>${esc(V.o[o])}</span></button>`}).join('')}</div>`
+      +(q.done?`<p class="say">${esc(V.e)}</p>`:q.bad.length&&!m.exam?`<p class="say">${q.bad.length>1?'Look once more. ':''}${esc(V.h)}</p>`:'')}
+  return `<p class="stem">Read the sentences carefully.</p><ul class="ss ${m.exam&&q.done?'sh':''}">${q.it.map((s,i)=>{const b=R[s[0]].b[s[1]],ok=!b[1];
+    if(!q.done)return `<li><span class="n">${i+1}</span><span class="tx1">${esc(b[0])}</span><span class="jd"><button data-a="j" data-i="${i}" data-v="1" class="${q.j[i]===1?'on':''}" aria-pressed="${q.j[i]===1}" aria-label="Sentence ${i+1} is correct">${SV.o}</button><button data-a="j" data-i="${i}" data-v="0" class="x ${q.j[i]===0?'on':''}" aria-pressed="${q.j[i]===0}" aria-label="Sentence ${i+1} is incorrect">${SV.x}</button></span></li>`;
+    const mis=q.j[i]!=null&&!!q.j[i]!==ok;
+    return `<li style="align-items:start"><span class="n" style="padding-top:0">${i+1}</span><span style="grid-column:2/-1">${m.hide&&m.hide.includes(s[0])?esc(b[0]):ok?esc(b[0]):(([a,c])=>a+`<span class="fx">${c}</span>`)(repair(b))}</span><span class="vd ${ok?'k':'r'}">${ok?'Correct':'Incorrect'}${mis?`. You marked it ${ok?'incorrect':'correct'}.`:''}</span></li>`}).join('')}</ul>
+  <p class="stem">Which option has only grammatically <mark>${q.stem?'CORRECT':'INCORRECT'}</mark> sentences?</p>
+  <div class="op s">${q.op.map((o,i)=>`<button data-a="p" data-v="${i}" class="${q.done?(i===q.a?'yes':i===q.p?'no':''):q.p===i?'sel':''}" ${q.done?'disabled':''} aria-pressed="${q.p===i}"><b>${AZ[i]}</b><span>${o.map(x=>x+1).join(', ')}</span></button>`).join('')}</div>`};
+const ready=(q,need)=>q.p!=null&&(!need||q.k==='v'||q.j.every(x=>x!=null));
+const isOk=q=>q.k==='v'?q.p===0:q.p===q.a;
+/* rules missed in a set: by the marks given, or by the option chosen */
+const missed=q=>{if(q.k==='v')return q.p==null||isOk(q)&&!q.bad.length?[]:[VERS[q.i].r];
+  return q.it.map((s,i)=>{const ok=right(s);if(q.j[i]!=null)return !!q.j[i]===ok?null:s[0];
+    if(q.p==null)return null;const inA=q.op[q.a].includes(i),inP=q.op[q.p].includes(i);return inA!==inP?s[0]:null}).filter(Boolean)};
+const settle=q=>{q.done=1;q.t=Date.now()-q.t0;const ms=missed(q);
+  if(q.k==='v')rec(VERS[q.i].r,!ms.length);else q.it.forEach((s,i)=>{if(q.j[i]!=null)rec(s[0],!ms.includes(s[0]));else if(q.p!=null&&ms.includes(s[0]))rec(s[0],false);else if(q.p!=null&&q.op[q.a].includes(i))rec(s[0],true)})
+  return ms};
+
+/* the questioning of one rule: ask, probe, say, rule, proof */
+const startRule=(id,bi)=>{const x={id,bi,ph:bi==null?'ask':'probe',pi:0,ord:null,bad:[],log:[],slip:bi!=null,used:[]};
+  if(bi==null){x.bi=pick(id,Math.random()<.4)}else x.known=1;x.used.push(x.bi);x.ord=shuf(range(R[id].p[0][1].length));return x};
+const drawRule=x=>{const rl=R[x.id],b=rl.b[x.bi];let h='';
+  if(x.ph==='ask')return `<p class="stem">Is this sentence correct?</p><p class="say">${esc(b[0])}</p><div class="row"><button class="go" data-a="ask" data-v="1">Correct</button><button class="go" data-a="ask" data-v="0">Incorrect</button></div>`;
+  h+=x.known?`<p>In the last question you marked this sentence <b>${b[1]?'correct':'incorrect'}</b>. Let us test that belief.</p><p class="say">${esc(b[0])}</p>`
+    :`<p class="say">${esc(b[0])}</p><p>${x.slip?`You said <b>${x.said?'correct':'incorrect'}</b>. Let us test that belief.`:`You are right, it is <b>${b[1]?'incorrect':'correct'}</b>. A guess can also be right, so show me the reason.`}</p>`;
+  h+=x.log.map(([q,a])=>`<p class="say">${esc(q)}</p><p class="me">${esc(a)}</p>`).join('');
+  if(x.ph==='probe'){const p=rl.p[x.pi];
+    return h+`<p class="say">${esc(p[0])}</p>`+`<div class="op">${x.ord.map(o=>`<button data-a="pr" data-v="${o}" class="${x.bad.includes(o)?'no':''}" ${x.bad.includes(o)?'disabled':''}><span>${esc(p[1][o])}</span></button>`).join('')}</div>`+(x.bad.length?`<p class="say">Not quite. ${esc(p[2])}</p>`:'')}
+  if(x.ph==='say')return h+`<label class="stem" for="own" style="display:block">You have the pieces. What is the rule, in your own words?</label><textarea id="own" placeholder="Write one line, then compare.">${esc(S.draft||'')}</textarea><div class="row"><button class="go" data-a="say">Compare with the rule</button></div>`;
+  const card=`<div class="rule"><h3>${esc(rl.t)}</h3><p class="big">${esc(rl.rule)}</p><p>${esc(rl.trap)}</p>${rl.y.length?`<p class="yr">Tested in XAT ${rl.y.join(', ')}</p>`:''}</div>`;
+  if(x.ph==='rule')return h+(S.notes[x.id]&&x.slip?`<p class="me">${esc(S.notes[x.id])}</p>`:'')+(b[1]?`<p>So the sentence becomes:<br>${repair(b)[1]}</p>`:x.slip?'<p>So the sentence was right as it stood.</p>':'')+card+`<div class="row"><button class="go" data-a="ruleok">${x.slip?'Test me on it':'Next'}</button></div>`;
+  if(x.ph==='proof')return card+`<p class="stem">Now use it. Is this sentence correct?</p><p class="say">${esc(b[0])}</p><div class="row"><button class="go" data-a="pf" data-v="1">Correct</button><button class="go" data-a="pf" data-v="0">Incorrect</button></div>`;
+  if(x.ph==='after')return card+`<p class="say">${b[1]?repair(b).join('<br>'):esc(b[0])}</p><p><b>${x.hit?'Yes.':'No.'}</b> The sentence is ${b[1]?'incorrect':'correct'}. ${x.hit?'You used the rule on a sentence you had not seen in this round.':'Read the rule again and say which word in the sentence it speaks about.'}</p><div class="row"><button class="go" data-a="pfn">${x.hit||x.tr>2?'Next':'Give me another'}</button></div>`;
+  return h};
+const stepRule=(x,a,v)=>{const rl=R[x.id],nextProbe=()=>{x.bad=[];if(x.slip&&x.pi<rl.p.length-1){x.pi++;x.ord=shuf(range(rl.p[x.pi][1].length))}else if(x.slip)x.ph='say';else x.ph='rule'};
+  if(a==='ask'){x.said=v;const ok=!!v===!rl.b[x.bi][1];x.slip=!ok;rec(x.id,ok);x.ph='probe'}
+  else if(a==='pr'){const p=rl.p[x.pi];if(v===0){x.log.push([p[0],p[1][0]]);nextProbe()}else{x.bad.push(v);if(!x.slip){x.slip=true;rec(x.id,false)}}}
+  else if(a==='say'){const t=($('#own')||{}).value||'';if(t.trim())S.notes[x.id]=t.trim().slice(0,400);S.draft='';x.ph='rule'}
+  else if(a==='ruleok'){if(!x.slip)return true;x.tr=0;x.ph='proof';x.bi=pick(x.id,null,x.used);x.used.push(x.bi)}
+  else if(a==='pf'){x.hit=!!v===!rl.b[x.bi][1];x.tr++;rec(x.id,x.hit);x.ph='after'}
+  else if(a==='pfn'){if(x.hit||x.tr>2)return true;x.ph='proof';x.bi=pick(x.id,null,x.used);x.used.push(x.bi)}
+  return false};
+
+/* a lesson = opener, rules one by one, closing sets */
+const startStage=s=>{const ids=inStage(s).map(x=>x.i);S.L={s,ph:'open',q:makeSet(draw(Math.min(6,ids.length),ids)),todo:[],fix:{},x:null,n:0,ex:0}};
+const single=(ids,back)=>{if(S.L)S.hold=S.L;S.L={s:0,ph:'rule',todo:ids.slice(1),x:startRule(ids[0]),back,total:ids.length};S.tab='learn'};
+const endLesson=()=>{const L=S.L;if(L.s)S.st[L.s]=1;S.L=S.hold;S.hold=null;if(L.back)S.tab=L.back};
+const nextRule=L=>{if(L.todo.length){const id=L.todo.shift();L.x=startRule(id,L.fix[id]);delete L.fix[id];L.ph='rule';return}
+  L.x=null;if(!L.s){L.ph='bye';return}
+  if(L.ex<3){const ids=inStage(L.s).map(x=>x.i);L.ex++;L.q=(L.ex===2&&verFor(ids))||makeSet(draw(Math.min(6,ids.length),ids));L.ph='exit'}else L.ph='bye'};
+const drawLesson=()=>{const L=S.L,s=STAGES[L.s-1],total=L.total||(L.s?inStage(L.s).length:0);
+  const left=L.todo.length+(L.ph==='rule'?1:0),dn=L.ph==='open'||L.ph==='seen'?0:total-Math.min(left,total);
+  let h=`<div class="row" style="justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap"><b>${s?`Stage ${s.s}. ${esc(s.n)}`:'Repair'}</b>${L.ph==='bye'?'':'<button class="tx" data-a="leave">Pause</button>'}</div><div class="dots" aria-hidden="true">${range(total).map(i=>`<i class="${i<dn?'d':i===dn&&L.ph==='rule'?'c':''}"></i>`).join('')}</div>`;
+  if(L.ph==='open'||L.ph==='exit')h+=(L.ph==='open'?`<p class="say">${esc(s.q)}</p>`:`<h2>${L.ex===1?'Prove the stage':'And again'}</h2>`)+drawQ(L.q)+(L.q.done?'':`<button class="go" data-a="sub" ${ready(L.q,1)?'':'disabled'}>${L.q.k==='s'?'Defend this answer':'Submit'}</button>${L.q.k==='s'&&!ready(L.q,1)?'<p class="mut sm" style="margin-top:10px">Mark every sentence and choose an option.</p>':''}`);
+  if(L.ph==='seen'){const ms=missed(L.q);h+=`<h2>${isOk(L.q)&&!ms.length?'You defended every sentence.':isOk(L.q)?'Right option, weak defence.':'The option does not hold.'}</h2>`+
+    (L.from==='open'&&ms.length?`<p>${ms.length===1?'One sentence was':ms.length+' sentences were'} misjudged. I will not tell you which rule was broken. You will tell me.</p>`:'')+drawQ(L.q,{hide:ms})+
+    (L.from==='open'?`<div class="dg">${s.d}</div>`:'')+`<button class="go" data-a="go">${ms.length?'Question me':'Next'}</button>`}
+  if(L.ph==='rule')h+=drawRule(L.x);
+  if(L.ph==='bye'){const rs=L.s?inStage(L.s):[];const sh=rs.filter(x=>lvl(x.i)===1);
+    h+=`<h2>${L.s?'Stage complete':'Repair complete'}</h2>`+(rs.length?`<p>${rs.filter(x=>lvl(x.i)===3).length} of ${rs.length} rules are firm.${sh.length?' Still shaky: '+sh.map(x=>esc(x.t)).join(' '):''}</p><p>${cells(rs)}</p><div class="dg">${s.d}</div>`:'')+`<button class="go" data-a="end">${L.back?'Back to practice':'Choose the next stage'}</button>`}
+  return h};
+
+/* views */
+const daysLeft=()=>{const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(2027,0,3);return Math.round((b-a)/864e5)};
+const method=`<ol class="m"><li>Read the stem and say it aloud: are you hunting correct or incorrect sentences? The papers switch it.</li><li>Find the one sentence you are surest about. Cancel every option that breaks with it.</li><li>Do it once more with your second surest sentence. Two options usually remain.</li><li>Compare only the sentence that differs between those two. Ignore the rest.</li><li>If a sentence only sounds odd, name the rule it breaks. If you cannot name one, treat it as correct.</li></ol>`;
+const legend=`<div class="lg">${['Not tested','Shaky','Holding','Firm'].map((n,i)=>`<span><span class="cells"><i class="l${i}"></i></span>${n}</span>`).join('')}</div>`;
+const V={
+learn(){
+  if(S.L)return drawLesson();
+  const d=S.diag;
+  if(!d.done){const q=d.q[d.i];return `<div class="dots" aria-hidden="true">${d.q.map((_,i)=>`<i class="${i<d.i?'d':i===d.i?'c':''}"></i>`).join('')}</div>${d.i?`<h2>Question ${d.i+1} of ${d.q.length}</h2>`:`<h2>First, show me what you know</h2><p>Twelve questions at paper level. Mark each sentence correct or incorrect, then choose the option. I say nothing until the end.</p>`}${drawQ(q)}<div class="row"><button class="go" data-a="dsub" ${ready(q,1)?'':'disabled'}>${d.i===d.q.length-1?'Finish the test':'Next question'}</button><button class="tx" data-a="dskip">Skip the test</button></div>${ready(q,1)?'':'<p class="mut sm">Mark every sentence and choose an option.</p>'}`}
+  const open=STAGES.filter(s=>!S.st[s.s]),score=s=>{const l=inStage(s.s);return l.reduce((a,x)=>a+[1.2,3,.6,0][lvl(x.i)]+(lvl(x.i)===1?x.y.length:0),0)/l.length};
+  const list=STAGES.slice().sort((a,b)=>(!!S.st[a.s]-!!S.st[b.s])||score(b)-score(a)),nx=list[0],dl=daysLeft();
+  const sk=RULES.filter(x=>lvl(x.i)===1).map(x=>x.i),fm=RULES.filter(x=>lvl(x.i)===3).length;let top='';
+  if(d.done===1){const sets=d.q.filter(q=>q.done),n=sets.length*6,m=sets.reduce((a,q)=>a+missed(q).length,0);
+    if(n)top=`<div class="big3"><div><b>${sets.filter(isOk).length}/${sets.length}</b>options right</div><div><b>${n-m}/${n}</b>sentences judged right</div></div>${sets.filter(q=>isOk(q)&&missed(q).length).length?'<p>Some options were right although a sentence was misjudged. Those marks were luck, and the tutor treats them as holes.</p>':''}`}
+  return `<section><h2>${open.length?(Object.keys(S.st).length?'Next, your weakest stage':'Start where you are weakest'):'All ten stages are done'}</h2>${top}<p>${sk.length} rules are shaky and ${fm} of ${RULES.length} are firm. ${open.length?(dl>0?`${open.length} stages are left and ${dl} ${dl===1?'day remains':'days remain'}, so do ${Math.ceil(open.length/Math.max(1,dl-1))} a day and keep the last day for timed papers.`:''):'Move to Practice and keep repairing what breaks.'}</p>
+  <div class="row">${S.paused?`<button class="go" data-a="resume">Continue stage ${S.paused.s}</button>`:`<button class="go" data-a="stage" data-v="${nx.s}">${S.st[nx.s]?'Repeat':'Begin'} stage ${nx.s}</button>`}${sk.length?`<button data-a="fix">Repair ${Math.min(5,sk.length)} shaky rules</button>`:''}</div></section>
+  <section>${legend}<ul class="st">${list.map(s=>`<li><button data-a="stage" data-v="${s.s}"><span class="nm">${s.s}. ${esc(s.n)}</span><span class="mut sm">${esc(s.q)}</span>${cells(inStage(s.s))}<span class="sm mut">${S.st[s.s]?'Done. Tap to repeat.':inStage(s.s).length+' rules'}</span></button></li>`).join('')}</ul></section>
+  <section><h3>How to attack the question</h3>${method}</section>
+  <section><h3>Move your progress</h3><p class="sm mut">Progress is kept on this device. To continue in another browser or in the downloaded file, copy the code here and paste it there.</p><div class="row"><button data-a="copy">Copy my code</button><button data-a="load">Load a code</button></div><textarea id="code" aria-label="Progress code" placeholder="Progress code"></textarea><p class="sm" id="msg" role="status"></p><button class="tx" data-a="wipe">${S.ask?'Tap again to erase everything':'Start over'}</button></section>`},
+drill(){
+  if(S.M)return drawMock();
+  const D=S.D;
+  if(!D)return `<section><h2>Practice without an end</h2><p>Every question is built fresh from ${RULES.reduce((a,x)=>a+x.b.length,0)} sentences and leans towards the rules you miss and the rules XAT repeats.</p><div class="big3"><div><b>${S.log.q}</b>questions done</div><div><b>${S.log.q?Math.round(100*S.log.ok/S.log.q)+'%':'0%'}</b>correct</div></div><div class="row"><button class="go" data-a="dnew">Start practice</button></div></section>
+   <section><h2>Timed paper</h2><p>Twelve questions, fifteen minutes, no help until the end. One mark for a right answer and a quarter off for a wrong one.</p><div class="row"><button class="go" data-a="mock">Start the paper</button></div>${S.mocks.length?`<p>Your papers: ${S.mocks.map(x=>x+'/12').join(', ')}</p>`:''}</section>`;
+  const q=D.q,ms=q.done?missed(q):[];
+  return `<div class="row" style="justify-content:space-between;margin:0"><b>Practice question ${S.log.q+(q.done?0:1)}</b><span class="mut" id="tick">${q.done?secs(q)+' s':''}</span></div>${q.done?`<h2>${isOk(q)&&!q.bad?.length?(ms.length?'Right option, weak defence.':'Right.'):'Not this time.'}</h2>`:''}${drawQ(q)}${q.done?
+   `<div class="row">${ms.length?`<button class="go" data-a="why">Question me on ${ms.length===1?'it':'these '+ms.length}</button><button data-a="dnew">Next question</button>`:`<button class="go" data-a="dnew">Next question</button>`}<button class="tx" data-a="dend">Stop</button></div>`
+   :`<div class="row"><button class="go" data-a="psub" ${ready(q)?'':'disabled'}>Submit</button><button class="tx" data-a="dend">Stop</button></div>${q.k==='s'?'<p class="mut sm">Marking sentences is optional here, but it shows the tutor what you really knew.</p>':''}`}`},
+rules(){const f=(S.find||'').toLowerCase();
+  return `<h2>Rulebook</h2><p>Each heading is a question. Answer it before you open it.</p><input type="search" id="find" placeholder="Search, for example: fewer" aria-label="Search rules" value="${esc(S.find||'')}"><div id="rl" style="margin-top:20px">${ruleList(f)}</div>`},
+map(){const fam=Object.keys(FAM).map(k=>[FAM[k],PTS.filter(p=>p.f===k).length]).sort((a,b)=>b[1]-a[1]),mx=fam[0][1];
+  const rep=RULES.filter(x=>x.y.length>1).sort((a,b)=>b.y.length-a.y.length||b.y.at(-1)-a.y.at(-1)),ys=[...new Set(PTS.map(p=>p.y))];
+  return `<section><h2>Prepositions are tested more than anything else</h2><p>${PTS.length} tested points from ${PAPERS.reduce((a,p)=>a+p[1],0)} grammar questions in ${PAPERS.length} papers, 2012 to 2026.</p>${fam.map(([n,c])=>`<div class="bar"><span>${n}</span><span><i style="width:${c/mx*82}%"></i>${c}</span></div>`).join('')}</section>
+  <section><h2>What keeps coming back</h2><ul class="st">${rep.map(x=>`<li style="padding:10px 0"><b>${esc(x.t)}</b><br><span class="mut sm">XAT ${x.y.join(', ')}</span></li>`).join('')}</ul></section>
+  <section><h2>How the setter thinks</h2><ol class="m"><li>Recent papers carry two or three grammar questions. Most give five or six short sentences and ask for the option with only correct, or only incorrect, ones.</li><li>The errors are things many of us say at work every day: discuss about, good in, cope up, revert, according to me, request for.</li><li>Most sets also hide a sentence that looks wrong and is right: "It is I who am next", "awaiting her reply", "the India of 1947", "clothes to dispose of".</li><li>Traditional grammar wins over modern usage. "The girl that won" and "less cars" were errors.</li><li>The same small rule returns with a new noun. "Good at" or "good in" appeared in 2022, 2023 and 2025.</li></ol></section>
+  <section><h2>How to attack the question</h2>${method}</section>
+  <section><h2>Paper by paper</h2><p class="mut sm">Blue means the construction was correct in the paper. Red means it was the error.</p>${ys.map(y=>`<details ${y>'2024'?'open':''}><summary>XAT ${y}, ${PAPERS.find(p=>p[0]===y)[1]} ${PAPERS.find(p=>p[0]===y)[1]===1?'question':'questions'}</summary><div><ul class="chips">${PTS.filter(p=>p.y===y).map(p=>`<li class="${p.v==='x'?'x':''}">${esc(p.t)}</li>`).join('')}</ul></div></details>`).join('')}</section>
+  <section><h2>What this rests on</h2><p>The points come from published copies of the papers and coaching solutions, because XLRI does not print explanations. No separate grammar question could be read for 2013, 2015, 2016 and 2019, so those papers are not counted. The 2022 question on conditionals has four faulty sentences and no option that matches all four, so its colours are a reading of the rules and not a published key.</p><p>All practice sentences are new. Keep the real questions for a final check: <a href="https://cracku.in/xat-2026-verbal-ability-logical-reasoning-question-paper-solved">2026</a>, <a href="https://online.2iim.com/XAT-question-paper/XAT-2025-Question-Paper-VALR/">2025</a>, <a href="https://www.apti4all.com/cat-mba/previous-year-papers/xat/xat-2024-valr">2024</a>, <a href="https://cracku.in/xat-2023-verbal-ability-logical-reasoning-question-paper-solved">2023</a>, <a href="https://www.apti4all.com/cat-mba/previous-year-papers/xat/xat-2022-valr">2022</a>, <a href="https://online.2iim.com/XAT-question-paper/XAT-2021-Question-Paper-VALR/">2021</a>, <a href="https://www.apti4all.com/cat-mba/previous-year-papers/xat/xat-2020-varc">2020</a>, <a href="https://online.2iim.com/XAT-question-paper/XAT-2018-Question-Paper-VALR/">2018</a>, <a href="https://www.apti4all.com/cat-mba/topic-wise-preparation/varc/XAT/grammar-usage-correction">2012 to 2017</a>.</p></section>`}
+};
+const ruleList=f=>STAGES.map(s=>{const l=inStage(s.s).filter(x=>!f||(x.t+x.rule+x.trap+x.b.map(b=>b[0]).join(' ')).toLowerCase().includes(f));
+  return l.length?`<section><h3>${s.s}. ${esc(s.n)}</h3>${f?'':`<div class="dg" style="margin-top:12px">${s.d}</div>`}${l.map(x=>`<details><summary>${esc(x.t)}</summary><div><p>${esc(x.rule)}</p><p class="mut">${esc(x.trap)}</p>${S.notes[x.i]?`<p class="me">${esc(S.notes[x.i])}</p>`:''}<ul class="ex">${x.b.map(b=>b[1]?`<li class="x">${repair(b)[0]}</li>`:`<li>${esc(b[0])}</li>`).join('')}</ul>${x.y.length?`<p class="sm"><b>XAT ${x.y.join(', ')}</b></p>`:''}<button data-a="one" data-v="${x.i}">Question me on this</button></div></details>`).join('')}</section>`:''}).join('')||'<p>No rule matches that word.</p>';
+const drawMock=()=>{const M=S.M,q=M.q[M.i];
+  if(M.end){const ok=M.q.filter(q=>q.p!=null&&isOk(q)).length,no=M.q.filter(q=>q.p!=null&&!isOk(q)).length,ms=[...new Set(M.q.flatMap(missed))];
+    return `<h2>${ok-no*.25} out of 12</h2><p>${ok} right, ${no} wrong, ${12-ok-no} left. Time: ${Math.floor(M.t/60)} min ${M.t%60} s.</p><div class="row">${ms.length?`<button class="go" data-a="mwhy">Question me on ${Math.min(8,ms.length)} ${ms.length===1?'rule':'rules'}</button>`:''}<button data-a="mend">Close the paper</button></div>${M.q.map((q,i)=>`<section><h3>Question ${i+1}. ${q.p==null?'Left':isOk(q)?'Right':'Wrong'}</h3>${drawQ(q)}</section>`).join('')}`}
+  return `<div class="row" style="justify-content:space-between;margin:0"><b>Question ${M.i+1} of 12</b><b id="tick"></b></div><div class="dots" aria-hidden="true">${M.q.map((q,i)=>`<i class="${i===M.i?'c':q.p!=null?'d':''}"></i>`).join('')}</div>${drawQ(q,{exam:1})}<div class="row"><button data-a="mgo" data-v="-1" ${M.i?'':'disabled'}>Previous</button>${M.i<11?'<button class="go" data-a="mgo" data-v="1">Next</button>':'<button class="go" data-a="mfin">Submit paper</button>'}${q.p!=null?'<button class="tx" data-a="clr">Clear answer</button>':''}</div>`};
+const TABS={learn:'Learn',drill:'Practice',rules:'Rules',map:'XAT map'};
+const draw_=()=>{$('#nav').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-a="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}>${n}</button>`).join('');
+  const d=daysLeft();$('#days').innerHTML=d>0?`<b>${d}</b>${d===1?'day':'days'} to XAT`:d===0?'<b>Today</b>is XAT':'';
+  app.innerHTML=V[S.tab]();tick()};
+const tick=()=>{const e=$('#tick');if(!e)return;const M=S.M;
+  if(S.tab==='drill'&&M&&!M.end){const l=900-Math.floor((Date.now()-M.t0)/1000);if(l<=0){finish();save();draw_();return}e.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')} left`}
+  else if(S.D&&!S.D.q.done)e.textContent=Math.floor((Date.now()-S.D.q.t0)/1000)+' s'};
+setInterval(tick,1000);
+const finish=()=>{const M=S.M;M.t=Math.min(900,Math.round((Date.now()-M.t0)/1000));M.q.forEach(q=>{q.j=q.j&&q.j.map(()=>null);if(q.p!=null)settle(q);else q.done=1});M.end=1;const ok=M.q.filter(q=>q.p!=null&&isOk(q)).length,no=M.q.filter(q=>q.p!=null&&!isOk(q)).length;S.mocks.push(ok-no*.25)};
+const cur=()=>S.tab==='drill'?(S.M?S.M.q[S.M.i]:S.D&&S.D.q):S.L?S.L.q:S.diag.q[S.diag.i];
+const all=RULES.map(x=>x.i);
+const act=(a,v,i)=>{const L=S.L;let top=true;S.ask=a==='wipe'?S.ask:0;
+  if(a==='tab'){S.tab=v;try{history.replaceState(null,'','#'+v)}catch(e){}}
+  else if(a==='j'){const q=cur();q.j[i]=q.j[i]===+v?null:+v;top=false}
+  else if(a==='p'){cur().p=+v;top=false}
+  else if(a==='clr'){cur().p=null;top=false}
+  else if(a==='dsub'){const d=S.diag;settle(d.q[d.i]);if(d.i<d.q.length-1){d.i++;d.q[d.i].t0=Date.now()}else d.done=1}
+  else if(a==='dskip')S.diag.done=1;
+  else if(a==='stage'){if(S.paused&&S.paused.s===+v){S.L=S.paused;S.paused=null}else startStage(+v)}
+  else if(a==='sub'){const q=L.q;if(q.k==='v'&&q.p!==0){q.bad.push(q.p);q.p=null;if(q.bad.length<4)top=false}else{const ms=settle(q);L.from=L.ph;L.ph='seen';if(q.k==='s')ms.forEach(id=>L.fix[id]=q.it.find(s=>s[0]===id)[1]);L.ms=ms}}
+  else if(a==='go'){if(L.from==='open'){const ids=inStage(L.s).map(x=>x.i),r=id=>L.ms.includes(id)?0:lvl(id)===1?1:lvl(id)===0?2:3;L.todo=ids.sort((x,y)=>r(x)-r(y))}else L.todo.unshift(...L.ms);nextRule(L)}
+  else if(['ask','pr','say','ruleok','pf','pfn'].includes(a)){if(stepRule(L.x,a,+v))nextRule(L);top=!['pr'].includes(a)}
+  else if(a==='leave'){if(L.s){S.paused=L;S.L=null}else{S.L=S.hold;S.hold=null;if(L.back)S.tab=L.back}}
+  else if(a==='resume'){S.L=S.paused;S.paused=null}
+  else if(a==='end')endLesson();
+  else if(a==='fix')single(shuf(all.filter(x=>lvl(x)===1)).slice(0,5));
+  else if(a==='one')single([v],'rules');
+  else if(a==='dnew'){const ver=Math.random()<.25&&verFor(draw(14,all));S.D={q:ver||makeSet(draw(Math.random()<.35?5:6,all))}}
+  else if(a==='psub'){const q=S.D.q;if(q.k==='v'&&q.p!==0){q.bad.push(q.p);if(q.bad.length===1){S.log.q++;q.cnt=1}q.p=null;top=false}else{settle(q);if(!q.cnt)S.log.q++;if(isOk(q)&&!(q.bad||[]).length)S.log.ok++}}
+  else if(a==='why')single(missed(S.D.q),'drill');
+  else if(a==='dend')S.D=null;
+  else if(a==='mock'){const vs=shuf([2,5,9]);S.M={i:0,t0:Date.now(),q:range(12).map(i=>(vs.includes(i)&&verFor(draw(16,all)))||makeSet(draw(i%3?6:5,all)))}}
+  else if(a==='mgo')S.M.i+=+v;
+  else if(a==='mfin')finish();
+  else if(a==='mwhy')single([...new Set(S.M.q.flatMap(missed))].slice(0,8),'drill');
+  else if(a==='mend')S.M=null;
+  else if(a==='copy'){const c=btoa(unescape(encodeURIComponent(JSON.stringify({...S,L:null,hold:null,paused:null,D:null,M:null,diag:S.diag.done?{done:2}:S.diag}))));$('#code').value=c;const m=t=>$('#msg').textContent=t;try{navigator.clipboard.writeText(c).then(()=>m('Copied.'),()=>m('Select the code above and copy it.'))}catch(e){m('Select the code above and copy it.')}return}
+  else if(a==='load'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim()))));if(!good(o)||!o.diag)throw 0;S={...fresh(),...o}}catch(e){$('#msg').textContent='That code is not complete. Paste the whole code and try again.';return}}
+  else if(a==='wipe'){if(S.ask){S=fresh();S.diag=makeDiag()}else{S.ask=1;top=false}}
+  save();const y=scrollY;draw_();if(top)scrollTo(0,0);else scrollTo(0,y)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a,b.dataset.v,+b.dataset.i)});
+document.addEventListener('input',e=>{if(e.target.id==='own'){S.draft=e.target.value;save()}if(e.target.id==='find'){S.find=e.target.value;$('#rl').innerHTML=ruleList(S.find.toLowerCase())}});
+const go=o=>{const s=good(o)&&o||read();if(s)S={...fresh(),...s};if(!S.diag)S.diag=makeDiag();const h=location.hash.slice(1);if(TABS[h])S.tab=h;draw_()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(go);else go(hot&&hot.data);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS[h]&&h!==S.tab)act('tab',h)});
+(async()=>{try{if(!window.claude||!window.claude.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u)return;
+  const ref=db.doc('data/users/'+await u.id()+'/progress'),sn=await ref.get();
+  if(sn.exists){const o=JSON.parse(sn.data().s);if(good(o)&&(o.at||0)>(S.at||0)){S={...fresh(),...o};draw_()}}
+  else if(sn.metadata&&sn.metadata.fromCache)return;
+  cloud=ref;if(S.at)save()}catch(e){}})();
+
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body></html>
